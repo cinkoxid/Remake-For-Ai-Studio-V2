@@ -4,20 +4,34 @@
 [lemur-browser-link]: https://play.google.com/store/apps/details?id=com.lemurbrowser.exts
 [devmode-enable]: https://www.tampermonkey.net/faq.php#Q209
 [opera-search-results-access]: https://help.opera.com/en/extensions/content-scripts/
+[RFAS-RP-dist]: https://raw.githubusercontent.com/darthalex2014/Remake-For-Ai-Studio/main/Remake_for_AI_Studio_RP_Edition.user.js
 [RFAS-dist]: https://raw.githubusercontent.com/darthalex2014/Remake-For-Ai-Studio/main/Remake_for_AI_Studio.user.js
 
 <div align="center">
-  <h1>Remake For AI Studio</h1>
+  <h1>Remake For AI Studio (RP Edition)</h1>
 </div>
 
 > All rights to the original software belong to their respective owners. This userscript is not affiliated with or endorsed by Google.
 
-## Installing the userscript
+## Highlights
+
+- **1,400+ character cards** with group chat support
+- **600+ lorebooks**
+- **2,600+ wallpapers** that auto-swap with every reply
+- Stack multiple prompts & presets at the same time
+- Bring your own API key (**Gemini, ChatGPT, Claude, DeepSeek, OpenRouter**, etc.)
+- Tuned for **Desktop & Android**
+
+> [!IMPORTANT]
+> - Already using the old **Remake for AI Studio v2.0.0**? You can migrate your chats into **RP Edition**, then **disable the old script** so this new one can run.
+> - On first launch, grab the wallpaper, character card, preset, and lorebook packs (**~400 MB**) using the **1-click download** prompt.
+
+## Installing the userscript (RP Edition)
 
 ### Desktop (Tampermonkey / Violentmonkey)
 
 1. Install a userscript manager: **[Tampermonkey][tampermonkey-link]** (or **[Violentmonkey][violentmonkey-opera]** for Opera).
-2. Click -> **[Install the script][RFAS-dist]**.
+2. Click -> **[Install Remake for AI Studio (RP Edition)][RFAS-RP-dist]**.
 
 > [!WARNING]
 > **Important:**
@@ -33,9 +47,27 @@
 3. Enable **Developer mode** at the bottom, then open **Chrome Web Store** and install **[Tampermonkey][tampermonkey-link]**.
 4. Open the **Extensions menu** again and tap **Tampermonkey**.
 5. When prompted *"Allow user scripts?"*, tap **Allow**.
-6. Download **[Remake_for_AI_Studio.user.js][RFAS-dist]**.
+6. Download **[Remake_for_AI_Studio_RP_Edition.user.js][RFAS-RP-dist]**.
    - If Tampermonkey opens the install screen automatically, tap **Install**.
    - If Tampermonkey does not open automatically, go to **Tampermonkey Dashboard -> Utilities -> Import from file** and select the downloaded file.
-7. Tap **Install**, then verify that **Remake for AI Studio** is enabled under **Installed Userscripts** and open [Google AI Studio](https://aistudio.google.com/).
+7. Tap **Install**, then verify that **Remake for AI Studio (RP Edition)** is enabled under **Installed Userscripts** and open [Google AI Studio](https://aistudio.google.com/).
 
-**Are there bugs?** 100% yes, there are probably a few minor visual glitches I missed, but compared to the native AI Studio bugs they're nothing.
+**Are there bugs?** 100% yes, there are probably a few minor glitches I missed, so please open an issue if you find any!
+
+---
+
+<details>
+<summary><b>Legacy version — Remake For AI Studio v2.0.0 (click to expand)</b></summary>
+
+### Desktop (Tampermonkey / Violentmonkey)
+
+1. Install a userscript manager: **[Tampermonkey][tampermonkey-link]** (or **[Violentmonkey][violentmonkey-opera]** for Opera).
+2. Click -> **[Install the legacy v2.0.0 script][RFAS-dist]**.
+
+### Android (Lemur Browser)
+
+1. Download **[Remake_for_AI_Studio.user.js][RFAS-dist]**.
+2. Install via **Tampermonkey** (or **Dashboard -> Utilities -> Import from file**).
+3. Verify it is enabled under **Installed Userscripts** and open [Google AI Studio](https://aistudio.google.com/).
+
+</details>
