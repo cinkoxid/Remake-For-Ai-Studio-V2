@@ -24,7 +24,7 @@
 
 > [!IMPORTANT]
 > - Already using the old **Remake for AI Studio v2.0.0**? You can migrate your chats into **RP Edition**, then **disable the old script** so this new one can run.
-> - On first launch, grab the wallpaper, character card, preset, and lorebook packs (**~400 MB**) using the **1-click download** prompt.
+> - On first launch, open **📦 Packs & Downloads** to grab the wallpapers, character cards, presets, and lorebooks (**~450 MB** total — download only what you need from `delafil.se` or `workupload.com`), then load them all at once via **Import ZIP / CHARX**.
 
 ## Installing the userscript (RP Edition)
 
