@@ -31819,18 +31819,23 @@
   function buildExecutionPlanCardEl(msg, messages, parsedPlan) {
     if (!msg || msg.role !== 'model') return null;
     if (Z.db?.store?.prefs?.executionPlanEnabled === false) return null;
-    if (msg.isGatherPhase) return null;
+    const isCurInterrupted = isInterruptedModelMsg(msg);
+    const isOrchGatherMsg = Boolean(msg.isGatherPhase && msg.gatherKind === 'orchestrator');
+    const showOrchGatherPlan = Boolean(isOrchGatherMsg && (msg.isStreaming || isCurInterrupted || Boolean(msg.errorMessage)));
+    if (msg.isGatherPhase && !showOrchGatherPlan) return null;
 
     const toolInfo = collectPrecedingToolInfo(msg, messages);
-    const isCurInterrupted = isInterruptedModelMsg(msg);
     const resumedCount = toolInfo.interruptedAttempts.length;
     const isCleanDone = !msg.isStreaming && !isCurInterrupted && !msg.promptFeedback;
     const effectivePlan = mergeResumedExecutionPlan(parsedPlan, toolInfo.carriedPlan, Boolean(msg.isStreaming), isCleanDone);
+    const isOrchGatherLive = Boolean(isOrchGatherMsg && msg.isStreaming && !isCurInterrupted);
+    const isOrchReGatherLive = Boolean(isOrchGatherLive && msg.orchSubKind === 're_gather');
     const isLiveThinking = Boolean(msg.isStreaming && !isCurInterrupted && (msg.thought || '').trim());
     const isThinkingOnly = Boolean(isLiveThinking && !effectivePlan.hasPlan);
+    const isOrchStatusOnly = Boolean(isOrchGatherLive && !effectivePlan.hasPlan && !isThinkingOnly);
     const liveThoughtHeading = isLiveThinking ? extractLatestThoughtHeading(msg.thought) : '';
     const hasTimeline = Boolean(toolInfo.timelineEvents.length || msg.thought || effectivePlan.focus || msg.isStreaming || isCurInterrupted);
-    if (!effectivePlan.hasPlan && toolInfo.rounds === 0 && resumedCount === 0 && !isLiveThinking) return null;
+    if (!effectivePlan.hasPlan && toolInfo.rounds === 0 && resumedCount === 0 && !isLiveThinking && !showOrchGatherPlan) return null;
 
     const msgKey = msg.id || 'plan';
     const isLatestModel = isLatestModelMsg(msg, messages);
@@ -31861,7 +31866,7 @@
     const cachedStr = formatPlanCachedTok(toolInfo.cachedTok);
     const roundsStr = toolInfo.rounds > 0
       ? `${toolInfo.rounds} ${toolInfo.rounds === 1 ? 'round' : 'rounds'}`
-      : (resumedCount > 0 ? `${resumedCount + 1} attempts` : 'Single turn');
+      : (resumedCount > 0 ? `${resumedCount + 1} attempts` : (isOrchGatherLive ? 'Round 1' : 'Single turn'));
     const liveThoughtTokStr = (isThinkingOnly && Number(msg.thoughtTokenCount) > 0)
       ? `${Number(msg.thoughtTokenCount).toLocaleString()} tok`
       : '';
@@ -31890,7 +31895,9 @@
             className: 'zs-plan-pill ' + (allDone ? 'is-done' : (isCurInterrupted ? 'is-warn' : (msg.isStreaming ? 'is-active' : ''))),
             textContent: donePillText,
           })
-        : (isThinkingOnly ? h('span', { className: 'zs-plan-pill is-active', textContent: 'Thinking...' }) : null),
+        : (isOrchGatherLive
+            ? h('span', { className: 'zs-plan-pill is-active', textContent: isOrchReGatherLive ? 'Re-gathering...' : 'Triaging...' })
+            : (isThinkingOnly ? h('span', { className: 'zs-plan-pill is-active', textContent: 'Thinking...' }) : null)),
       isCurInterrupted
         ? h('span', { className: 'zs-plan-pill is-warn', textContent: 'Interrupted' })
         : (resumedCount > 0
@@ -31927,7 +31934,7 @@
 
     const progBar = h('div', { className: 'zs-plan-progress' },
       h('div', {
-        className: 'zs-plan-progress-fill' + (isCurInterrupted ? ' is-warn' : (allDone ? ' is-complete' : (isThinkingOnly ? ' is-thinking' : ''))),
+        className: 'zs-plan-progress-fill' + (isCurInterrupted ? ' is-warn' : (allDone ? ' is-complete' : ((isThinkingOnly || isOrchStatusOnly) ? ' is-thinking' : ''))),
         style: `width:${Math.max(0, Math.min(100, pct))}%;`,
       })
     );
@@ -31952,6 +31959,7 @@
       const focusLabel = effectivePlan.focus
         || (msg.isStreaming && activeStep ? activeStep.title : '')
         || liveThoughtHeading
+        || (isOrchGatherLive ? (isOrchReGatherLive ? 'Orchestrator re-gathering...' : 'Orchestrator triaging...') : '')
         || (isThinkingOnly ? 'Thinking...' : '')
         || (resumedCount > 0 ? `Resumed after ${resumedCount} interrupted ${resumedCount === 1 ? 'attempt' : 'attempts'}` : '')
         || (toolInfo.rounds > 0 ? `Activity timeline · ${tlCount || toolInfo.rounds} step${(tlCount || toolInfo.rounds) === 1 ? '' : 's'}` : 'Activity timeline');
@@ -31980,7 +31988,7 @@
       } else if (msg.isStreaming) {
         tlRows.push(h('div', { className: 'zs-plan-tl-row' },
           h('span', { className: 'zs-plan-tl-dot', 'aria-hidden': 'true' }),
-          h('span', { className: 'zs-plan-tl-detail', textContent: effectivePlan.focus || liveThoughtHeading || (isThinkingOnly ? 'Analyzing and reasoning...' : 'Streaming response...') })
+          h('span', { className: 'zs-plan-tl-detail', textContent: effectivePlan.focus || liveThoughtHeading || (isOrchGatherLive ? (isOrchReGatherLive ? 'Re-gathering requested context...' : 'Analyzing context and planning tool calls...') : (isThinkingOnly ? 'Analyzing and reasoning...' : 'Streaming response...')) })
         ));
       }
 
