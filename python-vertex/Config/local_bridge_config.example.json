@@ -1,0 +1,8 @@
+{
+  "token": "REPLACE_WITH_RANDOM_64_HEX_TOKEN",
+  "trusted_folders": [
+    "C:\\Workspace"
+  ],
+  "default_permission": "review",
+  "drive_root": "G:\\My Drive"
+}
