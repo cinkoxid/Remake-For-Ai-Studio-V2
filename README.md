@@ -14,22 +14,86 @@
 
 ## What's New vs. Original v2.0.0?
 
-Remake for AI Studio V2 builds on upstream v2.0.0 with **57 tracked upgrades** focused on software engineering, agentic workflows, token efficiency, and clean UX:
+Remake for AI Studio V2 transforms upstream `v2.0.0` (`38,135` lines / `2.03 MB`) into a **`70,147`-line (`3.36 MB`)** engineering workspace (**`+32,012` lines**, **`+452` new functions**, **`+63` preference keys**, **`+16` agentic protocol directives**), plus an optional sanitized **`python-vertex/`** companion bridge (**27** core Python modules).
 
 | Area | Highlights |
 | :--- | :--- |
 | **Obsidian Run Settings UI** | Grouped collapsible sections (*Capabilities*, *Automation*, *Workspace & bridges*), crisp SVG icons, glowing bridge cards, inline permission pills, and responsive topbar fit. |
-| **Local Tools Bridge** | Optional `python-vertex/` companion server (`127.0.0.1:8090`) enabling local file read/outline/grep/edit and shell commands with **Ask / Review / Turbo** permission modes & optional Trusted Folders gate. |
-| **Custom MCP Manager** | Configure HTTP, SSE, or stdio MCP servers directly from the UI with OS-protected secrets (Windows DPAPI), JSON import/export, and Microsoft Learn Docs integration. |
-| **Google Docs & Drive Writeback** | Search, read, append, and check open comments via `gdocs` CLI; cloud-first Google Drive writeback with configurable local fallback root. |
-| **Drive File Tools & Code Graph** | On-demand Drive file reading (`OUTLINE` / `GREP` / `READ` slices, PDF & PowerShell scope envelopes), Native RPC Function Calling toggle, and optional SQLite+FTS5 Power Apps Code Graph with SHA-256 freshness validation. |
-| **Smart Orchestrator Mode** | Run round-1 triage/tool-gathering on a fast, cheap executor model and reserve your flagship reasoning model for the final response — visualized with an animated SVG pipeline card. |
-| **Execution Plan & Thought Board** | Live streaming Execution Plan KPI card + animated SVG Thought Discovery & Gap Board with **Live Loop-Kill**, hidden-loop compression ratio, drift detection, and **Rescue Checkpoints** (including A/B model reruns). |
-| **Lossless Compact & Index-Compact** | Non-destructive conversation compaction (Phases 1 & 2, Restore original, Archived turns bar, custom prompt presets) plus standalone File/Artifact Index-Compact. |
-| **Conversation Mode & Quotes** | Minimal chat-bubble HUD toggle, auto-collapsed previous turns with token breakdowns, Antigravity-style unlimited collapsible quotes (`Q1`, `Q2`...) with Add/Edit modals, and unified GFM/Diff/PowerShell code cards. |
-| **Quota Tracker & Resilience** | Persistent Pacific-Time daily per-model quota & 429 tracker (with 7-day stats & inline model dropdown stats), smart Auto-Continue/Rescue, and Long Decode continuation loops. |
+| **Local Tools Bridge** | Optional `python-vertex/` companion server (`127.0.0.1:8090`) enabling local file read/outline/grep/edit and shell commands with **Review / Auto / Turbo** permission modes & optional Trusted Folders gate, plus non-FC text-mode fallback (e.g., Gemma). |
+| **Custom MCP Manager** | Configure HTTP, SSE, or stdio MCP servers directly from the UI with OS-protected secrets (Windows DPAPI), JSON import/export, and Microsoft Learn Docs integration (`@` autocomplete + cached subsection titles). |
+| **Google Docs & Drive Writeback** | Search, read, append, comment, and sync Markdown via `gdocs` CLI; cloud-first Google Drive writeback with configurable local fallback root. |
+| **Drive File Tools & Code Graph** | On-demand Drive file reading (`FIND` / `OUTLINE` / `GREP` / `READ` slices, PDF ToUnicode/OCR & PowerShell `[PS-SCOPE]` envelopes), Native RPC Function Calling toggle, Drive Coverage Patch Timeline, and optional SQLite+FTS5 Power Apps Code Graph with SHA-256 freshness validation. |
+| **Smart Orchestrator Mode** | Keep your flagship reasoning model on round-1 triage & final synthesis while delegating multi-round file/doc gathering to a faster, cheaper executor model — visualized with an animated SVG pipeline card. |
+| **Execution Plan & Thought Board** | Live streaming Execution Plan KPI card + animated SVG Thought Discovery & Gap Board with cumulative multi-round tabs, **Live Loop-Kill**, hidden-loop compression ratio, drift detection, and **Rescue Checkpoints** (with side-by-side A/B model reruns). |
+| **Lossless Compact & Index-Compact** | Non-destructive conversation compaction (Phases 1 & 2, Restore original, Archived turns bar, custom prompt presets) plus standalone File/Artifact Index-Compact with size/AND-OR/excluded filters. |
+| **Conversation Mode & Quotes** | Minimal chat-bubble HUD toggle with `"Typing..."` toggle, auto-collapsed previous turns with token breakdowns, Antigravity-style unlimited collapsible quotes (`Q1`, `Q2`...) with Add/Edit modals, and unified GFM/Diff/PowerShell/Power Fx code cards. |
+| **Context, Artifacts & Notes** | 3-column Context Breakdown & Artifacts manager (`Thoughts` filter, ZIP download, jump-to-turn), Composer Notepad `.txt` attachments, edit-message attachments + clipboard image paste, and local Prompt File Resync. |
+| **Quota Tracker & Resilience** | Persistent Pacific-Time daily per-model quota & 429 tracker (with 7-day stats & inline model dropdown stats), dynamic `ListModels` thinking-level detection (XHigh fix), smart Auto-Continue/Rescue, and AI Studio Drive Sync + multi-format export. |
 
-See **[CHANGELOG.md](CHANGELOG.md)** for the complete item-by-item breakdown.
+See **[CHANGELOG.md](CHANGELOG.md)** for the exhaustive item-by-item breakdown.
+
+---
+
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/run-settings-obsidian.png" alt="Obsidian Run settings panel with Model quota mini-stat, Capabilities, and Automation groups" width="320" /><br />
+      <sub><strong>Obsidian Run settings</strong> — model quota mini-stat, collapsible groups, and inline toggles</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/run-settings-bridges.png" alt="Workspace & bridges cards showing Local tools, MCP tools, Google Docs, and Learn MCP" width="320" /><br />
+      <sub><strong>Workspace &amp; bridges</strong> — Local tools, MCP tools, Google Docs, and Learn MCP with live status &amp; permission pills</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## Real-World Use Case Scenarios
+
+### 1. Editing Large Codebases Without Full File Uploads
+**Problem:** Uploading ten 2,000-line `.yaml`, `.ps1`, or `.ts` files into every turn burns hundreds of thousands of tokens and degrades reasoning quality.  
+**Workflow:**
+1. Enable **Drive file tools** + **Smart Orchestrator mode** (e.g., flagship reasoning model for triage/synthesis, fast Flash Lite model for gathering).
+2. Ask your question normally (e.g., *"Find why the export handler drops empty metadata and patch only the affected block"*).
+3. The gatherer autonomously runs `[[FIND]]` / `[[OUTLINE]]` / `[[GREP]]` / `[[READ]]` slices on Google Drive (with automatic `[PS-SCOPE]` envelopes for PowerShell files and PDF ToUnicode/OCR fallback for specs), deduplicates already-read lines, and hands exact snippets to your flagship model.
+4. Track every read range and patch status in the **Drive Coverage Patch Timeline** (`Mark applied` / `Mark pending`).
+
+### 2. Local Debugging & Patching With Antigravity-Style Approvals
+**Problem:** Copy-pasting snippets between AI Studio and PowerShell/VS Code slows down iterative debugging.  
+**Workflow:**
+1. Start the optional `python-vertex/` bridge (`.\start.ps1`) and enable **Local tools** in **Workspace & bridges**.
+2. Keep permission set to **Review** (default) for safe daily work — every file edit shows a diff approval modal and every shell command requires explicit confirmation — or switch to **Turbo** for hands-free loops.
+3. Let the AI inspect logs, run syntax/AST checks, edit files directly, and verify test output inside one chat.
+
+### 3. Official Docs Research + Internal Specs (Zero Hallucinations)
+**Problem:** Models occasionally mix outdated framework APIs with your internal architecture decisions.  
+**Workflow:**
+1. Enable **Learn MCP** (free official Microsoft Learn docs) and **Google Docs** (`gdocs` CLI).
+2. Type `@` in the composer to reference cached Learn subsections directly, and let the AI pull open comments/headings from your Google Docs design spec.
+3. When **Orchestrator mode** moves to the final turn, it suppresses redundant web searches when cached Learn docs already answer the query — saving both time and tokens.
+
+### 4. Rescuing Long Reasoning Runs & Comparing Models A/B
+**Problem:** High-thinking turns can occasionally spin in loops, hit AI Studio's ~10-minute timeout, or return a 429 quota error after minutes of reasoning.  
+**Workflow:**
+1. Watch live progress on the **Execution Plan** card (`Thinking...` timer + thought tokens) and the **Thought Discovery & Gap Board** (cumulative `R1`/`R2` tabs).
+2. **Live Loop-Kill** automatically detects synonym cycles or hidden loops and halts wasted tokens.
+3. Click **Rescue from thoughts** or pick any checkpoint to fork a **side-by-side A/B run** on an alternate model while checking your **Pacific-Time daily quota** directly inside the model dropdown.
+
+### 5. Keeping Multi-Hour Engineering Chats Lean & Fast
+**Problem:** After 50+ turns with code blocks, logs, and screenshots, context windows fill up and responses slow down.  
+**Workflow:**
+1. Open **Index-Compact** first to replace bulky old code blocks/attachments with tiny indexed stubs — **all prose remains untouched** and every block is 1-click restorable.
+2. When needed, run **Lossless Compact** (Phases 1 & 2) to summarize older turns into a collapsible **Archived turns** bar using your preferred summarizer model & custom prompt preset — non-destructively, with **Restore original** anytime.
+
+### 6. Distraction-Free Reading, Multi-Quoting & Clean Reviews
+**Problem:** Power-user tool telemetry is awesome while building, but noisy when reviewing architecture or brainstorming.  
+**Workflow:**
+1. Toggle **Chat** (**Conversation Mode**) in the topbar to hide tool drawers, plans, thoughts, and token pills into clean human-to-human chat bubbles (with optional hidden `"Typing..."` indicator).
+2. Highlight multiple sections in long answers and click **`""` Quote** (or paste external logs with the composer **Quote** button — **no character limit**). Each excerpt becomes a numbered, collapsible card (`[Q1]`, `[Q2]`) so the AI responds to every point accurately.
+
 
 ---
 
