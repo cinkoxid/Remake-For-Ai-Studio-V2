@@ -10810,7 +10810,7 @@
           objSchema({
             target: strProp('Target spec: sym:<name>, ctrl:<screen>:<control> (or ctrl:<control>), or file:<name>:<from>-<to>.'),
             mode: strProp('Optional slice mode: raw (default, byte-exact) or compact.'),
-            max_chars: intProp('Optional max characters to return (default 4000, max 12000).'),
+            max_chars: intProp('Optional max characters to return (default 10000, max 12000).'),
             offset: intProp('Optional character pagination offset (default 0).'),
             force_refresh: boolProp('Set true to bypass multi-turn PA cache dedupe.'),
           }, ['target']),
@@ -22543,7 +22543,7 @@
         'Call the native functions directly in parallel (do NOT emit [[PA_*]] text markers):',
         '- pa_find_ui(query, screen?, limit?)  - locate visible UI labels, tooltips, accessible labels, Confirm dialogs, component props, and App.Formulas HTML UI text',
         '- pa_search_logic(query, kind?, screen?, limit?)  - search UDFs (fn*), Named Formulas (nf*), UDTs, controls, variables (loc*/col*/gbl*/scp*), and formulas',
-        '- pa_get_block(target, mode="raw", max_chars=8000, offset=0)  - byte-exact raw slice by sym:<name>, ctrl:<screen>:<control>, or file:<name>:<from>-<to> (safe for FXJSON anchors)',
+        '- pa_get_block(target, mode="raw", max_chars=10000, offset=0)  - byte-exact raw slice by sym:<name>, ctrl:<screen>:<control>, or file:<name>:<from>-<to> (safe for FXJSON anchors)',
         '- pa_impact_graph(symbol, direction="both"|"in"|"out", depth=2, edge_types?, limit=40)  - reverse/forward dependency & Dataverse READ/WRITE graph',
         '- pa_trace_screen(screen, depth=2, include_components=true)  - compact skeleton tree, PHASE sections, components, vars, and Dataverse tables',
         `${capText} Reuse prior PA results already in this chat (set force_refresh=true only after an external edit).`
@@ -22554,7 +22554,7 @@
         '[[PA_UI Filter | screen=scrPartners | limit=10]]',
         '[[PA_LOGIC mc_country | kind=all]]',
         '[[PA_SLICE sym:fnOfferDocHubHtml]]',
-        '[[PA_SLICE ctrl:scrPartners:btnSave_Part | max=8000 | offset=0]]',
+        '[[PA_SLICE ctrl:scrPartners:btnSave_Part | max=10000 | offset=0]]',
         '[[PA_SLICE file:scrOffers:120-185]]',
         '[[PA_IMPACT mc_invoice | dir=in | depth=2 | edges=TOUCHES_TABLE_W]]',
         '[[PA_TRACE scrPartners | depth=2]]',
