@@ -67,6 +67,36 @@ See **[CHANGELOG.md](CHANGELOG.md)** for the exhaustive item-by-item breakdown.
       <sub><strong>Conversation Mode + Google Docs &amp; Drive</strong> — clean Q&amp;A using native Google Docs tools (<code>gdocs_sync_md</code>, <code>gdocs_sed</code>, <code>gdocs_append</code>, <code>gdocs_add_comment</code>, <code>gdocs_search</code>) and on-demand Drive file lookup</sub>
     </td>
   </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/context-breakdown-overview.jpg" alt="Context Window and Token Breakdown 3-column Overview modal" width="460" /><br />
+      <sub><strong>Context Window &amp; Token Breakdown</strong> — 3-column inspector for <code>Messages</code>/<code>Thoughts</code>, <code>Files</code> (with duplicate cleanup), and <code>AI</code>/<code>User Artifacts</code> with per-item Save, Exclude, and Delete controls</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/drive-coverage-defrag-map.jpg" alt="Drive Coverage and Defrag Line Coverage Map showing read slices, stale snapshots, and patch timeline" width="460" /><br />
+      <sub><strong>Drive Coverage &amp; Defrag Line Map</strong> — KPI summary, per-file coverage map (<code>Fresh READ</code>, <code>Outline / Grep</code>, <code>Stale</code>, <code>Missing</code>), 1-click <code>Read missing</code> / <code>Restore</code>, and Patch Timeline</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/index-compact-files-artifacts.jpg" alt="Index-Compact Files and Artifacts modal with size filters and live token savings estimate" width="460" /><br />
+      <sub><strong>Index-Compact Files &amp; Artifacts</strong> — replaces heavy code blocks/files with tiny stubs while keeping prose 100% untouched (<code>~88k → ~1.9k tok</code>, 1-click restore)</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/lossless-compact-mode.jpg" alt="Lossless Compact Mode modal with editable summary preview and preservation policies" width="460" /><br />
+      <sub><strong>Lossless Compact Mode</strong> — non-destructive compaction with safety guards, artifact/user preservation policies, summarizer model picker, and editable preview (<code>-43%</code> tokens)</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/thought-board-loop-detection.jpg" alt="Thought Board showing loop detection, SNR badge, Quick Rescue, and collapsed synonym-cycle clusters" width="460" /><br />
+      <sub><strong>Loop Detection &amp; Quick Rescue</strong> — collapses spin-loop clusters (<code>×10</code> synonym cycles), shows SNR &amp; phase/error chips, and provides <code>Checkpoints</code> &amp; <code>Quick Rescue (trimmed)</code></sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/powershell-51-audit-modal.jpg" alt="PowerShell 5.1 Audit modal showing local syntax check and Microsoft Learn MCP verification at zero AI cost" width="460" /><br />
+      <sub><strong>PowerShell 5.1 Audit</strong> — local AST syntax validation + free Microsoft Learn MCP verification (<code>0 AI cost</code>) with <code>Repair-Syntax</code>, <code>Copy MD</code>, and <code>Insert to Composer</code></sub>
+    </td>
+  </tr>
 </table>
 
 ---
