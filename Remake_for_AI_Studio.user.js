@@ -822,7 +822,7 @@
     default: {
       name: 'Antigravity Legacy Dark',
       isDark: true,
-      bg: '#101010',
+      bg: '#000000',
       surface: '#1a1a1a',
       sidebar: '#141414',
       userBubble: '#1c1c1c',
