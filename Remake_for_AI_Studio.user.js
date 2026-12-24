@@ -3167,6 +3167,132 @@
         overscroll-behavior: contain;
         scrollbar-width: thin;
       }
+      .zs-plan-head-bar {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        padding-right: 12px;
+        box-sizing: border-box;
+      }
+      .zs-plan-head-bar > .zs-plan-head {
+        flex: 1;
+        min-width: 0;
+        padding-right: 8px;
+      }
+      .zs-plan-feed-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 3px 8px;
+        border-radius: 999px;
+        border: 1px solid #303030;
+        background: #1b1b1b;
+        color: #9e9e9e;
+        font: inherit;
+        font-size: 11px;
+        font-weight: 500;
+        line-height: 1.3;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+      }
+      .zs-plan-feed-btn:hover { background: #262626; color: #e4e4e4; border-color: #444; }
+      .zs-plan-feed-btn.is-active {
+        color: #8ab4f8;
+        border-color: rgba(138,180,248,0.38);
+        background: rgba(138,180,248,0.12);
+      }
+      #__zero_root.is-light .zs-plan-feed-btn { border-color: #d8dee4; background: #eef1f4; color: #57606a; }
+      #__zero_root.is-light .zs-plan-feed-btn:hover { background: #e2e6ea; color: #1f2328; }
+      #__zero_root.is-light .zs-plan-feed-btn.is-active {
+        color: #1a73e8;
+        border-color: rgba(26,115,232,0.36);
+        background: rgba(26,115,232,0.10);
+      }
+      .zs-plan-card.is-feed-mode .zs-plan-tl-list {
+        margin: 0 14px 12px;
+        padding: 12px 6px 14px;
+        border-left: 0;
+        gap: 7px;
+        max-height: 280px;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
+      }
+      .zs-plan-card.is-feed-mode .zs-plan-tl-list.has-fade-overflow {
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 20%, #000 84%, transparent 100%);
+        mask-image: linear-gradient(to bottom, transparent 0%, #000 20%, #000 84%, transparent 100%);
+      }
+      .zs-plan-feed-card {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 9px 11px;
+        border-radius: 10px;
+        border: 1px solid #2b2b2b;
+        background: #181818;
+        font-size: 12px;
+      }
+      #__zero_root.is-light .zs-plan-feed-card {
+        border-color: #d8dee4;
+        background: #ffffff;
+      }
+      .zs-plan-feed-card-head {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: #d4d4d4;
+        font-size: 12px;
+        font-weight: 500;
+        min-width: 0;
+      }
+      #__zero_root.is-light .zs-plan-feed-card-head { color: #1f2328; }
+      .zs-plan-feed-card-sub {
+        color: #8f8f8f;
+        font-size: 11px;
+        font-weight: 400;
+        white-space: nowrap;
+      }
+      .zs-plan-feed-args {
+        padding: 6px 8px;
+        border-radius: 6px;
+        border: 1px solid #262626;
+        background: #101010;
+        color: #b4b4b4;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 11px;
+        line-height: 1.4;
+        white-space: pre-wrap;
+        word-break: break-word;
+        max-height: 82px;
+        overflow: hidden;
+      }
+      #__zero_root.is-light .zs-plan-feed-args { border-color: #e1e4e8; background: #f6f8fa; color: #24292f; }
+      .zs-plan-feed-out {
+        padding: 4px 2px 0;
+        color: #9e9e9e;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 11px;
+        line-height: 1.4;
+        white-space: pre-wrap;
+        word-break: break-word;
+        max-height: 68px;
+        overflow: hidden;
+      }
+      #__zero_root.is-light .zs-plan-feed-out { color: #57606a; }
+      .zs-plan-feed-label {
+        font-size: 10.5px;
+        font-weight: 600;
+        color: #858585;
+        letter-spacing: 0.01em;
+      }
+      .zs-plan-feed-more {
+        font-size: 11px;
+        color: #7c7c7c;
+        text-align: center;
+        padding: 2px 0;
+      }
       .zs-plan-head {
         display: flex;
         align-items: center;
@@ -3233,7 +3359,8 @@
         transition: transform 0.16s ease;
         flex-shrink: 0;
       }
-      .zs-plan-card.is-open > .zs-plan-head .zs-plan-chev { transform: rotate(180deg); }
+      .zs-plan-card.is-open > .zs-plan-head .zs-plan-chev,
+      .zs-plan-card.is-open > .zs-plan-head-bar > .zs-plan-head .zs-plan-chev { transform: rotate(180deg); }
       .zs-plan-progress {
         height: 6px;
         margin: 0 18px 14px;
@@ -5695,6 +5822,7 @@
     pvPaSrcDir: 'F:\\My Drive\\mediconcept\\Folyamatok\\Vállalatirányítás\\App\\src\\Src',
     pvSaveBackup: false,
     executionPlanEnabled: true,
+    executionPlanFeedMode: false,
     conversationMode: false,
     convShowTyping: true,
     compactPromptPresets: [],
@@ -25458,9 +25586,91 @@
     return card;
   }
 
-  const CONTINUE_USER_PROMPT_RE = /^(?:continue|folytasd|folytatás|go on|keep going|resume|please continue|continue please)[.!?\s]*$/i;
+  const CONTINUE_USER_PROMPT_RE = /^(?:continue|folytasd|folytatás|go on|keep going|resume|please continue|continue please)(?:[\s,.:;!?-]+(?:a\s+script\s+írását|az\s+előzőt|a\s+kódot|pontosan|ahol|abbahagytad|from\s+where|where\s+you|left\s+off|the\s+script|the\s+code|the\s+json|exactly|please|it|writing|generating|kérlek|onnan).*?)?[.!?\s]*$/i;
   let _contCache = { msgs: null, sig: '', map: null };
   const _syncedChainSigs = new Map();
+
+  function normContLangFamily(lang) {
+    const l = String(lang || '').trim().toLowerCase();
+    if (l === 'ps1' || l === 'powershell' || l === 'pwsh' || l === 'ps' || l === 'psm1' || l === 'psd1') return 'powershell';
+    if (l === 'json' || l === 'jsonl' || l === 'jsonc' || l === 'fxjson') return 'json';
+    if (l === 'yaml' || l === 'yml') return 'yaml';
+    if (l === 'js' || l === 'javascript' || l === 'mjs' || l === 'cjs') return 'js';
+    if (l === 'ts' || l === 'typescript') return 'ts';
+    if (l === 'py' || l === 'python') return 'python';
+    return l;
+  }
+
+  function isNonTrivialOverlapLine(line) {
+    const t = String(line || '').trim();
+    if (t.length < 8) return false;
+    if (/^[\{\}\[\]\(\),;:`'"]+$/.test(t)) return false;
+    return true;
+  }
+
+  function mergeCodePartsWithOverlap(parts) {
+    if (!Array.isArray(parts) || !parts.length) return '';
+    let acc = String(parts[0]?.content ?? '').replace(/\r\n?/g, '\n');
+    for (let i = 1; i < parts.length; i++) {
+      const nextRaw = String(parts[i]?.content ?? '').replace(/\r\n?/g, '\n');
+      if (!nextRaw) continue;
+      if (!acc) {
+        acc = nextRaw;
+        continue;
+      }
+      const accTrimEnd = acc.replace(/\n+$/, '');
+      const nextTrimStart = nextRaw.replace(/^\n+/, '');
+      const prevLines = accTrimEnd.split('\n');
+      const nextLines = nextTrimStart.split('\n');
+      const maxK = Math.min(12, prevLines.length, nextLines.length);
+      let dropCount = 0;
+      for (let k = maxK; k >= 1; k--) {
+        let allMatch = true;
+        for (let j = 0; j < k; j++) {
+          if (prevLines[prevLines.length - k + j].trimEnd() !== nextLines[j].trimEnd()) {
+            allMatch = false;
+            break;
+          }
+        }
+        if (!allMatch) continue;
+        if (k === 1 && !isNonTrivialOverlapLine(nextLines[0])) continue;
+        dropCount = k;
+        break;
+      }
+      if (dropCount > 0) {
+        const remainder = nextLines.slice(dropCount).join('\n');
+        acc = remainder ? (accTrimEnd + '\n' + remainder) : accTrimEnd;
+      } else {
+        const needsNewline = !acc.endsWith('\n') && !nextRaw.startsWith('\n');
+        acc = acc + (needsNewline ? '\n' : '') + nextRaw;
+      }
+    }
+    return acc.replace(/\n$/, '');
+  }
+
+  function looksLikeFreshScriptStart(langFam, codeBody) {
+    const head = String(codeBody || '').trimStart().slice(0, 260);
+    if (!head) return false;
+    if (langFam === 'powershell') {
+      return /^(?:<#\s*\.SYNOPSIS|\[CmdletBinding\b|#Requires\s+-Version)/i.test(head);
+    }
+    return false;
+  }
+
+  function makeCodeContChain(lang, fenceChar, fenceLen, rootMsgId, rootAbGroupId, cbIdx, content, isClosed = false) {
+    return {
+      lang: lang || '',
+      fenceChar: fenceChar || '`',
+      fenceLen: fenceLen || 3,
+      rootMsgId,
+      rootAbGroupId: rootAbGroupId || null,
+      isClosed: Boolean(isClosed),
+      parts: [{ msgId: rootMsgId, cbIdx, content }],
+      getMergedCode() {
+        return mergeCodePartsWithOverlap(this.parts);
+      },
+    };
+  }
 
   function resolveCodeContinuations(messages) {
     if (!Array.isArray(messages) || !messages.length) return null;
@@ -25472,18 +25682,23 @@
 
     const byMsgId = new Map();
     let openChain = null;
+    let pendingContinue = false;
+    let lastClosedCandidate = null;
 
     for (let i = 0; i < messages.length; i++) {
       const m = messages[i];
       if (!m) continue;
       if (m.role !== 'model') {
-        if (openChain) {
-          const isShortContinue = (
-            m.role === 'user'
-            && !(m.attachments && m.attachments.length)
-            && CONTINUE_USER_PROMPT_RE.test(String(m.text || '').trim())
-          );
-          if (!isShortContinue) openChain = null;
+        const isShortContinue = (
+          m.role === 'user'
+          && !(m.attachments && m.attachments.length)
+          && String(m.text || '').trim().length <= 160
+          && CONTINUE_USER_PROMPT_RE.test(String(m.text || '').trim())
+        );
+        pendingContinue = isShortContinue;
+        if (!isShortContinue) {
+          openChain = null;
+          lastClosedCandidate = null;
         }
         continue;
       }
@@ -25498,11 +25713,13 @@
         const closeRe = new RegExp('^(?:' + openChain.fenceChar + '{' + openChain.fenceLen + ',})[ \t]*$', 'm');
         const closeMatch = closeRe.exec(rawText);
         const openLangMatch = /^[ \t]*(?:`{3,}|~{3,})[A-Za-z0-9_+.#-]+[^\n]*$/m.exec(rawText);
-        const langLower = String(openChain.lang || '').toLowerCase();
+        const langFam = normContLangFamily(openChain.lang);
         const looksRestarted =
           (openLangMatch && (!closeMatch || openLangMatch.index < closeMatch.index)) ||
           /^[ \t]*\[(?:PRE-FLIGHT|ARTIFACT)\]/m.test(rawText) ||
-          ((langLower === 'json' || langLower === 'jsonl') && /^[ \t]*(?:#{1,6}\s|\*\*|-\s+\*\*)/.test(rawText));
+          (langFam === 'json' && /^[ \t]*(?:#{1,6}\s|\*\*|-\s+\*\*)/.test(rawText));
+
+        // Case 1: Bare continuation (no leading opening fence)
         if (!/^[ \t]*(?:`{3,}|~{3,})/.test(rawText) && !looksRestarted) {
           let contContent = '';
           let restMd = '';
@@ -25520,6 +25737,7 @@
           const partIdx = openChain.parts.length;
           openChain.parts.push({ msgId: m.id, cbIdx: 0, content: contContent });
           if (closedHere) openChain.isClosed = true;
+          pendingContinue = false;
 
           byMsgId.set(m.id, {
             contHead: {
@@ -25535,7 +25753,9 @@
           });
 
           if (closedHere) {
+            const endedChain = openChain;
             openChain = null;
+            lastClosedCandidate = (langFam === 'powershell' || langFam === 'json') ? endedChain : null;
             if (restMd) {
               const restBlocks = parseMarkdownBlocks(restMd);
               let restCodeIdx = 1;
@@ -25548,30 +25768,97 @@
                 }
               }
               if (lastCodeBlock && lastCodeBlock.unclosed) {
-                const newChain = {
-                  lang: lastCodeBlock.lang || '',
-                  fenceChar: lastCodeBlock.fenceChar,
-                  fenceLen: lastCodeBlock.fenceLen,
-                  rootMsgId: m.id,
-                  rootAbGroupId: m.abGroupId || null,
-                  isClosed: false,
-                  parts: [{ msgId: m.id, cbIdx: lastCodeIdx, content: lastCodeBlock.content }],
-                  getMergedCode() {
-                    return this.parts.map(p => p.content).join('').replace(/\n$/, '');
-                  },
-                };
+                const newChain = makeCodeContChain(lastCodeBlock.lang, lastCodeBlock.fenceChar, lastCodeBlock.fenceLen, m.id, m.abGroupId, lastCodeIdx, lastCodeBlock.content, false);
                 const entry = byMsgId.get(m.id);
                 entry.tailChain = newChain;
                 entry.tailCbIdx = lastCodeIdx;
                 openChain = newChain;
+                lastClosedCandidate = null;
               }
             }
           }
           continue;
         }
+
+        // Case 2: User explicitly asked to continue, and model wrote optional short intro prose + fenced block of the same language
+        if (pendingContinue && (langFam === 'powershell' || langFam === 'json')) {
+          const blocks = parseMarkdownBlocks(rawText);
+          const firstCodeIdx = blocks.findIndex(b => b.type === 'code');
+          if (firstCodeIdx >= 0) {
+            const firstCode = blocks[firstCodeIdx];
+            const firstFam = normContLangFamily(firstCode.lang);
+            const prefixProse = blocks.slice(0, firstCodeIdx).map(b => b.content || '').join('\n').trim();
+            const hasOnlyShortIntro = prefixProse.length <= 600 && !/^#{1,6}\s/m.test(prefixProse);
+            if (firstFam === langFam && hasOnlyShortIntro && !looksLikeFreshScriptStart(langFam, firstCode.content)) {
+              const partIdx = openChain.parts.length;
+              openChain.parts.push({ msgId: m.id, cbIdx: 0, content: firstCode.content });
+              if (!firstCode.unclosed) openChain.isClosed = true;
+              byMsgId.set(m.id, {
+                contHead: null,
+                restMd: null,
+                tailChain: openChain,
+                tailCbIdx: 0,
+                fencedContChain: openChain,
+                fencedContPartIdx: partIdx,
+              });
+              pendingContinue = false;
+              if (!firstCode.unclosed) {
+                lastClosedCandidate = openChain;
+                openChain = null;
+              }
+              continue;
+            }
+          }
+        }
         openChain = null;
       }
 
+      // Case 3: Previous PowerShell/JSON block looked closed, user explicitly asked to continue, and this turn continues the same language
+      if (!openChain && pendingContinue && lastClosedCandidate) {
+        const prevFam = normContLangFamily(lastClosedCandidate.lang);
+        if (prevFam === 'powershell' || prevFam === 'json') {
+          const blocks = parseMarkdownBlocks(rawText);
+          const firstCodeIdx = blocks.findIndex(b => b.type === 'code');
+          if (firstCodeIdx >= 0) {
+            const firstCode = blocks[firstCodeIdx];
+            const firstFam = normContLangFamily(firstCode.lang);
+            const prefixProse = blocks.slice(0, firstCodeIdx).map(b => b.content || '').join('\n').trim();
+            const hasOnlyShortIntro = prefixProse.length <= 600 && !/^#{1,6}\s/m.test(prefixProse);
+            if (firstFam === prevFam && hasOnlyShortIntro && !looksLikeFreshScriptStart(prevFam, firstCode.content)) {
+              const partIdx = lastClosedCandidate.parts.length;
+              lastClosedCandidate.parts.push({ msgId: m.id, cbIdx: 0, content: firstCode.content });
+              lastClosedCandidate.isClosed = !firstCode.unclosed;
+              const rootEntry = byMsgId.get(lastClosedCandidate.rootMsgId);
+              if (rootEntry) {
+                rootEntry.tailChain = lastClosedCandidate;
+              } else {
+                byMsgId.set(lastClosedCandidate.rootMsgId, {
+                  contHead: null,
+                  restMd: null,
+                  tailChain: lastClosedCandidate,
+                  tailCbIdx: lastClosedCandidate.parts[0].cbIdx,
+                });
+              }
+              byMsgId.set(m.id, {
+                contHead: null,
+                restMd: null,
+                tailChain: lastClosedCandidate,
+                tailCbIdx: 0,
+                fencedContChain: lastClosedCandidate,
+                fencedContPartIdx: partIdx,
+              });
+              pendingContinue = false;
+              if (firstCode.unclosed) {
+                openChain = lastClosedCandidate;
+                lastClosedCandidate = null;
+              }
+              continue;
+            }
+          }
+        }
+      }
+
+      pendingContinue = false;
       const blocks = parseMarkdownBlocks(rawText);
       let codeIdx = 0;
       let lastCodeBlock = null;
@@ -25583,18 +25870,7 @@
         }
       }
       if (lastCodeBlock && lastCodeBlock.unclosed) {
-        const newChain = {
-          lang: lastCodeBlock.lang || '',
-          fenceChar: lastCodeBlock.fenceChar,
-          fenceLen: lastCodeBlock.fenceLen,
-          rootMsgId: m.id,
-          rootAbGroupId: m.abGroupId || null,
-          isClosed: false,
-          parts: [{ msgId: m.id, cbIdx: lastCodeIdx, content: lastCodeBlock.content }],
-          getMergedCode() {
-            return this.parts.map(p => p.content).join('').replace(/\n$/, '');
-          },
-        };
+        const newChain = makeCodeContChain(lastCodeBlock.lang, lastCodeBlock.fenceChar, lastCodeBlock.fenceLen, m.id, m.abGroupId, lastCodeIdx, lastCodeBlock.content, false);
         byMsgId.set(m.id, {
           contHead: null,
           restMd: null,
@@ -25602,6 +25878,14 @@
           tailCbIdx: lastCodeIdx,
         });
         openChain = newChain;
+        lastClosedCandidate = null;
+      } else if (lastCodeBlock) {
+        const lf = normContLangFamily(lastCodeBlock.lang);
+        lastClosedCandidate = (lf === 'powershell' || lf === 'json')
+          ? makeCodeContChain(lastCodeBlock.lang, lastCodeBlock.fenceChar, lastCodeBlock.fenceLen, m.id, m.abGroupId, lastCodeIdx, lastCodeBlock.content, true)
+          : null;
+      } else {
+        lastClosedCandidate = null;
       }
     }
 
@@ -25946,7 +26230,13 @@
           const stateKey = keyPrefix ? `${keyPrefix}:${curIdx}` : null;
           let contChain = b.contChain || null;
           let contPartIdx = Number.isInteger(b.contPartIdx) ? b.contPartIdx : 0;
-          if (!contChain && contInfo?.tailChain && curIdx === contInfo.tailCbIdx) {
+          if (!contChain && contInfo?.fencedContChain && curIdx === 0) {
+            contChain = contInfo.fencedContChain;
+            contPartIdx = Number.isInteger(contInfo.fencedContPartIdx) ? contInfo.fencedContPartIdx : 0;
+            if (contChain.parts.length > 1) {
+              scheduleAncestorChainPatch(contChain, ctx?.msg?.id, Boolean(ctx?.isStreaming));
+            }
+          } else if (!contChain && contInfo?.tailChain && curIdx === contInfo.tailCbIdx) {
             contChain = contInfo.tailChain;
             contPartIdx = 0;
           }
@@ -27296,7 +27586,7 @@
     }
     const liveMsgs = Z.db?.getActiveMessages?.() || [];
     for (const m of liveMsgs) {
-      if (!m || m.role !== 'model' || !m.isStreaming) continue;
+      if (!isEffectivelyStreamingModelMsg(m, liveMsgs)) continue;
       if (!(m.thought || '').trim() && !(Array.isArray(m.thoughtRounds) && m.thoughtRounds.length > 0)) continue;
       const turn = chatCol.querySelector(`.zs-turn[data-msg-id="${m.id}"]`);
       if (!turn || !turn.isConnected) continue;
@@ -29315,10 +29605,25 @@
     return false;
   }
 
+  function isEffectivelyStreamingModelMsg(msg, messages = null) {
+    if (!msg || msg.role !== 'model' || !msg.isStreaming) return false;
+    const list = Array.isArray(messages) ? messages : (Z.db?.getActiveMessages?.() || []);
+    if (!Array.isArray(list) || !list.length || !msg.id) return Boolean(msg.isStreaming);
+    const idx = list.findIndex(x => x && x.id === msg.id);
+    if (idx < 0) return Boolean(msg.isStreaming);
+    for (let j = idx + 1; j < list.length; j++) {
+      const later = list[j];
+      if (!later) continue;
+      if (later.role === 'user') return false;
+      if (later.role === 'model' && (!msg.abGroupId || later.abGroupId !== msg.abGroupId)) return false;
+    }
+    return true;
+  }
+
   function isLatestModelMsg(msg, messages = null) {
     if (!msg || msg.role !== 'model') return false;
-    if (msg.isStreaming) return true;
     const list = Array.isArray(messages) ? messages : (Z.db?.getActiveMessages?.() || []);
+    if (isEffectivelyStreamingModelMsg(msg, list)) return true;
     for (let i = list.length - 1; i >= 0; i--) {
       const m = list[i];
       if (!m || m.role !== 'model' || m.isGatherPhase) continue;
@@ -29333,7 +29638,7 @@
     if (mode === 'off') return null;
 
     const msgId = String(msg.id || 'anon');
-    const isStreaming = Boolean(msg.isStreaming);
+    const isStreaming = isEffectivelyStreamingModelMsg(msg);
     const hasText = Boolean(String(msg.text || '').trim());
     const rawThought = String(msg.thought || '');
     const storedRounds = Array.isArray(msg.thoughtRounds) ? msg.thoughtRounds : [];
@@ -31117,10 +31422,95 @@
 
   const planTimelineOpenState = new Map();
   const planMatchOpenState = new Map();
+  const planScrollState = new Map();
   const planCardStreamingSeen = new Set();
   const planTimelineAutoCollapsed = new Set();
   const planThoughtAutoCollapsed = new Set();
   const MAX_PLAN_MATCH_PREVIEW_LINES = 80;
+  const PLAN_FEED_MAX_VISIBLE = 6;
+  let planFeedModeFallback = false;
+
+  function isPlanFeedModeEnabled() {
+    const p = Z.db?.store?.prefs;
+    if (p && typeof p.executionPlanFeedMode === 'boolean') return p.executionPlanFeedMode;
+    return planFeedModeFallback;
+  }
+
+  function setPlanFeedModeEnabled(nextVal) {
+    const v = Boolean(nextVal);
+    planFeedModeFallback = v;
+    if (Z.db?.updatePrefs) {
+      try { Z.db.updatePrefs({ executionPlanFeedMode: v }); } catch (_) {}
+    } else if (Z.db?.store?.prefs) {
+      Z.db.store.prefs.executionPlanFeedMode = v;
+    }
+    return v;
+  }
+
+  function capturePlanCardScroll(cardEl, msgKey) {
+    if (!cardEl || !msgKey) return;
+    const prev = planScrollState.get(msgKey) || { bodyTop: 0, bodyStick: true, feedTop: 0, feedStick: true };
+    const bodyEl = cardEl.querySelector('.zs-plan-body');
+    if (bodyEl && bodyEl.scrollHeight > bodyEl.clientHeight + 2) {
+      prev.bodyTop = bodyEl.scrollTop;
+      prev.bodyStick = (bodyEl.scrollHeight - bodyEl.scrollTop - bodyEl.clientHeight) <= 24;
+    }
+    const feedEl = cardEl.querySelector('.zs-plan-tl-list');
+    if (feedEl && feedEl.scrollHeight > feedEl.clientHeight + 2) {
+      prev.feedTop = feedEl.scrollTop;
+      prev.feedStick = (feedEl.scrollHeight - feedEl.scrollTop - feedEl.clientHeight) <= 24;
+    }
+    planScrollState.set(msgKey, prev);
+  }
+
+  function bindAndRestorePlanCardScroll(cardEl, msgKey, isLive) {
+    if (!cardEl || !msgKey) return;
+    const st = planScrollState.get(msgKey) || { bodyTop: 0, bodyStick: Boolean(isLive), feedTop: 0, feedStick: Boolean(isLive) };
+    planScrollState.set(msgKey, st);
+    const bodyEl = cardEl.querySelector('.zs-plan-body');
+    if (bodyEl) {
+      if (st.bodyStick && isLive) bodyEl.scrollTop = bodyEl.scrollHeight;
+      else if (st.bodyTop > 0) bodyEl.scrollTop = Math.min(st.bodyTop, Math.max(0, bodyEl.scrollHeight - bodyEl.clientHeight));
+      bodyEl.addEventListener('scroll', () => {
+        const cur = planScrollState.get(msgKey) || { bodyTop: 0, bodyStick: true, feedTop: 0, feedStick: true };
+        cur.bodyTop = bodyEl.scrollTop;
+        cur.bodyStick = (bodyEl.scrollHeight - bodyEl.scrollTop - bodyEl.clientHeight) <= 24;
+        planScrollState.set(msgKey, cur);
+      }, { passive: true });
+    }
+    const feedEl = cardEl.querySelector('.zs-plan-tl-list');
+    if (feedEl) {
+      if (st.feedStick) feedEl.scrollTop = feedEl.scrollHeight;
+      else if (st.feedTop > 0) feedEl.scrollTop = Math.min(st.feedTop, Math.max(0, feedEl.scrollHeight - feedEl.clientHeight));
+      feedEl.addEventListener('scroll', () => {
+        const cur = planScrollState.get(msgKey) || { bodyTop: 0, bodyStick: true, feedTop: 0, feedStick: true };
+        cur.feedTop = feedEl.scrollTop;
+        cur.feedStick = (feedEl.scrollHeight - feedEl.scrollTop - feedEl.clientHeight) <= 24;
+        planScrollState.set(msgKey, cur);
+      }, { passive: true });
+    }
+  }
+
+  function renderPlanFeedCardEl(ev) {
+    const verb = String(ev.verb || 'Tool');
+    const target = String(ev.target || '').trim();
+    const detail = String(ev.detail || '').trim();
+    const rawBody = String(ev.body || '').trim();
+    const outPreview = rawBody
+      ? rawBody.split(/\r?\n/).slice(0, 6).join('\n')
+      : '';
+    const argsObj = target ? JSON.stringify({ target, ...(detail ? { detail } : {}) }, null, 2) : '';
+    return h('div', { className: 'zs-plan-feed-card' },
+      h('div', { className: 'zs-plan-feed-card-head' },
+        h('span', { textContent: verb }),
+        detail ? h('span', { className: 'zs-plan-feed-card-sub', textContent: `· ${detail}` }) : null
+      ),
+      argsObj ? h('div', { className: 'zs-plan-feed-label', textContent: 'Arguments' }) : null,
+      argsObj ? h('div', { className: 'zs-plan-feed-args', textContent: argsObj }) : null,
+      outPreview ? h('div', { className: 'zs-plan-feed-label', textContent: 'Output' }) : null,
+      outPreview ? h('div', { className: 'zs-plan-feed-out', textContent: outPreview }) : null
+    );
+  }
 
   function parseExecutionPlanAndStrip(rawText, isStreaming = false, isCleanDone = false) {
     const src = String(rawText || '');
@@ -31819,27 +32209,29 @@
   function buildExecutionPlanCardEl(msg, messages, parsedPlan) {
     if (!msg || msg.role !== 'model') return null;
     if (Z.db?.store?.prefs?.executionPlanEnabled === false) return null;
-    const isCurInterrupted = isInterruptedModelMsg(msg);
+    const isEffLive = isEffectivelyStreamingModelMsg(msg, messages);
+    const isSupersededStale = Boolean(msg.isStreaming && !isEffLive);
+    const isCurInterrupted = isInterruptedModelMsg(msg) || isSupersededStale;
     const isOrchGatherMsg = Boolean(msg.isGatherPhase && msg.gatherKind === 'orchestrator');
-    const showOrchGatherPlan = Boolean(isOrchGatherMsg && (msg.isStreaming || isCurInterrupted || Boolean(msg.errorMessage)));
+    const showOrchGatherPlan = Boolean(isOrchGatherMsg && (isEffLive || isCurInterrupted || Boolean(msg.errorMessage)));
     if (msg.isGatherPhase && !showOrchGatherPlan) return null;
 
     const toolInfo = collectPrecedingToolInfo(msg, messages);
     const resumedCount = toolInfo.interruptedAttempts.length;
-    const isCleanDone = !msg.isStreaming && !isCurInterrupted && !msg.promptFeedback;
-    const effectivePlan = mergeResumedExecutionPlan(parsedPlan, toolInfo.carriedPlan, Boolean(msg.isStreaming), isCleanDone);
-    const isOrchGatherLive = Boolean(isOrchGatherMsg && msg.isStreaming && !isCurInterrupted);
+    const isCleanDone = !isEffLive && !isCurInterrupted && !msg.promptFeedback;
+    const effectivePlan = mergeResumedExecutionPlan(parsedPlan, toolInfo.carriedPlan, isEffLive, isCleanDone);
+    const isOrchGatherLive = Boolean(isOrchGatherMsg && isEffLive && !isCurInterrupted);
     const isOrchReGatherLive = Boolean(isOrchGatherLive && msg.orchSubKind === 're_gather');
-    const isLiveThinking = Boolean(msg.isStreaming && !isCurInterrupted && (msg.thought || '').trim());
+    const isLiveThinking = Boolean(isEffLive && !isCurInterrupted && (msg.thought || '').trim());
     const isThinkingOnly = Boolean(isLiveThinking && !effectivePlan.hasPlan);
     const isOrchStatusOnly = Boolean(isOrchGatherLive && !effectivePlan.hasPlan && !isThinkingOnly);
     const liveThoughtHeading = isLiveThinking ? extractLatestThoughtHeading(msg.thought) : '';
-    const hasTimeline = Boolean(toolInfo.timelineEvents.length || msg.thought || effectivePlan.focus || msg.isStreaming || isCurInterrupted);
+    const hasTimeline = Boolean(toolInfo.timelineEvents.length || msg.thought || effectivePlan.focus || isEffLive || isCurInterrupted);
     if (!effectivePlan.hasPlan && toolInfo.rounds === 0 && resumedCount === 0 && !isLiveThinking && !showOrchGatherPlan) return null;
 
     const msgKey = msg.id || 'plan';
     const isLatestModel = isLatestModelMsg(msg, messages);
-    if (msg.isStreaming) {
+    if (isEffLive) {
       planCardStreamingSeen.add(msgKey);
       planTimelineAutoCollapsed.delete(msgKey);
       planThoughtAutoCollapsed.delete(msgKey);
@@ -31847,16 +32239,17 @@
       planTimelineAutoCollapsed.add(msgKey);
       planTimelineOpenState.set(msgKey, false);
     }
-    const isStickyLive = Boolean(msg.isStreaming);
+    const isFeedMode = isPlanFeedModeEnabled();
+    const isStickyLive = Boolean(isEffLive);
     const isCardOpen = planCardOpenState.has(msgKey)
       ? planCardOpenState.get(msgKey)
-      : Boolean(msg.isStreaming || isLatestModel || isCurInterrupted || msg.promptFeedback);
+      : Boolean(isEffLive || (isLatestModel && !isSupersededStale) || isCurInterrupted || msg.promptFeedback);
     const isTlOpen = planTimelineOpenState.has(msgKey)
       ? planTimelineOpenState.get(msgKey)
-      : Boolean(msg.isStreaming || isCurInterrupted || (!effectivePlan.hasPlan && (toolInfo.rounds > 0 || resumedCount > 0)));
+      : Boolean(isEffLive || isCurInterrupted || (!effectivePlan.hasPlan && (toolInfo.rounds > 0 || resumedCount > 0)));
 
     const totalMs = (Number(msg.durationMs) || 0) + toolInfo.totalMs;
-    const liveStartTs = (msg.isStreaming && totalMs <= 0 && Number.isFinite(Number(msg.timestamp)) && Number(msg.timestamp) > 0)
+    const liveStartTs = (isEffLive && totalMs <= 0 && Number.isFinite(Number(msg.timestamp)) && Number(msg.timestamp) > 0)
       ? Number(msg.timestamp)
       : 0;
     const elapsedStr = totalMs > 0
@@ -31875,8 +32268,8 @@
     const settledCount = effectivePlan.completedCount + skippedCount;
     const pct = effectivePlan.totalCount > 0
       ? Math.round((settledCount / effectivePlan.totalCount) * 100)
-      : (isCurInterrupted ? 50 : (msg.isStreaming ? 35 : 100));
-    const allDone = effectivePlan.totalCount > 0 && settledCount >= effectivePlan.totalCount && !msg.isStreaming && !isCurInterrupted;
+      : (isCurInterrupted ? 50 : (isEffLive ? 35 : 100));
+    const allDone = effectivePlan.totalCount > 0 && settledCount >= effectivePlan.totalCount && !isEffLive && !isCurInterrupted;
     const donePillText = skippedCount > 0
       ? `${effectivePlan.completedCount} / ${effectivePlan.totalCount} done (${skippedCount} skipped)`
       : `${effectivePlan.completedCount} / ${effectivePlan.totalCount} done`;
@@ -31885,6 +32278,7 @@
       className: 'zs-plan-card'
         + (isCardOpen ? ' is-open' : '')
         + (isStickyLive ? ' is-sticky-live' : '')
+        + (isFeedMode ? ' is-feed-mode' : '')
         + (isCurInterrupted ? ' is-interrupted' : ''),
       'data-zs-plan-for': msgKey,
     });
@@ -31892,7 +32286,7 @@
     const kpis = h('span', { className: 'zs-plan-kpis' },
       effectivePlan.totalCount > 0
         ? h('span', {
-            className: 'zs-plan-pill ' + (allDone ? 'is-done' : (isCurInterrupted ? 'is-warn' : (msg.isStreaming ? 'is-active' : ''))),
+            className: 'zs-plan-pill ' + (allDone ? 'is-done' : (isCurInterrupted ? 'is-warn' : (isEffLive ? 'is-active' : ''))),
             textContent: donePillText,
           })
         : (isOrchGatherLive
@@ -31931,6 +32325,23 @@
       kpis,
       h('span', { className: 'zs-plan-chev', 'aria-hidden': 'true' }, makePlanChevronSvg('down'))
     );
+    const feedToggleBtn = h('button', {
+      type: 'button',
+      className: 'zs-plan-feed-btn' + (isFeedMode ? ' is-active' : ''),
+      textContent: isFeedMode ? 'Fade ON' : 'Fade',
+      title: isFeedMode ? 'Switch back to classic timeline view' : 'Switch to Antigravity-style fading feed view (latest steps)',
+      'aria-pressed': isFeedMode ? 'true' : 'false',
+      onClick: (e) => {
+        e.stopPropagation();
+        const nextMode = !isPlanFeedModeEnabled();
+        setPlanFeedModeEnabled(nextMode);
+        const turnEl = card.closest('.zs-turn');
+        if (turnEl) {
+          syncExecutionPlanOnTurn(turnEl, msg, Z.db?.getActiveMessages?.() || messages || [], parsedPlan);
+        }
+      },
+    });
+    const headBar = h('div', { className: 'zs-plan-head-bar' }, headBtn, feedToggleBtn);
 
     const progBar = h('div', { className: 'zs-plan-progress' },
       h('div', {
@@ -31955,17 +32366,40 @@
 
     if (hasTimeline) {
       const activeStep = effectivePlan.steps.find(s => s.status === 'in_progress');
-      const tlCount = compactPlanTimelineEvents(toolInfo.timelineEvents).length;
+      const compactEvents = compactPlanTimelineEvents(toolInfo.timelineEvents);
+      const tlCount = compactEvents.length;
       const focusLabel = effectivePlan.focus
-        || (msg.isStreaming && activeStep ? activeStep.title : '')
+        || (isEffLive && activeStep ? activeStep.title : '')
         || liveThoughtHeading
         || (isOrchGatherLive ? (isOrchReGatherLive ? 'Orchestrator re-gathering...' : 'Orchestrator triaging...') : '')
         || (isThinkingOnly ? 'Thinking...' : '')
         || (resumedCount > 0 ? `Resumed after ${resumedCount} interrupted ${resumedCount === 1 ? 'attempt' : 'attempts'}` : '')
         || (toolInfo.rounds > 0 ? `Activity timeline · ${tlCount || toolInfo.rounds} step${(tlCount || toolInfo.rounds) === 1 ? '' : 's'}` : 'Activity timeline');
 
-      const compactEvents = compactPlanTimelineEvents(toolInfo.timelineEvents);
-      const tlRows = compactEvents.map((ev, evIdx) => renderPlanTimelineRow(ev, `${msgKey}:${evIdx}:${ev.verb || ev.kind || ''}:${ev.target || ''}`));
+      const tlRows = [];
+      if (isFeedMode) {
+        const visibleEvents = compactEvents.length > PLAN_FEED_MAX_VISIBLE
+          ? compactEvents.slice(-PLAN_FEED_MAX_VISIBLE)
+          : compactEvents;
+        const hiddenCount = Math.max(0, compactEvents.length - visibleEvents.length);
+        if (hiddenCount > 0) {
+          tlRows.push(h('div', { className: 'zs-plan-feed-more', textContent: `… ${hiddenCount} earlier step${hiddenCount === 1 ? '' : 's'} hidden` }));
+        }
+        visibleEvents.forEach((ev, evIdx) => {
+          const isLatestStructured = evIdx === visibleEvents.length - 1 && (ev.body || '').trim().length > 0;
+          if (isLatestStructured) {
+            tlRows.push(renderPlanFeedCardEl(ev));
+          } else {
+            tlRows.push(renderPlanTimelineRow(ev, `${msgKey}:feed:${hiddenCount + evIdx}:${ev.verb || ev.kind || ''}:${ev.target || ''}`));
+          }
+        });
+      } else {
+        for (let evIdx = 0; evIdx < compactEvents.length; evIdx++) {
+          const ev = compactEvents[evIdx];
+          tlRows.push(renderPlanTimelineRow(ev, `${msgKey}:${evIdx}:${ev.verb || ev.kind || ''}:${ev.target || ''}`));
+        }
+      }
+
       if (msg.thought) {
         const thLabel = isLiveThinking
           ? (msg.thoughtTokenCount ? `Thinking · ${Number(msg.thoughtTokenCount).toLocaleString()} tok` : 'Thinking')
@@ -31978,14 +32412,16 @@
         ));
       }
       if (isCurInterrupted) {
-        const curLabel = (!(msg.text || '').trim() && (msg.thought || '').trim()) ? 'Thinking interrupted' : 'Generation interrupted';
+        const curLabel = isSupersededStale
+          ? 'Superseded by newer message'
+          : ((!(msg.text || '').trim() && (msg.thought || '').trim()) ? 'Thinking interrupted' : 'Generation interrupted');
         const curDetail = msg.thoughtTokenCount ? `· ${Number(msg.thoughtTokenCount).toLocaleString()} tok` : '';
         tlRows.push(h('div', { className: 'zs-plan-tl-row is-interrupted', title: String(msg.errorMessage || curLabel) },
-          h('span', { className: 'zs-plan-tl-pill is-warn', textContent: 'Interrupted' }),
+          h('span', { className: 'zs-plan-tl-pill is-warn', textContent: isSupersededStale ? 'Stopped' : 'Interrupted' }),
           h('span', { className: 'zs-plan-tl-target', textContent: curLabel }),
           curDetail ? h('span', { className: 'zs-plan-tl-detail', textContent: curDetail }) : null
         ));
-      } else if (msg.isStreaming) {
+      } else if (isEffLive) {
         tlRows.push(h('div', { className: 'zs-plan-tl-row' },
           h('span', { className: 'zs-plan-tl-dot', 'aria-hidden': 'true' }),
           h('span', { className: 'zs-plan-tl-detail', textContent: effectivePlan.focus || liveThoughtHeading || (isOrchGatherLive ? (isOrchReGatherLive ? 'Re-gathering requested context...' : 'Analyzing context and planning tool calls...') : (isThinkingOnly ? 'Analyzing and reasoning...' : 'Streaming response...')) })
@@ -32008,13 +32444,14 @@
           elapsedStr ? h('span', { className: 'zs-plan-tl-meta', textContent: elapsedStr }) : null,
           h('span', { className: 'zs-plan-tl-chev', 'aria-hidden': 'true' }, makePlanChevronSvg('down'))
         );
-        const tlList = h('div', { className: 'zs-plan-tl-list' }, ...tlRows);
+        const applyFade = isFeedMode && tlRows.length > 2;
+        const tlList = h('div', { className: 'zs-plan-tl-list' + (applyFade ? ' has-fade-overflow' : '') }, ...tlRows);
         tlWrap.append(tlHead, tlList);
         bodyEl.appendChild(tlWrap);
       }
     }
 
-    card.append(headBtn, progBar, bodyEl);
+    card.append(headBar, progBar, bodyEl);
     return card;
   }
 
@@ -32034,6 +32471,8 @@
     if (!turnEl) return;
     const mdHost = turnEl.querySelector('.zs-turn-body') || turnEl.querySelector(':scope > .zs-md');
     const oldCard = turnEl.querySelector('.zs-plan-card');
+    const msgKey = msg?.id || 'plan';
+    if (oldCard) capturePlanCardScroll(oldCard, msgKey);
     const nextCard = buildExecutionPlanCardEl(msg, messages, parsedPlan);
     collapseThoughtUnderCompletedPlan(turnEl, msg, parsedPlan);
     if (!nextCard) {
@@ -32043,6 +32482,7 @@
     if (oldCard) oldCard.replaceWith(nextCard);
     else if (mdHost) mdHost.insertAdjacentElement('beforebegin', nextCard);
     else turnEl.appendChild(nextCard);
+    bindAndRestorePlanCardScroll(nextCard, msgKey, isEffectivelyStreamingModelMsg(msg, messages));
   }
 
   function renderTurnMarkdown(container, text, keyPrefix = '', ctx = null) {
