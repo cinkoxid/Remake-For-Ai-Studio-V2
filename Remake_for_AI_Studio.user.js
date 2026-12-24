@@ -1343,11 +1343,12 @@
       .zs-prompt-item.in-set { border-left: 2px solid var(--ais-accent, #8ab4f8); }
       .zs-prompt-item.set-excluded { opacity: 0.45; }
       .zs-folder-head.is-promptset { background: var(--ais-accent-dim, rgba(138,180,248,0.15)); box-shadow: inset 0 0 0 1px var(--ais-accent-border, rgba(138,180,248,0.36)); }
-      .zs-promptset-chip { font-size: 9.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 1px 6px; border-radius: 8px; background: var(--ais-accent, #8ab4f8); color: #0b1220; white-space: nowrap; }
+      .zs-promptset-chip { font-size: 9.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 1px 6px; border-radius: 8px; background: var(--ais-accent, #8ab4f8); color: #0b1220; white-space: nowrap; flex-shrink: 0; }
+      .zs-folder-set-cb { flex-shrink: 0; width: 14px; height: 14px; margin: 0 2px 0 0; accent-color: var(--ais-accent, #8ab4f8); cursor: pointer; }
       .zs-nav-act.promptset-on { color: var(--ais-accent, #8ab4f8); opacity: 1; }
       .zs-prompt-item.editing { background: var(--ais-surface, #1e1f20); border-color: var(--ais-accent, #8ab4f8); cursor: default; }
       .zs-prompt-row { display: flex; align-items: center; gap: 7px; min-width: 0; }
-      .zs-prompt-row input[type="radio"] { flex-shrink: 0; accent-color: var(--ais-accent, #8ab4f8); cursor: pointer; }
+      .zs-prompt-row input[type="radio"], .zs-prompt-row input[type="checkbox"] { flex-shrink: 0; accent-color: var(--ais-accent, #8ab4f8); cursor: pointer; }
       .zs-prompt-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
       .zs-prompt-name { font-size: 12.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ais-text, #e3e3e3); }
       .zs-prompt-first { font-size: 11.5px; color: var(--ais-muted, #9aa0a6); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -36689,6 +36690,32 @@
     const psSetId = kind === 'prompt' ? 'folder:' + folder.id : null;
     const psActive = Boolean(psSetId && (Z.db?.getChatSystemPromptId?.(Z.db?.getActiveChat?.()) === psSetId));
     const psInfo = psActive ? Z.db?.buildPromptSetFromFolder?.(folder) : null;
+    const psPartial = Boolean(psActive && psInfo && psInfo.totalCount > 0 && psInfo.includedIds.length > 0 && psInfo.includedIds.length < psInfo.totalCount);
+    const psCb = kind === 'prompt' ? h('input', {
+      type: 'checkbox',
+      className: 'zs-folder-set-cb',
+      checked: psActive,
+      title: psActive
+        ? 'Stop using this folder as the active prompt set'
+        : 'Use ALL prompts in this folder as the active system instruction (prompt set)',
+      'aria-label': psActive
+        ? `Deactivate prompt set for folder ${folder.title || 'Untitled folder'}`
+        : `Use all prompts in folder ${folder.title || 'Untitled folder'} as system instruction`,
+      onClick: (e) => {
+        e.stopPropagation();
+      },
+      onChange: (e) => {
+        e.stopPropagation();
+        Z.db?.setChatSystemPrompt?.(psActive ? null : psSetId);
+        renderPromptsList();
+        renderStatus();
+        Z.tokens?.scheduleTokenRefresh?.(true);
+      },
+    }) : null;
+    if (psCb) {
+      psCb.checked = psActive;
+      psCb.indeterminate = psPartial;
+    }
     const headEl = h('div', {
       className: 'zs-folder-head' + (folder.starred ? ' is-starred' : '') + (isRenaming ? ' editing' : '') + (isConfirmDel ? ' confirming-del' : '') + (psActive ? ' is-promptset' : ''),
       onClick: () => {
@@ -36716,6 +36743,7 @@
       },
     },
       h('span', { className: 'zs-folder-arrow', textContent: isOpen ? '▾' : '▸' }),
+      psCb,
       h('span', { className: 'zs-folder-ic' }, makeSvg(folder.starred ? ICONS.star : (isOpen ? ICONS.folderOpen : ICONS.folder), 14)),
       titleNode,
       psActive ? h('span', {
@@ -36767,18 +36795,6 @@
                       Z.db?.toggleFolderStar?.(kind, folder.id);
                     },
                   }, makeSvg(folder.starred ? ICONS.star : ICONS.starOutline, 13)),
-                  kind === 'prompt' ? h('button', {
-                    type: 'button',
-                    className: 'zs-nav-act' + (psActive ? ' promptset-on' : ''),
-                    title: psActive ? 'Stop using this folder as the prompt set' : 'Use ALL prompts in this folder as the system instruction (prompt set)',
-                    onClick: (e) => {
-                      e.stopPropagation();
-                      Z.db?.setChatSystemPrompt?.(psActive ? null : psSetId);
-                      renderPromptsList();
-                      renderStatus();
-                      Z.tokens?.scheduleTokenRefresh?.(true);
-                    },
-                  }, makeSvg(psActive ? ICONS.check : ICONS.book || ICONS.folderOpen, 13)) : null,
                   h('button', {
                     type: 'button',
                     className: 'zs-nav-act',
