@@ -12,6 +12,12 @@
 
 ---
 
+## Acknowledgments
+
+A huge thank you to **[WyccStreams aka Alex(GoD) aka darthalex2014](https://github.com/darthalex2014/Remake-For-Ai-Studio)** for creating the original **Remake for AI Studio** userscript (`v2.0.0`) — this V2 fork wouldn't exist without that incredible foundation!
+
+---
+
 ## What's New vs. Original v2.0.0?
 
 Remake for AI Studio V2 transforms upstream `v2.0.0` (`38,135` lines / `2.03 MB`) into a **`70,147`-line (`3.36 MB`)** engineering workspace (**`+32,012` lines**, **`+452` new functions**, **`+63` preference keys**, **`+16` agentic protocol directives**), plus an optional sanitized **`python-vertex/`** companion bridge (**27** core Python modules).
@@ -185,12 +191,6 @@ See **[python-vertex/README.md](python-vertex/README.md)** for full details.
 - `python-vertex/Config/` ships only with `.example.json` templates; live configs and secrets are strictly `.gitignore`d.
 - The local bridge listens on **`127.0.0.1` only** and requires a random bearer token generated on your machine.
 - In `Review` (default) mode, every local file edit and shell command requires your explicit approval in a modal before execution.
-
----
-
-## Acknowledgments
-
-A huge thank you to **[WyccStreams aka Alex(GoD) aka darthalex2014](https://github.com/darthalex2014/Remake-For-Ai-Studio)** for creating the original **Remake for AI Studio** userscript (`v2.0.0`) — this V2 fork wouldn't exist without that incredible foundation!
 
 ---
 
