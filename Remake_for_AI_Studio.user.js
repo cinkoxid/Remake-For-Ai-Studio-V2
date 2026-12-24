@@ -1340,6 +1340,11 @@
       .zs-prompt-item { flex-shrink: 0; border-radius: 10px; border: 1px solid transparent; padding: 7px 9px; display: flex; flex-direction: column; gap: 6px; cursor: pointer; transition: background-color 0.12s, border-color 0.12s; }
       .zs-prompt-item:hover { background: var(--ais-hover, rgba(255,255,255,0.06)); }
       .zs-prompt-item.active { background: var(--ais-accent-dim, rgba(138,180,248,0.15)); border-color: var(--ais-accent-border, rgba(138,180,248,0.36)); }
+      .zs-prompt-item.in-set { border-left: 2px solid var(--ais-accent, #8ab4f8); }
+      .zs-prompt-item.set-excluded { opacity: 0.45; }
+      .zs-folder-head.is-promptset { background: var(--ais-accent-dim, rgba(138,180,248,0.15)); box-shadow: inset 0 0 0 1px var(--ais-accent-border, rgba(138,180,248,0.36)); }
+      .zs-promptset-chip { font-size: 9.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 1px 6px; border-radius: 8px; background: var(--ais-accent, #8ab4f8); color: #0b1220; white-space: nowrap; }
+      .zs-nav-act.promptset-on { color: var(--ais-accent, #8ab4f8); opacity: 1; }
       .zs-prompt-item.editing { background: var(--ais-surface, #1e1f20); border-color: var(--ais-accent, #8ab4f8); cursor: default; }
       .zs-prompt-row { display: flex; align-items: center; gap: 7px; min-width: 0; }
       .zs-prompt-row input[type="radio"] { flex-shrink: 0; accent-color: var(--ais-accent, #8ab4f8); cursor: pointer; }
@@ -6638,6 +6643,15 @@
     const idx = list.findIndex(x => x && x.id === folderId);
     if (idx < 0) return false;
     list.splice(idx, 1);
+    if (k === 'prompt') {
+      for (const ch of store.chats) {
+        if (ch && ch.systemPromptId === 'folder:' + folderId) {
+          ch.systemPromptId = null;
+          store.dirtyChats.add(ch.id);
+        }
+      }
+      if (store.prefs.activeSystemId === 'folder:' + folderId) store.prefs.activeSystemId = null;
+    }
     const items = k === 'prompt' ? store.prompts : store.chats;
     for (const it of items) {
       if (it && it.folderId === folderId) {
@@ -7157,7 +7171,8 @@
       return null;
     }
     let sid = c.systemPromptId !== undefined ? (c.systemPromptId || null) : null;
-    if (sid && !store.prompts.some(p => p.id === sid)) {
+    const sidValid = sid && (isPromptSetId(sid) ? Boolean(getPromptSetFolder(sid)) : store.prompts.some(p => p.id === sid));
+    if (sid && !sidValid) {
       sid = null;
       c.systemPromptId = null;
       markChatDirty(c.id);
@@ -7182,9 +7197,65 @@
     return nextId;
   }
 
+  // ---- Prompt sets: a prompt FOLDER can be bound as the system instruction (id = "folder:<folderId>") ----
+  const PROMPT_SET_PREFIX = 'folder:';
+  function isPromptSetId(id) {
+    return typeof id === 'string' && id.startsWith(PROMPT_SET_PREFIX) && id.length > PROMPT_SET_PREFIX.length;
+  }
+  function getPromptSetFolder(setId) {
+    if (!isPromptSetId(setId)) return null;
+    const fid = setId.slice(PROMPT_SET_PREFIX.length);
+    return getFolders('prompt').find(f => f && f.id === fid) || null;
+  }
+  function getPromptSetMembers(folder) {
+    if (!folder) return [];
+    return (store.prompts || [])
+      .filter(p => p && p.folderId === folder.id)
+      .sort((a, b) => String(a.title || '').localeCompare(String(b.title || ''), undefined, { numeric: true, sensitivity: 'base' }));
+  }
+  function buildPromptSetFromFolder(folderOrId) {
+    const folder = typeof folderOrId === 'string'
+      ? getFolders('prompt').find(f => f && f.id === folderOrId)
+      : folderOrId;
+    if (!folder) return null;
+    const excl = new Set(Array.isArray(folder.promptSetExcluded) ? folder.promptSetExcluded : []);
+    const members = getPromptSetMembers(folder);
+    const included = members.filter(p => !excl.has(p.id) && String(p.text || '').trim());
+    const text = included.length
+      ? `# Prompt set: ${folder.title || 'Untitled folder'}\n\n` + included
+          .map(p => `## ${p.title || 'Untitled'}\n\n${String(p.text).trim()}`)
+          .join('\n\n---\n\n')
+      : '';
+    return {
+      id: PROMPT_SET_PREFIX + folder.id,
+      title: `${folder.title || 'Untitled folder'} (${included.length}/${members.length} prompts)`,
+      text,
+      isPromptSet: true,
+      folderId: folder.id,
+      includedIds: included.map(p => p.id),
+      totalCount: members.length,
+    };
+  }
+  function toggleFolderPromptExcluded(folderId, promptId, forceExcluded = null) {
+    const f = getFolders('prompt').find(x => x && x.id === folderId);
+    if (!f || !promptId) return null;
+    const set = new Set(Array.isArray(f.promptSetExcluded) ? f.promptSetExcluded : []);
+    const nextEx = forceExcluded === null ? !set.has(promptId) : Boolean(forceExcluded);
+    if (nextEx) set.add(promptId); else set.delete(promptId);
+    f.promptSetExcluded = Array.from(set);
+    f.updatedAt = Date.now();
+    markFoldersDirty(true);
+    Z.emit('folders:changed', { kind: 'prompt' });
+    return nextEx;
+  }
+
   function getActiveSystemPrompt(chat = null) {
     const sid = getChatSystemPromptId(chat);
     if (!sid) return null;
+    if (isPromptSetId(sid)) {
+      const set = buildPromptSetFromFolder(getPromptSetFolder(sid));
+      return set && set.text ? set : null;
+    }
     return store.prompts.find(p => p.id === sid) || null;
   }
 
@@ -8064,6 +8135,11 @@
     syncActivePromptFromChat,
     setChatSystemPrompt,
     getActiveSystemPrompt,
+    isPromptSetId,
+    getPromptSetFolder,
+    getPromptSetMembers,
+    buildPromptSetFromFolder,
+    toggleFolderPromptExcluded,
   };
 
   initDb();
@@ -36610,8 +36686,11 @@
       titleNode = nmEl;
     }
 
+    const psSetId = kind === 'prompt' ? 'folder:' + folder.id : null;
+    const psActive = Boolean(psSetId && (Z.db?.getChatSystemPromptId?.(Z.db?.getActiveChat?.()) === psSetId));
+    const psInfo = psActive ? Z.db?.buildPromptSetFromFolder?.(folder) : null;
     const headEl = h('div', {
-      className: 'zs-folder-head' + (folder.starred ? ' is-starred' : '') + (isRenaming ? ' editing' : '') + (isConfirmDel ? ' confirming-del' : ''),
+      className: 'zs-folder-head' + (folder.starred ? ' is-starred' : '') + (isRenaming ? ' editing' : '') + (isConfirmDel ? ' confirming-del' : '') + (psActive ? ' is-promptset' : ''),
       onClick: () => {
         if (renamingFolderKey === fKey) return;
         if (confirmingDeleteFolderKey === fKey) {
@@ -36639,6 +36718,11 @@
       h('span', { className: 'zs-folder-arrow', textContent: isOpen ? '▾' : '▸' }),
       h('span', { className: 'zs-folder-ic' }, makeSvg(folder.starred ? ICONS.star : (isOpen ? ICONS.folderOpen : ICONS.folder), 14)),
       titleNode,
+      psActive ? h('span', {
+        className: 'zs-promptset-chip',
+        title: psInfo && psInfo.text ? `Active prompt set: ${psInfo.includedIds.length} of ${psInfo.totalCount} prompts, ~${Math.ceil(psInfo.text.length / 4).toLocaleString()} tokens. Uncheck prompts to exclude them.` : 'Active prompt set is empty (no included non-empty prompts) - no system instruction is sent.',
+        textContent: psInfo && psInfo.text ? `SET ${psInfo.includedIds.length}/${psInfo.totalCount}` : 'SET EMPTY',
+      }) : null,
       isRenaming
         ? h('button', {
             type: 'button',
@@ -36683,6 +36767,18 @@
                       Z.db?.toggleFolderStar?.(kind, folder.id);
                     },
                   }, makeSvg(folder.starred ? ICONS.star : ICONS.starOutline, 13)),
+                  kind === 'prompt' ? h('button', {
+                    type: 'button',
+                    className: 'zs-nav-act' + (psActive ? ' promptset-on' : ''),
+                    title: psActive ? 'Stop using this folder as the prompt set' : 'Use ALL prompts in this folder as the system instruction (prompt set)',
+                    onClick: (e) => {
+                      e.stopPropagation();
+                      Z.db?.setChatSystemPrompt?.(psActive ? null : psSetId);
+                      renderPromptsList();
+                      renderStatus();
+                      Z.tokens?.scheduleTokenRefresh?.(true);
+                    },
+                  }, makeSvg(psActive ? ICONS.check : ICONS.book || ICONS.folderOpen, 13)) : null,
                   h('button', {
                     type: 'button',
                     className: 'zs-nav-act',
@@ -40987,6 +41083,15 @@
     let folderRenameFocusTarget = null;
 
     const buildPromptItemNode = ({ p, m }) => {
+      const inSetFolder = p.folderId && activeSysId === 'folder:' + p.folderId
+        ? (Z.db.getFolders?.('prompt') || []).find(x => x && x.id === p.folderId) : null;
+      const inSet = Boolean(inSetFolder);
+      const setExcluded = inSet && Array.isArray(inSetFolder.promptSetExcluded) && inSetFolder.promptSetExcluded.includes(p.id);
+      const toggleSetMember = () => {
+        Z.db.toggleFolderPromptExcluded?.(inSetFolder.id, p.id);
+        renderStatus();
+        Z.tokens?.scheduleTokenRefresh?.(true);
+      };
       const isSys = activeSysId === p.id;
       const isConfirmDel = confirmingDeletePromptId === p.id;
       const firstLine = getFirstLinePreview(p.text);
@@ -41007,7 +41112,7 @@
       };
 
       const row = h('div', {
-        className: 'zs-prompt-item' + (isSys ? ' active' : '') + (isConfirmDel ? ' confirming-del' : ''),
+        className: 'zs-prompt-item' + (isSys ? ' active' : '') + (inSet ? ' in-set' : '') + (setExcluded ? ' set-excluded' : '') + (isConfirmDel ? ' confirming-del' : ''),
         'data-prompt-id': p.id,
         onClick: () => {
           if (confirmingDeletePromptId === p.id) {
@@ -41015,6 +41120,7 @@
             renderPromptsList();
             return;
           }
+          if (inSet) { toggleSetMember(); return; }
           applyPromptSelection(p.id);
         },
         onPointerenter: (e) => {
@@ -41036,14 +41142,22 @@
         },
       },
         h('div', { className: 'zs-prompt-row' },
-          h('input', {
-            type: 'radio',
-            name: '__zero_sys_prompt',
-            title: 'Bind to current chat as System Instruction',
-            checked: isSys,
-            onClick: (e) => e.stopPropagation(),
-            onChange: () => applyPromptSelection(p.id),
-          }),
+          inSet
+            ? h('input', {
+                type: 'checkbox',
+                title: 'Include this prompt in the active prompt set',
+                checked: !setExcluded,
+                onClick: (e) => e.stopPropagation(),
+                onChange: () => toggleSetMember(),
+              })
+            : h('input', {
+                type: 'radio',
+                name: '__zero_sys_prompt',
+                title: 'Bind to current chat as System Instruction',
+                checked: isSys,
+                onClick: (e) => e.stopPropagation(),
+                onChange: () => applyPromptSelection(p.id),
+              }),
           makeStarIndicatorBtn('prompt', p),
           h('div', { className: 'zs-prompt-main' }, nameEl, firstEl),
           h('button', {
