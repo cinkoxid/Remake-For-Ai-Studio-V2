@@ -46688,23 +46688,63 @@
     const quotaPop = h('div', { className: 'zs-quota-pop', onClick: (e) => e.stopPropagation() });
     const quotaDot = h('span', { className: 'zs-hdr-quota-dot', 'aria-hidden': 'true' });
     const quotaLbl = h('span', { textContent: 'Quota' });
+    const closeQuotaPopover = () => {
+      quotaOpen = false;
+      hdrQuotaBtn.classList.remove('open');
+      quotaPop.classList.remove('open');
+    };
+    const ensureQuotaPopPortal = () => {
+      const host = document.getElementById('__zero_root');
+      if (host && quotaPop.parentElement !== host) {
+        host.appendChild(quotaPop);
+      }
+    };
+    const positionQuotaPopover = (anchorEl = null) => {
+      ensureQuotaPopPortal();
+      const target = (anchorEl && typeof anchorEl.getBoundingClientRect === 'function')
+        ? anchorEl
+        : hdrQuotaBtn;
+      const rect = target.getBoundingClientRect();
+      const vw = Math.max(320, Number(window.innerWidth) || 1280);
+      const vh = Math.max(240, Number(window.innerHeight) || 720);
+      const popW = Math.min(410, vw - 20);
+      let topPx = (rect && rect.height > 0) ? Math.round(rect.bottom + 6) : 50;
+      if (topPx + 220 > vh) topPx = Math.max(8, vh - 220);
+      let rightPx = (rect && rect.width > 0) ? Math.round(vw - rect.right) : 16;
+      const maxRight = Math.max(8, vw - popW - 8);
+      rightPx = Math.max(8, Math.min(rightPx, maxRight));
+      quotaPop.style.top = `${topPx}px`;
+      quotaPop.style.right = `${rightPx}px`;
+      quotaPop.style.left = 'auto';
+    };
+    const openQuotaPopover = (anchorEl = null) => {
+      try {
+        const rendered = renderQuotaPopover();
+        if (!rendered) {
+          closeQuotaPopover();
+          return false;
+        }
+        quotaOpen = true;
+        hdrQuotaBtn.classList.add('open');
+        positionQuotaPopover(anchorEl);
+        quotaPop.classList.add('open');
+        return true;
+      } catch (err) {
+        console.warn('[ZS quota] Failed to open quota popover:', err);
+        closeQuotaPopover();
+        return false;
+      }
+    };
     const hdrQuotaBtn = h('button', {
       type: 'button',
       className: 'zs-hdr-quota-pill',
       title: 'Local daily request & token counter (resets midnight Pacific Time). Click for details.',
       onClick: (e) => {
         e.stopPropagation();
-        quotaOpen = !quotaOpen;
-        hdrQuotaBtn.classList.toggle('open', quotaOpen);
         if (quotaOpen) {
-          renderQuotaPopover();
-          const rect = hdrQuotaBtn.getBoundingClientRect();
-          const rightPx = Math.max(8, Math.round(window.innerWidth - rect.right));
-          quotaPop.style.top = `${Math.round(rect.bottom + 6)}px`;
-          quotaPop.style.right = `${rightPx}px`;
-          quotaPop.classList.add('open');
+          closeQuotaPopover();
         } else {
-          quotaPop.classList.remove('open');
+          openQuotaPopover(hdrQuotaBtn);
         }
       },
     }, quotaDot, quotaLbl);
@@ -46712,8 +46752,8 @@
 
     const renderQuotaPopover = () => {
       const sum = Z.rpc?.getModelQuotaSummary?.(Z.db?.store?.prefs?.modelId);
-      if (!sum) return;
-      quotaPop.innerHTML = '';
+      if (!sum) return false;
+      quotaPop.replaceChildren();
       quotaPop.appendChild(
         h('div', { className: 'zs-quota-hdr' },
           h('span', { className: 'zs-quota-title', textContent: quotaTab === 'week' ? '7-Day Usage & Limits (PT)' : `Daily Usage (${sum.dayKey} PT)` }),
@@ -46788,7 +46828,7 @@
               h('span', { className: 'zs-quota-sub', style: 'margin:0;', textContent: 'Limits snapshot per day' })
             )
           );
-          return;
+          return true;
         }
       }
       quotaPop.appendChild(
@@ -46869,6 +46909,7 @@
           })
         )
       );
+      return true;
     };
 
     const syncQuotaUi = () => {
@@ -46886,15 +46927,17 @@
     Z.on('quota:updated', syncQuotaUi);
     Z.on('rpc:status', syncQuotaUi);
     Z.on('prefs:updated', syncQuotaUi);
-    Z.on('quota:open', () => {
-      if (!quotaOpen) hdrQuotaBtn.click();
-      else renderQuotaPopover();
+    Z.on('quota:open', (payload) => {
+      openQuotaPopover(payload?.anchorEl || hdrQuotaBtn);
     });
     document.addEventListener('click', (e) => {
-      if (quotaOpen && !hdrQuotaWrap.contains(e.target)) {
-        quotaOpen = false;
-        hdrQuotaBtn.classList.remove('open');
-        quotaPop.classList.remove('open');
+      if (quotaOpen && !hdrQuotaWrap.contains(e.target) && !quotaPop.contains(e.target)) {
+        closeQuotaPopover();
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (quotaOpen && e.key === 'Escape') {
+        closeQuotaPopover();
       }
     });
     setTimeout(syncQuotaUi, 400);
@@ -49389,13 +49432,13 @@
       hidden: true,
       onClick: (e) => {
         e.stopPropagation();
-        Z.emit?.('quota:open');
+        Z.emit?.('quota:open', { anchorEl: modelQuotaMini });
       },
       onKeydown: (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
           e.stopPropagation();
-          Z.emit?.('quota:open');
+          Z.emit?.('quota:open', { anchorEl: modelQuotaMini });
         }
       },
     });
