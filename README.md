@@ -47,6 +47,10 @@ Live thought discovery nodes (`Bugs`, `Catches`, `Found`, `Plan/Code`), animated
 Real-time thought classification during streaming alongside a multi-step `3 / 4 done` resumed Execution Plan checklist. 
 The language is based on the generate content. Don't be scared of my hungarian language ;)
 
+### Execution Plan & Targeted File Analysis
+![Execution Plan showing grep search, targeted TXT line reads, and paginated Power Apps YAML slices](docs/screenshots/execution-plan-file-analysis.png)
+On-demand file reading inside the Execution Plan activity timeline: `grep` search (`9 hits`), targeted `.txt` line reads (`#L938-1001`, `#L1101-1176`), and paginated Power Apps `PA Slice` reads (`scrOffers.pa.yaml L1814-1828`, `L1829-1845` with character-offset continuation), completing `4 / 4 done` in `148.1s` across `2 rounds` (`Thought for 126.0s`). *Note: The display language in the Execution Plan and step labels is not hardcoded — it dynamically follows the language of the generated response (shown in Hungarian here because the prompt/response was in Hungarian).*
+
 ### Loop Detection & Quick Rescue
 ![Thought Board showing loop detection, SNR badge, Quick Rescue, and collapsed synonym-cycle clusters](docs/screenshots/thought-board-loop-detection.jpg)
 
