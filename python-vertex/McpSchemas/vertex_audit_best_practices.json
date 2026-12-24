@@ -1,0 +1,26 @@
+{
+  "name": "vertex_audit_best_practices",
+  "description": "Feltöltött vagy megadott PowerShell és Power Apps/Azure YAML forráskódok teljes körű auditálása a hivatalos Microsoft Best Practice és kódolási szabályok szerint. Lokális determinisztikus statikus kódellenőrzést kombinál a Microsoft Learn MCP szerver élő referenciáival és kódmintáival.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "code": {
+        "type": "string",
+        "description": "Az auditálandó forráskód szövege"
+      },
+      "file_path": {
+        "type": "string",
+        "description": "Opcionális fájl elérési út a helyi lemezen"
+      },
+      "language": {
+        "type": "string",
+        "enum": ["powershell", "yaml", "payaml", "fxyaml"],
+        "description": "Opcionális nyelv megjelölés"
+      },
+      "enrich_with_learn_mcp": {
+        "type": "boolean",
+        "description": "Hivatalos Microsoft Learn MCP dokumentáció és javítási minta automatikus lehívása a feltárt szabályokhoz (alapértelmezett: true)"
+      }
+    }
+  }
+}

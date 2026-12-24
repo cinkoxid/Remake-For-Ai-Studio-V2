@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Secrets & Live Runtime Config (NEVER commit!)
+python-vertex/Config/gcp_vertex_sa.json
+python-vertex/Config/local_bridge_config.json
+python-vertex/Config/mcp_servers.json
+python-vertex/Config/mcp_secrets*
+python-vertex/Config/vertex_billing_tracker.json
+python-vertex/Config/vertex_direct_activity.json
+python-vertex/Config/swarm_live_state.json
+python-vertex/Config/*.dpapi
+python-vertex/Config/*.key
+python-vertex/Config/*.pem
+*.env
+.env.*
+
+# Runtime Data & Caches
+python-vertex/Config/SwarmSessions/*
+!python-vertex/Config/SwarmSessions/.gitkeep
+python-vertex/Config/AiStudioCache/*
+!python-vertex/Config/AiStudioCache/.gitkeep
+python-vertex/Config/SessionKnowledge/*
+!python-vertex/Config/SessionKnowledge/.gitkeep
+python-vertex/Config/VectorIndex/*
+!python-vertex/Config/VectorIndex/.gitkeep
+python-vertex/Config/Attachments/*
+!python-vertex/Config/Attachments/.gitkeep
+python-vertex/Config/Exports/*
+!python-vertex/Config/Exports/.gitkeep
+python-vertex/Config/Logs/*
+!python-vertex/Config/Logs/.gitkeep
+
+# OS / Editor noise
+.DS_Store
+Thumbs.db
+*.bak
+*.bak_*
+*.lock

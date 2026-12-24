@@ -1,0 +1,27 @@
+{
+  "name": "vertex_microsoft_learn_search",
+  "description": "Közvetlen keresés, kódminta-lekérés vagy cikkletöltés a hivatalos Microsoft Learn MCP szerverről (https://learn.microsoft.com/api/mcp). Hiteles Microsoft dokumentáció, Azure SDK, PowerShell és Power Platform architektúra irányelvek lehívására.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "query": {
+        "type": "string",
+        "description": "Keresési kifejezés, téma vagy URL"
+      },
+      "action": {
+        "type": "string",
+        "enum": ["search", "code", "fetch"],
+        "description": "Művelet: 'search' (dokumentáció keresés), 'code' (ellenőrzött kódminták keresése), 'fetch' (teljes cikk Markdown formátumban)"
+      },
+      "language": {
+        "type": "string",
+        "description": "Opcionális programozási nyelv kódmintákhoz (pl. powershell, csharp, python, yaml, typescript)"
+      },
+      "token_budget": {
+        "type": "integer",
+        "description": "Opcionális kontextus token korlát (alapértelmezett: 2000)"
+      }
+    },
+    "required": ["query"]
+  }
+}

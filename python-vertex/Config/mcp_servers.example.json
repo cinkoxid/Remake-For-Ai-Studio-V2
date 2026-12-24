@@ -1,0 +1,12 @@
+{
+  "servers": [
+    {
+      "id": "microsoft-learn",
+      "name": "Microsoft Learn Docs",
+      "transport": "streamable_http",
+      "url": "https://learn.microsoft.com/api/mcp",
+      "enabled": true,
+      "auth_type": "none"
+    }
+  ]
+}
