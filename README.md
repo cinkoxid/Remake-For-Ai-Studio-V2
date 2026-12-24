@@ -47,6 +47,26 @@ See **[CHANGELOG.md](CHANGELOG.md)** for the exhaustive item-by-item breakdown.
       <sub><strong>Workspace &amp; bridges</strong> — Local tools, MCP tools, Google Docs, and Learn MCP with live status &amp; permission pills</sub>
     </td>
   </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/thought-board-orchestrator.jpg" alt="Thought Board, Smart Orchestrator SVG pipeline, and Execution Plan live telemetry" width="460" /><br />
+      <sub><strong>Thought Board &amp; Smart Orchestrator</strong> — live thought discovery nodes (<code>Bugs</code>, <code>Catches</code>, <code>Found</code>, <code>Plan/Code</code>), animated <code>Triage → Gather → Synthesize</code> pipeline with round savings, and live Execution Plan bar</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/thought-board-execution-plan.jpg" alt="Thought Board streaming response with resumed Execution Plan checklist" width="460" /><br />
+      <sub><strong>Streaming Thought Board &amp; Execution Plan</strong> — real-time thought classification during streaming alongside a multi-step <code>3 / 4 done</code> resumed Execution Plan checklist</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/conversation-mode-local-tools.jpg" alt="Conversation Mode chat bubbles running Local Tools PowerShell queries and summarizing a script" width="460" /><br />
+      <sub><strong>Conversation Mode + Local Tools</strong> — distraction-free chat-bubble HUD executing local system queries, listing scripts, and summarizing files via the optional PythonVertex bridge</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/conversation-mode-gdocs-gdrive.jpg" alt="Conversation Mode showing Google Docs tools and Google Drive File Tools search results" width="460" /><br />
+      <sub><strong>Conversation Mode + Google Docs &amp; Drive</strong> — clean Q&amp;A using native Google Docs tools (<code>gdocs_sync_md</code>, <code>gdocs_sed</code>, <code>gdocs_append</code>, <code>gdocs_add_comment</code>, <code>gdocs_search</code>) and on-demand Drive file lookup</sub>
+    </td>
+  </tr>
 </table>
 
 ---
@@ -132,6 +152,12 @@ See **[python-vertex/README.md](python-vertex/README.md)** for full details.
 - `python-vertex/Config/` ships only with `.example.json` templates; live configs and secrets are strictly `.gitignore`d.
 - The local bridge listens on **`127.0.0.1` only** and requires a random bearer token generated on your machine.
 - In `Review` (default) mode, every local file edit and shell command requires your explicit approval in a modal before execution.
+
+---
+
+## Acknowledgments
+
+A huge thank you to **[WyccStreams aka Alex(GoD) aka darthalex2014](https://github.com/darthalex2014/Remake-For-Ai-Studio)** for creating the original **Remake for AI Studio** userscript (`v2.0.0`) — this V2 fork wouldn't exist without that incredible foundation!
 
 ---
 
