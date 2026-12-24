@@ -41375,6 +41375,10 @@
           } else {
             target = rest.slice(0, 120) || verb;
           }
+          if (isErr) {
+            const errM = String(body || '').match(/STDERR:\s*\n([^\n]+)/) || String(body || '').match(/STDOUT:\s*\n([^\n]+)/);
+            if (errM) detail = (detail ? detail + ' — ' : '') + errM[1].trim().slice(0, 110);
+          }
         } else {
           target = rest.slice(0, 120) || verb;
         }
@@ -41790,6 +41794,7 @@
                 : null
             );
             stepEl.appendChild(stepHead);
+            if (hasBody && st.isErr) stepEl.classList.add('is-open');
             if (hasBody) {
               stepEl.appendChild(h('pre', { className: 'zs-tool-step-body' + (st.isErr ? ' is-err' : ''), textContent: st.body }));
             }
