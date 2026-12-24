@@ -6,10 +6,10 @@
 // @author       WyccStreams aka Alex(GoD) aka darthalex2014
 // @copyright    2026, WyccStreams aka Alex(GoD) aka darthalex2014
 // @license      PolyForm-Noncommercial-1.0.0
-// @homepageURL  https://github.com/cinkoxid/Remake-For-Ai-Studio-V2
-// @supportURL   https://github.com/cinkoxid/Remake-For-Ai-Studio-V2/issues
-// @downloadURL  https://raw.githubusercontent.com/cinkoxid/Remake-For-Ai-Studio-V2/main/Remake_for_AI_Studio.user.js
-// @updateURL    https://raw.githubusercontent.com/cinkoxid/Remake-For-Ai-Studio-V2/main/Remake_for_AI_Studio.user.js
+// @homepageURL  https://github.com/darthalex2014/Remake-For-Ai-Studio
+// @supportURL   https://github.com/darthalex2014/Remake-For-Ai-Studio/issues
+// @downloadURL  https://raw.githubusercontent.com/darthalex2014/Remake-For-Ai-Studio/main/Remake_for_AI_Studio.user.js
+// @updateURL    https://raw.githubusercontent.com/darthalex2014/Remake-For-Ai-Studio/main/Remake_for_AI_Studio.user.js
 // @match        https://aistudio.google.com/*
 // @noframes
 // @run-at       document-start
@@ -5662,7 +5662,7 @@
     pvLocalCmdAllowlist: [],
     pvLocalCmdTimeoutSec: 30,
     pvLocalTrustedFolders: true,
-    pvLocalDriveRoot: 'G:\\My Drive',
+    pvLocalDriveRoot: 'F:\\My Drive',
     pvDriveWritebackPrimary: 'cloud_drive_id',
     pvMcpEnabled: false,
     pvMcpSelectedServers: [],
@@ -5686,7 +5686,7 @@
     orchestratorFallbackOnErr: true,
     orchestratorPreferGoogleOnFinal: true,
     thoughtBoardMode: 'auto',
-    pvPaSrcDir: 'C:\\Workspace\\PowerApps\\src\\Src',
+    pvPaSrcDir: 'F:\\My Drive\\mediconcept\\Folyamatok\\Vállalatirányítás\\App\\src\\Src',
     pvSaveBackup: false,
     executionPlanEnabled: true,
     conversationMode: false,
@@ -5695,8 +5695,8 @@
     compactSystemPrompt: '',
     compactStructurePrompt: '',
     pvSavePaths: {
-      ps1: 'C:\\Workspace\\scripts\\tempscript.ps1',
-      json: 'C:\\Workspace\\scripts\\json\\tempscript.json',
+      ps1: 'D:\\PharmaProject\\Scripts\\tempscript.ps1',
+      json: 'D:\\PharmaProject\\Scripts\\json\\tempscript.json',
     },
     bookmarks: [],
   };
@@ -20779,8 +20779,8 @@
 
   const PV_DEFAULT_URL = 'http://127.0.0.1:8090';
   const PV_DEFAULT_PATHS = {
-    ps1: 'C:\\Workspace\\scripts\\tempscript.ps1',
-    json: 'C:\\Workspace\\scripts\\json\\tempscript.json',
+    ps1: 'D:\\PharmaProject\\Scripts\\tempscript.ps1',
+    json: 'D:\\PharmaProject\\Scripts\\json\\tempscript.json',
   };
   const _pvAstCache = new Map();
   let _pvBridgeState = {
@@ -20994,7 +20994,7 @@
     }
   }
 
-  const PV_DEFAULT_PA_SRC_DIR = 'C:\\Workspace\\PowerApps\\src\\Src';
+  const PV_DEFAULT_PA_SRC_DIR = 'F:\\My Drive\\mediconcept\\Folyamatok\\Vállalatirányítás\\App\\src\\Src';
   const PV_FXJSON_KEYS = ['defs', 'protect', 'formulas', 'remove', 'screens', 'mounts', 'patches', 'budgets'];
   const _pvFxAuditCache = new Map();
 
@@ -23622,7 +23622,7 @@
           'local_list_dir',
           'List files and subdirectories in an allowed local Windows directory (via PythonVertex bridge).',
           objSchema({
-            dir_path: strProp('Absolute directory path (e.g. C:\\Workspace\\scripts).'),
+            dir_path: strProp('Absolute directory path (e.g. D:\\PharmaProject\\Scripts).'),
             max_entries: intProp('Optional max entries (default 80, max 200).'),
           }, ['dir_path']),
         ],
@@ -23709,10 +23709,10 @@
         `LOCAL WORKSPACE TOOLS (PythonVertex bridge, preset=${preset}, text call mode): available calls: ${names}.`,
         'To execute a tool, output ONLY the standalone call on its own line (never inside code fences or backticks):',
         '- local_run_cmd("Get-Hostname") or local_run_cmd({"command":"hostname","shell":"powershell"})',
-        '- local_list_dir("C:\\Workspace\\scripts")',
-        '- local_outline_file("C:\\Workspace\\scripts\\example.ps1")',
-        '- local_grep_file("C:\\Workspace\\scripts\\example.ps1", "pattern")',
-        '- local_read_lines("C:\\Workspace\\scripts\\example.ps1", 1, 120)',
+        '- local_list_dir("D:\\PharmaProject\\Scripts")',
+        '- local_outline_file("D:\\PharmaProject\\Scripts\\example.ps1")',
+        '- local_grep_file("D:\\PharmaProject\\Scripts\\example.ps1", "pattern")',
+        '- local_read_lines("D:\\PharmaProject\\Scripts\\example.ps1", 1, 120)',
         '- local_edit_block({"file_path":"...","target_text":"...","replacement_text":"..."})',
         'Use absolute Windows paths. Do not wrap PowerShell commands in `powershell -Command "..."` redundantly.',
         'Stop immediately after emitting tool call line(s) and wait for [TOOL RESULT]. If denied_by_user, ask or propose an alternative.',
@@ -23720,7 +23720,7 @@
     }
     return [
       `LOCAL TOOLS & BRIDGE (PythonVertex, preset=${preset}, native function calling): available functions: ${names}.`,
-      'Use absolute Windows paths (e.g. C:\\Workspace\\...). For local_edit_block, read exact surrounding lines first. For Drive writeback, prefer drive_write_file with file_id (cloud-primary, configurable local Drive root fallback). Never edit .gdoc/.gsheet/.gslides as text — use gdocs_* tools instead.',
+      'Use absolute Windows paths (e.g. D:\\PharmaProject\\...). For local_edit_block, read exact surrounding lines first. For Drive writeback, prefer drive_write_file with file_id (cloud-primary, configurable local Drive root fallback). Never edit .gdoc/.gsheet/.gslides as text — use gdocs_* tools instead.',
       'If a user denies an action (status="denied_by_user"), ask or propose an alternative.',
     ].join('\n');
   }
@@ -24191,9 +24191,9 @@
           const dec = await pvPromptLocalApprovalModal({
             kind: 'cmd',
             title: 'Approve Drive writeback',
-            subtitle: `Primary: ${prefs.pvDriveWritebackPrimary || 'cloud_drive_id'} · Fallback: ${prefs.pvLocalDriveRoot || 'G:\\My Drive'}`,
+            subtitle: `Primary: ${prefs.pvDriveWritebackPrimary || 'cloud_drive_id'} · Fallback: ${prefs.pvLocalDriveRoot || 'F:\\My Drive'}`,
             command: `File: ${lc.args.file_name}\nDrive ID: ${lc.args.file_id || '(none — will use local fallback)'}\nRelative path: ${lc.args.local_rel_path || '(none)'}\nBytes: ${String(lc.args.content || '').length}`,
-            cwd: prefs.pvLocalDriveRoot || 'G:\\My Drive',
+            cwd: prefs.pvLocalDriveRoot || 'F:\\My Drive',
             shell: 'drive',
             classification: { reason: 'Runs backup + BOM/CRLF + AST gate before upload' },
           });
@@ -24211,7 +24211,7 @@
             preset: wbPreset,
             user_approved: userApproved,
             trusted_folders_only: prefs.pvLocalTrustedFolders !== false,
-            args: Object.assign({}, lc.args, { local_drive_root: prefs.pvLocalDriveRoot || 'G:\\My Drive' }),
+            args: Object.assign({}, lc.args, { local_drive_root: prefs.pvLocalDriveRoot || 'F:\\My Drive' }),
           },
         });
         const wd = wbRes.data || {};
@@ -24333,7 +24333,8 @@
           items.push({ ok: false, status: d.status || 'error', error: em, body: `[LOCAL-CMD-ERROR] ${lc.raw}\n${em}` });
         } else {
           const meta = `exit=${d.exit_code}${d.timed_out ? ' TIMED_OUT' : ''}${d.truncated ? ' TRUNCATED' : ''} (${d.duration_ms || 0}ms)`;
-          const outParts = [`[LOCAL-CMD] ${meta}`];
+          const cmdLabel = String(lc.command || lc.raw || '').replace(/\s+/g, ' ').trim().slice(0, 120);
+          const outParts = [`[LOCAL-CMD] ${cmdLabel ? cmdLabel + ' · ' : ''}${meta}`];
           if (d.stdout) outParts.push(`STDOUT:\n${d.stdout}`);
           if (d.stderr) outParts.push(`STDERR:\n${d.stderr}`);
           items.push({
@@ -24538,10 +24539,10 @@
             h('input', {
               type: 'text',
               className: 'zs-pv-input',
-              value: String(prefs.pvLocalDriveRoot || 'G:\\My Drive'),
-              placeholder: 'G:\\My Drive',
+              value: String(prefs.pvLocalDriveRoot || 'F:\\My Drive'),
+              placeholder: 'F:\\My Drive',
               onChange: (e) => {
-                const v = e.target.value.trim() || 'G:\\My Drive';
+                const v = e.target.value.trim() || 'F:\\My Drive';
                 prefs.pvLocalDriveRoot = v;
                 Z.db?.markPrefsDirty?.(true);
                 pvBridgeApiFetch('/api/local_tools/config', { method: 'POST', body: { local_drive_root: v } });
@@ -25263,7 +25264,7 @@
             })).filter(it => it.severity === 'err' || it.severity === 'warn');
             const infoOnly = (aRes.info_count || 0) > 0 && issues.length === 0;
             const okTxt = infoOnly ? `✓ FXJSON (${aRes.info_count} info)` : '✓ FXJSON';
-            const okTtl = `Repair-Syntax + system_prompt.txt static check: OK (${aRes.analysis_duration_sec ?? 0}s). Click to open full audit.`;
+            const okTtl = `Repair-Syntax + Coding3.txt static check: OK (${aRes.analysis_duration_sec ?? 0}s). Click to open full audit.`;
             renderLintBadgeInto(lintBadgeBtn, issues, 'FXJSON (Repair-Syntax + GATE)', okTxt, okTtl, true, () => launchCardAudit('audit'));
           });
         } else if (astFenceLang && pvGetConfig().autoAstCheck) {
@@ -37280,7 +37281,7 @@
   }
 
   function formatPromptSyncTitle(p) {
-    if (!p?.syncFileName) return 'Link & resync from local file (e.g. system_prompt.txt)';
+    if (!p?.syncFileName) return 'Link & resync from local file (e.g. Coding3.txt)';
     const ts = p.syncUpdatedAt ? ` · synced ${fmtTime(p.syncUpdatedAt)}` : '';
     return `Resync from ${p.syncFileName}${ts} (Shift+Click to change file)`;
   }
@@ -41364,7 +41365,19 @@
         const pair = lMap[sub] || ['Local', false];
         verb = pair[0];
         isErr = pair[1];
-        target = rest.slice(0, 120) || verb;
+        if (sub === 'CMD') {
+          const emExit = rest.match(/\bexit=(-?\d+)\b/i);
+          if (emExit && parseInt(emExit[1], 10) !== 0) isErr = true;
+          const sepIdx = rest.indexOf(' · ');
+          if (sepIdx >= 0) {
+            target = rest.slice(0, sepIdx).slice(0, 120) || verb;
+            detail = rest.slice(sepIdx + 3).slice(0, 140);
+          } else {
+            target = rest.slice(0, 120) || verb;
+          }
+        } else {
+          target = rest.slice(0, 120) || verb;
+        }
       } else if (mlocCall) {
         const opMap = {
           run_cmd: 'Ran cmd',
@@ -49552,7 +49565,7 @@
           type: 'text',
           className: 'zs-pv-input',
           value: String(val || ''),
-          placeholder: `C:\\Workspace\\scripts\\tempscript.${normExt}`,
+          placeholder: `D:\\PharmaProject\\Scripts\\tempscript.${normExt}`,
           onChange: (e) => {
             pathsObj[ext] = String(e.target.value || '').trim();
             Z.db.markPrefsDirty(true);
@@ -49586,7 +49599,7 @@
       const newPathInp = h('input', {
         type: 'text',
         className: 'zs-pv-input',
-        placeholder: 'C:\\Workspace\\scripts\\file.yaml',
+        placeholder: 'D:\\PharmaProject\\Scripts\\file.yaml',
       });
       const addPathBtn = h('button', {
         type: 'button',
@@ -49621,7 +49634,7 @@
           h('div', { className: 'zs-pv-sec-title' }, h('span', { textContent: 'PythonVertex Bridge' }), statusBadge),
           h('div', { className: 'zs-pv-row' }, urlInp, pingBtn),
           makePrefCheck('Auto AST check on completed artifacts', 'pvAutoAstCheck', true, 'Runs real PS 5.1 AST + PSSA, Python AST, and .pa.yaml checks via PythonVertex'),
-          makePrefCheck('Auto FXJSON check (Repair-Syntax + GATE)', 'pvAutoFxJsonCheck', true, 'Runs deterministic Repair-Syntax -DryRun + system_prompt.txt static check on completed .json FXJSON blocks'),
+          makePrefCheck('Auto FXJSON check (Repair-Syntax + GATE)', 'pvAutoFxJsonCheck', true, 'Runs deterministic Repair-Syntax -DryRun + Coding3.txt static check on completed .json FXJSON blocks'),
           makePrefCheck('Enrich Audit with free Learn MCP docs', 'pvAuditEnrichLearn', true, 'Fetches official docs from learn.microsoft.com/api/mcp inside Audit modal (0 Vertex AI cost)'),
           makePrefCheck('Use cached Learn MCP sources (KB)', 'pvUseCachedLearnSources', true, 'Injects enabled per-chat cached Microsoft Learn sources into outgoing context'),
           makePrefCheck('Auto Learn MCP tool ([[LEARN_*]])', 'pvLearnAutoTool', false, 'Allows AI to automatically fetch Microsoft Learn docs into this chat cache (0 Vertex AI cost)'),
