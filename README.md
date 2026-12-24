@@ -38,42 +38,53 @@ See **[CHANGELOG.md](CHANGELOG.md)** for the exhaustive item-by-item breakdown.
 
 ### Thought Board & Smart Orchestrator
 ![Thought Board, Smart Orchestrator SVG pipeline, and Execution Plan live telemetry](docs/screenshots/thought-board-orchestrator.jpg)
+
 Live thought discovery nodes (`Bugs`, `Catches`, `Found`, `Plan/Code`), animated `Triage → Gather → Synthesize` pipeline with round savings, and live Execution Plan bar.
 
 ### Streaming Thought Board & Execution Plan
 ![Thought Board streaming response with resumed Execution Plan checklist](docs/screenshots/thought-board-execution-plan.jpg)
-Real-time thought classification during streaming alongside a multi-step `3 / 4 done` resumed Execution Plan checklist.
+
+Real-time thought classification during streaming alongside a multi-step `3 / 4 done` resumed Execution Plan checklist. 
+The language is based on the generate content. Don't be scared of my hungarian language ;)
 
 ### Loop Detection & Quick Rescue
 ![Thought Board showing loop detection, SNR badge, Quick Rescue, and collapsed synonym-cycle clusters](docs/screenshots/thought-board-loop-detection.jpg)
+
 Collapses spin-loop clusters (`×10` synonym cycles), shows SNR & phase/error chips, and provides `Checkpoints` & `Quick Rescue (trimmed)`.
 
 ### Conversation Mode + Local Tools
 ![Conversation Mode chat bubbles running Local Tools PowerShell queries and summarizing a script](docs/screenshots/conversation-mode-local-tools.jpg)
+
 Distraction-free chat-bubble HUD executing local system queries, listing scripts, and summarizing files via the optional PythonVertex bridge.
 
 ### Conversation Mode + Google Docs & Drive
 ![Conversation Mode showing Google Docs tools and Google Drive File Tools search results](docs/screenshots/conversation-mode-gdocs-gdrive.jpg)
+
 Clean Q&A using native Google Docs tools (`gdocs_sync_md`, `gdocs_sed`, `gdocs_append`, `gdocs_add_comment`, `gdocs_search`) and on-demand Drive file lookup.
 
 ### Context Window & Token Breakdown
 ![Context Window and Token Breakdown 3-column Overview modal](docs/screenshots/context-breakdown-overview.jpg)
+
 3-column inspector for `Messages`/`Thoughts`, `Files` (with duplicate cleanup), and `AI`/`User Artifacts` with per-item Save, Exclude, and Delete controls.
 
 ### Drive Coverage & Defrag Line Map
 ![Drive Coverage and Defrag Line Coverage Map showing read slices, stale snapshots, and patch timeline](docs/screenshots/drive-coverage-defrag-map.jpg)
+
 KPI summary, per-file coverage map (`Fresh READ`, `Outline / Grep`, `Stale`, `Missing`), 1-click `Read missing` / `Restore`, and Patch Timeline.
 
 ### Index-Compact Files & Artifacts
 ![Index-Compact Files and Artifacts modal with size filters and live token savings estimate](docs/screenshots/index-compact-files-artifacts.jpg)
+
 Replaces heavy code blocks/files with tiny stubs while keeping prose 100% untouched (`~88k → ~1.9k tok`, 1-click restore).
 
 ### Lossless Compact Mode
 ![Lossless Compact Mode modal with editable summary preview and preservation policies](docs/screenshots/lossless-compact-mode.jpg)
+
 Non-destructive compaction with safety guards, artifact/user preservation policies, summarizer model picker, and editable preview (`-43%` tokens).
 
 ### PowerShell 5.1 Audit
 ![PowerShell 5.1 Audit modal showing local syntax check and Microsoft Learn MCP verification at zero AI cost](docs/screenshots/powershell-51-audit-modal.jpg)
+
 Local AST syntax validation + free Microsoft Learn MCP verification (`0 AI cost`) with `Repair-Syntax`, `Copy MD`, and `Insert to Composer`.
 
 ### Obsidian Run Settings & Bridges
