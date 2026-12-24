@@ -1334,6 +1334,93 @@
       #__zero_root.is-light .zs-rs-pill-sel-wrap .zs-tool-card-select { background: #ffffff !important; border-color: rgba(15,23,42,0.15) !important; color: #0f172a !important; }
       .zs-rs-status-dot { display: inline-block; width: 6px; height: 6px; border-radius: 999px; margin-right: 5px; vertical-align: middle; background: #34d399; box-shadow: 0 0 5px rgba(52,211,153,0.55); }
       .zs-rs-status-dot.is-miss { background: #f59e0b; box-shadow: 0 0 5px rgba(245,158,11,0.5); }
+      /* Antigravity Skill folders & subfolder resources */
+      .zs-skill-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 1px 5px;
+        border-radius: 4px;
+        font-size: 9.5px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: #c4b5fd;
+        background: rgba(139, 92, 246, 0.18);
+        border: 1px solid rgba(139, 92, 246, 0.35);
+        flex-shrink: 0;
+      }
+      .zs-skill-sub-wrap {
+        margin: 4px 2px 2px 10px;
+        padding: 4px 6px;
+        border-radius: 7px;
+        background: rgba(255, 255, 255, 0.025);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+      }
+      .zs-skill-sub-toggle {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        width: 100%;
+        padding: 2px 2px;
+        border: 0;
+        background: transparent;
+        color: var(--ais-muted, #9aa0a6);
+        font-size: 11px;
+        cursor: pointer;
+        text-align: left;
+      }
+      .zs-skill-sub-toggle:hover { color: #e2e8f0; }
+      .zs-skill-sub-list {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        margin-top: 4px;
+        max-height: 180px;
+        overflow-y: auto;
+      }
+      .zs-skill-sub-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        padding: 2px 4px;
+        border-radius: 5px;
+        font-size: 11px;
+        color: rgba(226, 232, 240, 0.85);
+      }
+      .zs-skill-sub-row:hover { background: rgba(255, 255, 255, 0.05); }
+      .zs-skill-sub-path {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-family: ui-monospace, Consolas, monospace;
+        font-size: 10.5px;
+      }
+      .zs-skill-sub-meta {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        flex-shrink: 0;
+        font-size: 10px;
+        color: var(--ais-muted, #9aa0a6);
+      }
+      .zs-skill-pin-btn {
+        border: 1px solid rgba(139, 92, 246, 0.38);
+        background: rgba(139, 92, 246, 0.14);
+        color: #ddd6fe;
+        border-radius: 4px;
+        padding: 1px 5px;
+        font-size: 10px;
+        cursor: pointer;
+      }
+      .zs-skill-pin-btn:hover { background: rgba(139, 92, 246, 0.28); }
+      .zs-skill-pin-btn.is-pinned {
+        border-color: rgba(74, 222, 128, 0.35);
+        background: rgba(74, 222, 128, 0.12);
+        color: #86efac;
+        cursor: default;
+      }
+
       /* Local prompts heading subtle sentence case match */
       .zs-side-right .zs-side-title { font-size: 11.5px; letter-spacing: 0.03em; }
       .zs-field-label { font-size: 11.5px; font-weight: 500; color: var(--ais-muted, #9aa0a6); display: flex; align-items: center; justify-content: space-between; margin-bottom: 3px; }
@@ -6728,6 +6815,15 @@
       sortOrder: Number(opts.sortOrder) || now,
       updatedAt: now,
     };
+    if (opts.isSkill) {
+      rec.isSkill = true;
+      rec.skillPath = String(opts.skillPath || '');
+      rec.skillName = String(opts.skillName || rec.title);
+      rec.skillDescription = String(opts.skillDescription || '');
+      rec.skillSyncedAt = Number(opts.skillSyncedAt) || now;
+      rec.skillFiles = Array.isArray(opts.skillFiles) ? opts.skillFiles : [];
+      rec.skillSubfilesExpanded = Boolean(opts.skillSubfilesExpanded);
+    }
     list.unshift(rec);
     markFoldersDirty(true);
     Z.emit('folders:changed', { kind: k });
@@ -7342,6 +7438,25 @@
       .filter(p => p && p.folderId === folder.id)
       .sort((a, b) => String(a.title || '').localeCompare(String(b.title || ''), undefined, { numeric: true, sensitivity: 'base' }));
   }
+  function buildSkillResourcesManifest(skillName, skillPath, skillFiles, pinnedRelPaths = null) {
+    const files = Array.isArray(skillFiles) ? skillFiles : [];
+    if (!skillPath || !files.length) return '';
+    const pinned = pinnedRelPaths instanceof Set ? pinnedRelPaths : new Set(Array.isArray(pinnedRelPaths) ? pinnedRelPaths : []);
+    const remaining = files.filter(f => f && f.relPath && !pinned.has(f.relPath));
+    if (!remaining.length) return '';
+    const fmtSize = (b) => b >= 1024 ? `${(b / 1024).toFixed(1)} KB` : `${b || 0} B`;
+    const lines = remaining.slice(0, 120).map(f =>
+      `- \`${f.relPath}\` (${fmtSize(f.size)}${f.isText === false ? ', binary' : ''}) -> \`${f.absPath || (skillPath + '\\' + f.relPath.replace(/\//g, '\\'))}\``
+    );
+    if (remaining.length > 120) lines.push(`- ... (+${remaining.length - 120} more files in skill directory)`);
+    return [
+      `<skill_resources name="${String(skillName || 'skill').replace(/"/g, "'")}" root="${skillPath}">`,
+      'Additional files in this skill folder (progressive disclosure — inspect on demand with Local Tools such as [[LOCAL_READ ...]] or [[LOCAL_GREP ...]]):',
+      ...lines,
+      '</skill_resources>',
+    ].join('\n');
+  }
+
   function buildPromptSetFromFolder(folderOrId) {
     const folder = typeof folderOrId === 'string'
       ? getFolders('prompt').find(f => f && f.id === folderOrId)
@@ -7350,16 +7465,28 @@
     const excl = new Set(Array.isArray(folder.promptSetExcluded) ? folder.promptSetExcluded : []);
     const members = getPromptSetMembers(folder);
     const included = members.filter(p => !excl.has(p.id) && String(p.text || '').trim());
-    const text = included.length
-      ? `# Prompt set: ${folder.title || 'Untitled folder'}\n\n` + included
-          .map(p => `## ${p.title || 'Untitled'}\n\n${String(p.text).trim()}`)
-          .join('\n\n---\n\n')
+    const pinnedRelSet = new Set(included.map(p => p.skillRelPath).filter(Boolean));
+    const sections = included.map(p => {
+      let body = `## ${p.title || 'Untitled'}\n\n${String(p.text).trim()}`;
+      if (!folder.isSkill && p.isSkillPrompt && p.skillPath && Array.isArray(p.skillFiles) && p.skillFiles.length) {
+        const man = buildSkillResourcesManifest(p.skillName || p.title, p.skillPath, p.skillFiles, pinnedRelSet);
+        if (man) body += '\n\n' + man;
+      }
+      return body;
+    });
+    let text = sections.length
+      ? `# ${folder.isSkill ? 'Skill' : 'Prompt set'}: ${folder.title || 'Untitled folder'}\n\n` + sections.join('\n\n---\n\n')
       : '';
+    if (folder.isSkill && text && folder.skillPath && Array.isArray(folder.skillFiles) && folder.skillFiles.length) {
+      const man = buildSkillResourcesManifest(folder.skillName || folder.title, folder.skillPath, folder.skillFiles, pinnedRelSet);
+      if (man) text += '\n\n' + man;
+    }
     return {
       id: PROMPT_SET_PREFIX + folder.id,
-      title: `${folder.title || 'Untitled folder'} (${included.length}/${members.length} prompts)`,
+      title: `${folder.title || 'Untitled folder'} (${included.length}/${members.length} ${folder.isSkill ? 'skill files' : 'prompts'})`,
       text,
       isPromptSet: true,
+      isSkill: Boolean(folder.isSkill),
       folderId: folder.id,
       includedIds: included.map(p => p.id),
       totalCount: members.length,
@@ -7385,7 +7512,12 @@
       const set = buildPromptSetFromFolder(getPromptSetFolder(sid));
       return set && set.text ? set : null;
     }
-    return store.prompts.find(p => p.id === sid) || null;
+    const p = store.prompts.find(x => x.id === sid) || null;
+    if (p && p.isSkillPrompt && p.skillPath && Array.isArray(p.skillFiles) && p.skillFiles.length && String(p.text || '').trim()) {
+      const man = buildSkillResourcesManifest(p.skillName || p.title, p.skillPath, p.skillFiles);
+      if (man) return { ...p, text: `${String(p.text).trim()}\n\n${man}` };
+    }
+    return p;
   }
 
   async function saveKvImmediate(key, value) {
@@ -8268,6 +8400,7 @@
     getPromptSetFolder,
     getPromptSetMembers,
     buildPromptSetFromFolder,
+    buildSkillResourcesManifest,
     toggleFolderPromptExcluded,
   };
 
@@ -24832,19 +24965,30 @@
           h('div', { style: 'display:flex;justify-content:flex-end;gap:8px;' },
             h('button', { type: 'button', className: 'zs-pv-btn-primary', textContent: 'Import servers', onClick: async () => {
               let parsed;
-              try { parsed = JSON.parse(ta.value.trim()); } catch (e) { statusLine.textContent = `Invalid JSON: ${e.message}`; statusLine.style.color = '#f87171'; return; }
-              const cfg = pvGetConfig();
+              const rawTxt = ta.value.trim();
               try {
-                const resp = await fetch(`${cfg.url}/api/mcp/import`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(parsed) });
-                const data = await resp.json().catch(() => ({}));
+                parsed = JSON.parse(rawTxt);
+              } catch (e1) {
+                try {
+                  parsed = JSON.parse(rawTxt.replace(/,\s*([}\]])/g, '$1'));
+                } catch (_) {
+                  statusLine.textContent = `Invalid JSON: ${e1.message}`;
+                  statusLine.style.color = '#f87171';
+                  return;
+                }
+              }
+              try {
+                const r = await pvBridgeApiFetch('/api/mcp/import', { method: 'POST', body: parsed, timeoutMs: 15000 });
+                const data = r.data || {};
                 if (Array.isArray(data.servers)) _pvMcpServersCache = data.servers;
                 Z.emit('pv:mcp-changed');
-                if (resp.ok && data.imported?.length) {
+                if (r.ok && data.imported?.length) {
                   statusLine.textContent = `Imported: ${data.imported.join(', ')}`;
                   statusLine.style.color = '#4ade80';
                   setTab('servers');
                 } else {
-                  statusLine.textContent = `Import error: ${JSON.stringify(data.errors || data.error || resp.status)}`;
+                  const errText = data.error || (Array.isArray(data.errors) && data.errors.length ? data.errors.map(x => `${x.id || '?'}: ${x.error || x}`).join('; ') : `HTTP ${r.status}`);
+                  statusLine.textContent = `Import error: ${errText}`;
                   statusLine.style.color = '#f87171';
                 }
               } catch (e) { statusLine.textContent = `Import failed: ${e.message}`; statusLine.style.color = '#f87171'; }
@@ -24965,13 +25109,13 @@
 
       delBtn.addEventListener('click', async () => {
         if (!editingId || !window.confirm(`Delete custom MCP server "${editingId}"?`)) return;
-        const cfg = pvGetConfig();
-        const resp = await fetch(`${cfg.url}/api/mcp/servers/delete`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ server_id: editingId }) });
-        const data = await resp.json().catch(() => ({}));
+        const r = await pvBridgeApiFetch('/api/mcp/servers/delete', { method: 'POST', body: { server_id: editingId }, timeoutMs: 12000 });
+        const data = r.data || {};
         if (Array.isArray(data.servers)) _pvMcpServersCache = data.servers;
         selSet.delete(editingId); saveSelectedSet(selSet);
         loadIntoForm(null); renderList();
-        statusLine.textContent = data.success ? 'Deleted.' : (data.error || 'Delete failed.');
+        statusLine.textContent = data.success ? 'Deleted.' : (data.error || `Delete failed (HTTP ${r.status}).`);
+        statusLine.style.color = data.success ? '#4ade80' : '#f87171';
       });
 
       const saveBtn = h('button', {
@@ -25001,12 +25145,11 @@
             secret_env: secretEnv,
             enabled: true,
           };
-          const cfg = pvGetConfig();
-          const resp = await fetch(`${cfg.url}/api/mcp/servers`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-          const data = await resp.json().catch(() => ({}));
+          const r = await pvBridgeApiFetch('/api/mcp/servers', { method: 'POST', body: payload, timeoutMs: 12000 });
+          const data = r.data || {};
           if (Array.isArray(data.servers)) _pvMcpServersCache = data.servers;
-          if (!resp.ok || !data.success) {
-            statusLine.textContent = `Error: ${data.error || resp.status}`;
+          if (!r.ok || !data.success) {
+            statusLine.textContent = `Error: ${data.error || r.status}`;
             statusLine.style.color = '#f87171';
             return;
           }
@@ -25116,6 +25259,7 @@
     },
     clearAstCache: () => { _pvAstCache.clear(); _pvFxAuditCache.clear(); },
     pingBridge: pvPingBridge,
+    bridgeApiFetch: pvBridgeApiFetch,
     checkAstViaBridge: pvCheckAstViaBridge,
     saveArtifactViaBridge: pvSaveArtifactViaBridge,
     auditViaBridge: pvAuditViaBridge,
@@ -37086,6 +37230,270 @@
     }, makeSvg(ICONS.star, 12));
   }
 
+
+  // ---- Antigravity Skill Folder linking, resync & subfolder pinning ----
+  const skillSyncInFlight = new Set();
+
+  async function applySingleSkillScanToStore(scan, existingFolder = null) {
+    await Z.db.initDb();
+    const store = Z.db.store;
+    const now = Date.now();
+    const normPath = String(scan.path || '').trim();
+    const skillName = String(scan.skillName || 'Skill').trim();
+    const skillFiles = Array.isArray(scan.files) ? scan.files : [];
+
+    let folder = existingFolder || (Z.db.getFolders('prompt') || []).find(f => f && f.isSkill && String(f.skillPath || '').toLowerCase() === normPath.toLowerCase()) || null;
+    if (!folder) {
+      folder = Z.db.addFolder('prompt', skillName, {
+        isSkill: true,
+        skillPath: normPath,
+        skillName,
+        skillDescription: scan.skillDescription || '',
+        skillSyncedAt: now,
+        skillFiles,
+        collapsed: false,
+      });
+    } else {
+      folder.isSkill = true;
+      folder.skillPath = normPath;
+      folder.skillName = skillName;
+      folder.skillDescription = scan.skillDescription || '';
+      folder.skillSyncedAt = now;
+      folder.skillFiles = skillFiles;
+      folder.updatedAt = now;
+      Z.db.markFoldersDirty?.(true);
+    }
+
+    // Upsert SKILL.md prompt inside the skill folder
+    let mainPrompt = store.prompts.find(p => p && p.folderId === folder.id && p.isSkillPrompt) || null;
+    if (!mainPrompt) {
+      const newId = uid('pr');
+      mainPrompt = {
+        id: newId,
+        title: 'SKILL.md',
+        text: String(scan.skillMdText || ''),
+        folderId: folder.id,
+        isSkillPrompt: true,
+        skillPath: normPath,
+        skillName,
+        skillFiles,
+        skillSyncedAt: now,
+        sortOrder: now,
+        updatedAt: now,
+      };
+      store.prompts.unshift(mainPrompt);
+    } else {
+      mainPrompt.text = String(scan.skillMdText || '');
+      mainPrompt.skillPath = normPath;
+      mainPrompt.skillName = skillName;
+      mainPrompt.skillFiles = skillFiles;
+      mainPrompt.skillSyncedAt = now;
+      mainPrompt.updatedAt = now;
+    }
+    await Z.db.markPromptDirty(mainPrompt.id, true);
+
+    // Also resync any pinned subfolder prompts inside this skill folder
+    const pinnedPrompts = store.prompts.filter(p => p && p.folderId === folder.id && p.skillRelPath && !p.isSkillPrompt);
+    for (const pp of pinnedPrompts) {
+      try {
+        const rf = await Z.pv?.bridgeApiFetch?.('/api/skills/read_file', {
+          method: 'POST',
+          body: { skill_dir: normPath, rel_path: pp.skillRelPath },
+          timeoutMs: 12000,
+        });
+        if (rf?.ok && rf.data?.success) {
+          pp.text = String(rf.data.text || '');
+          pp.skillSyncedAt = now;
+          pp.updatedAt = now;
+          await Z.db.markPromptDirty(pp.id, true);
+        }
+      } catch (_) {}
+    }
+
+    renderPromptsList();
+    renderStatus();
+    Z.tokens?.scheduleTokenRefresh?.(true);
+    return folder;
+  }
+
+  async function resyncSkillFolder(folder, btnEl = null) {
+    if (!folder || !folder.skillPath || skillSyncInFlight.has(folder.id)) return false;
+    skillSyncInFlight.add(folder.id);
+    if (btnEl) btnEl.classList.add('zs-prompt-sync-spin');
+    try {
+      const r = await Z.pv?.bridgeApiFetch?.('/api/skills/scan', {
+        method: 'POST',
+        body: { path: folder.skillPath },
+        timeoutMs: 15000,
+      });
+      if (!r?.ok || !r.data?.success || r.data.mode !== 'single_skill') {
+        Z.io?.showToast?.(`Skill resync failed: ${r?.data?.error || 'Could not scan folder'}`, 4000);
+        return false;
+      }
+      await applySingleSkillScanToStore(r.data, folder);
+      Z.io?.showToast?.(`Skill "${r.data.skillName}" resynced (${r.data.fileCount || 0} subfolder files)`, 2800);
+      return true;
+    } catch (err) {
+      Z.io?.showToast?.(`Skill resync error: ${err?.message || err}`, 4000);
+      return false;
+    } finally {
+      skillSyncInFlight.delete(folder.id);
+      if (btnEl) btnEl.classList.remove('zs-prompt-sync-spin');
+    }
+  }
+
+  async function pinSkillSubfileAsPrompt(folder, fileRec) {
+    if (!folder?.skillPath || !fileRec?.relPath) return false;
+    await Z.db.initDb();
+    const store = Z.db.store;
+    const existing = store.prompts.find(p => p && p.folderId === folder.id && p.skillRelPath === fileRec.relPath);
+    if (existing) {
+      Z.io?.showToast?.(`Already pinned: ${fileRec.relPath}`, 2000);
+      return true;
+    }
+    const r = await Z.pv?.bridgeApiFetch?.('/api/skills/read_file', {
+      method: 'POST',
+      body: { skill_dir: folder.skillPath, rel_path: fileRec.relPath },
+      timeoutMs: 12000,
+    });
+    if (!r?.ok || !r.data?.success) {
+      Z.io?.showToast?.(`Could not pin file: ${r?.data?.error || 'Read failed'}`, 3500);
+      return false;
+    }
+    const now = Date.now();
+    const newId = uid('pr');
+    store.prompts.push({
+      id: newId,
+      title: fileRec.relPath,
+      text: String(r.data.text || ''),
+      folderId: folder.id,
+      skillRelPath: fileRec.relPath,
+      skillPath: folder.skillPath,
+      skillSyncedAt: now,
+      sortOrder: now,
+      updatedAt: now,
+    });
+    await Z.db.markPromptDirty(newId, true);
+    renderPromptsList();
+    renderStatus();
+    Z.tokens?.scheduleTokenRefresh?.(true);
+    Z.io?.showToast?.(`Pinned ${fileRec.relPath} into "${folder.title}"`, 2500);
+    return true;
+  }
+
+  function openLinkSkillFolderModal() {
+    const existing = document.getElementById('zs-skill-link-modal');
+    if (existing) existing.remove();
+    const overlay = h('div', {
+      id: 'zs-skill-link-modal',
+      className: 'zs-modal-backdrop',
+      style: 'position:fixed;inset:0;z-index:2147483640;background:rgba(0,0,0,0.62);display:flex;align-items:center;justify-content:center;padding:16px;',
+      onClick: (e) => { if (e.target === overlay) overlay.remove(); },
+    });
+    const pathInp = h('input', {
+      type: 'text',
+      className: 'zs-pv-input',
+      style: 'width:100%;font-family:ui-monospace,Consolas,monospace;font-size:12px;',
+      placeholder: 'C:\Users\CD\.gemini\config\plugins\google-antigravity-sdk\skills\google-antigravity-sdk',
+    });
+    const statusEl = h('div', { style: 'font-size:12px;min-height:18px;color:var(--ais-muted,#9aa0a6);' }, 'Enter a local Antigravity skill folder path (containing SKILL.md) or a parent skills folder.');
+    const multiWrap = h('div', { style: 'display:flex;flex-direction:column;gap:6px;max-height:220px;overflow:auto;' });
+    const scanBtn = h('button', { type: 'button', className: 'zs-pv-btn-primary', textContent: 'Link Skill Folder' });
+
+    const doScan = async (targetPath) => {
+      const p = String(targetPath || pathInp.value || '').trim();
+      if (!p) { statusEl.textContent = 'Please enter a folder path.'; statusEl.style.color = '#f87171'; return; }
+      scanBtn.disabled = true;
+      statusEl.textContent = 'Scanning skill folder & subfolders...';
+      statusEl.style.color = '#fbbf24';
+      multiWrap.replaceChildren();
+      try {
+        const r = await Z.pv?.bridgeApiFetch?.('/api/skills/scan', { method: 'POST', body: { path: p }, timeoutMs: 15000 });
+        if (!r?.ok || !r.data?.success) {
+          statusEl.textContent = r?.data?.error || `Scan failed (HTTP ${r?.status || 0})`;
+          statusEl.style.color = '#f87171';
+          return;
+        }
+        if (r.data.mode === 'single_skill') {
+          const fld = await applySingleSkillScanToStore(r.data, null);
+          Z.io?.showToast?.(`Linked skill "${fld.title}" (${r.data.fileCount || 0} subfolder files)`, 3000);
+          overlay.remove();
+          return;
+        }
+        if (r.data.mode === 'multi_skill' && Array.isArray(r.data.skills)) {
+          statusEl.textContent = `Found ${r.data.skills.length} skills in this parent folder. Click a skill to link it, or link all:`;
+          statusEl.style.color = '#4ade80';
+          const allBtn = h('button', {
+            type: 'button',
+            className: 'zs-pv-btn-primary',
+            style: 'align-self:flex-start;',
+            textContent: `Link all ${r.data.skills.length} skills`,
+            onClick: async () => {
+              allBtn.disabled = true;
+              let okCnt = 0;
+              for (const sk of r.data.skills) {
+                const sr = await Z.pv?.bridgeApiFetch?.('/api/skills/scan', { method: 'POST', body: { path: sk.path }, timeoutMs: 15000 });
+                if (sr?.ok && sr.data?.success && sr.data.mode === 'single_skill') {
+                  await applySingleSkillScanToStore(sr.data, null);
+                  okCnt++;
+                }
+              }
+              Z.io?.showToast?.(`Linked ${okCnt} skills`, 3000);
+              overlay.remove();
+            },
+          });
+          multiWrap.appendChild(allBtn);
+          for (const sk of r.data.skills) {
+            multiWrap.appendChild(h('div', {
+              style: 'display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:6px;background:rgba(255,255,255,0.04);',
+            },
+              h('div', { style: 'min-width:0;' },
+                h('div', { style: 'font-weight:600;font-size:12px;', textContent: sk.name }),
+                h('div', { style: 'font-size:11px;opacity:0.7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;', textContent: sk.description || sk.path })
+              ),
+              h('button', {
+                type: 'button',
+                className: 'zs-pv-btn',
+                textContent: 'Link',
+                onClick: () => doScan(sk.path),
+              })
+            ));
+          }
+        }
+      } catch (err) {
+        statusEl.textContent = `Error: ${err?.message || err}`;
+        statusEl.style.color = '#f87171';
+      } finally {
+        scanBtn.disabled = false;
+      }
+    };
+
+    scanBtn.addEventListener('click', () => doScan());
+    pathInp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); doScan(); } });
+
+    const card = h('div', {
+      style: 'width:min(560px,94vw);background:#151821;border:1px solid rgba(255,255,255,0.12);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px;color:#e5e7eb;box-shadow:0 16px 48px rgba(0,0,0,0.55);',
+    },
+      h('div', { style: 'display:flex;align-items:center;justify-content:space-between;' },
+        h('div', { style: 'font-weight:700;font-size:14px;' }, 'Link Antigravity Skill Folder'),
+        h('button', { type: 'button', className: 'zs-icon-sm-btn', title: 'Close', onClick: () => overlay.remove() }, makeSvg(ICONS.close, 15))
+      ),
+      h('div', { style: 'font-size:12px;opacity:0.78;line-height:1.45;' },
+        'Links a skill directory (SKILL.md + subfolders like references/, examples/, scripts/) as a Skill Folder in Local prompts. When active, SKILL.md is injected together with a subfolder manifest so the AI can read subfolder files on demand (or pin any subfile inline).'
+      ),
+      pathInp,
+      statusEl,
+      multiWrap,
+      h('div', { style: 'display:flex;justify-content:flex-end;gap:8px;margin-top:4px;' },
+        h('button', { type: 'button', className: 'zs-pv-btn', textContent: 'Cancel', onClick: () => overlay.remove() }),
+        scanBtn
+      )
+    );
+    overlay.appendChild(card);
+    document.body.appendChild(overlay);
+    setTimeout(() => pathInp.focus(), 30);
+  }
+
   function buildFolderBlock({ kind, folder, childNodes, totalCount, isForcedOpen, queryText, exactSearch = false, caseSearch = false, onRenameFocus }) {
     const fKey = `${kind}:${folder.id}`;
     const isRenaming = renamingFolderKey === fKey;
@@ -37164,8 +37572,10 @@
       psCb.checked = psActive;
       psCb.indeterminate = psPartial;
     }
+    const isSkillFolder = Boolean(kind === 'prompt' && folder.isSkill);
+    const skillFilesList = isSkillFolder && Array.isArray(folder.skillFiles) ? folder.skillFiles : [];
     const headEl = h('div', {
-      className: 'zs-folder-head' + (folder.starred ? ' is-starred' : '') + (isRenaming ? ' editing' : '') + (isConfirmDel ? ' confirming-del' : '') + (psActive ? ' is-promptset' : ''),
+      className: 'zs-folder-head' + (folder.starred ? ' is-starred' : '') + (isRenaming ? ' editing' : '') + (isConfirmDel ? ' confirming-del' : '') + (psActive ? ' is-promptset' : '') + (isSkillFolder ? ' is-skill-folder' : ''),
       onClick: () => {
         if (renamingFolderKey === fKey) return;
         if (confirmingDeleteFolderKey === fKey) {
@@ -37194,9 +37604,14 @@
       psCb,
       h('span', { className: 'zs-folder-ic' }, makeSvg(folder.starred ? ICONS.star : (isOpen ? ICONS.folderOpen : ICONS.folder), 14)),
       titleNode,
+      isSkillFolder ? h('span', {
+        className: 'zs-skill-badge',
+        title: `Linked Antigravity Skill: ${folder.skillPath || ''} (${skillFilesList.length} subfolder files)`,
+        textContent: 'SKILL',
+      }) : null,
       psActive ? h('span', {
         className: 'zs-promptset-chip',
-        title: psInfo && psInfo.text ? `Active prompt set: ${psInfo.includedIds.length} of ${psInfo.totalCount} prompts, ~${Math.ceil(psInfo.text.length / 4).toLocaleString()} tokens. Uncheck prompts to exclude them.` : 'Active prompt set is empty (no included non-empty prompts) - no system instruction is sent.',
+        title: psInfo && psInfo.text ? `Active ${isSkillFolder ? 'skill' : 'prompt set'}: ${psInfo.includedIds.length} of ${psInfo.totalCount} prompts, ~${Math.ceil(psInfo.text.length / 4).toLocaleString()} tokens. Uncheck prompts to exclude them.` : 'Active prompt set is empty (no included non-empty prompts) - no system instruction is sent.',
         textContent: psInfo && psInfo.text ? `SET ${psInfo.includedIds.length}/${psInfo.totalCount}` : 'SET EMPTY',
       }) : null,
       isRenaming
@@ -37243,6 +37658,15 @@
                       Z.db?.toggleFolderStar?.(kind, folder.id);
                     },
                   }, makeSvg(folder.starred ? ICONS.star : ICONS.starOutline, 13)),
+                  isSkillFolder ? h('button', {
+                    type: 'button',
+                    className: 'zs-nav-act is-synced' + (skillSyncInFlight.has(folder.id) ? ' zs-prompt-sync-spin' : ''),
+                    title: `Resync skill folder from disk (${folder.skillPath || ''})`,
+                    onClick: (e) => {
+                      e.stopPropagation();
+                      resyncSkillFolder(folder, e.currentTarget);
+                    },
+                  }, makeSvg(ICONS.rerun, 13)) : null,
                   h('button', {
                     type: 'button',
                     className: 'zs-nav-act',
@@ -37285,6 +37709,58 @@
       const bodyEl = childNodes.length
         ? h('div', { className: 'zs-folder-body' }, ...childNodes)
         : h('div', { className: 'zs-folder-body' }, h('div', { className: 'zs-folder-empty', textContent: 'Empty folder — drag items here' }));
+      if (isSkillFolder && skillFilesList.length) {
+        const pinnedSet = new Set(
+          (Z.db?.store?.prompts || [])
+            .filter(x => x && x.folderId === folder.id && x.skillRelPath)
+            .map(x => x.skillRelPath)
+        );
+        const subExpanded = Boolean(folder.skillSubfilesExpanded);
+        const subWrap = h('div', { className: 'zs-skill-sub-wrap' },
+          h('button', {
+            type: 'button',
+            className: 'zs-skill-sub-toggle',
+            title: 'Show/hide subfolder files in this skill directory',
+            onClick: (e) => {
+              e.stopPropagation();
+              folder.skillSubfilesExpanded = !folder.skillSubfilesExpanded;
+              Z.db?.markFoldersDirty?.(false);
+              renderPromptsList();
+            },
+          },
+            h('span', { textContent: subExpanded ? '▾' : '▸' }),
+            h('span', { textContent: `Subfolder files (${skillFilesList.length})` })
+          )
+        );
+        if (subExpanded) {
+          const fmtSz = (b) => b >= 1024 ? `${(b / 1024).toFixed(1)}K` : `${b || 0}B`;
+          const listBox = h('div', { className: 'zs-skill-sub-list' });
+          for (const sf of skillFilesList) {
+            const isPinned = pinnedSet.has(sf.relPath);
+            listBox.appendChild(h('div', { className: 'zs-skill-sub-row', title: sf.absPath || sf.relPath },
+              h('span', { className: 'zs-skill-sub-path', textContent: sf.relPath }),
+              h('span', { className: 'zs-skill-sub-meta' },
+                h('span', { textContent: fmtSz(sf.size) }),
+                sf.isText !== false
+                  ? h('button', {
+                      type: 'button',
+                      className: 'zs-skill-pin-btn' + (isPinned ? ' is-pinned' : ''),
+                      textContent: isPinned ? 'Pinned' : '+ Pin',
+                      title: isPinned ? 'Already pinned as a prompt in this skill folder' : 'Pin this subfile directly into the skill prompt set',
+                      disabled: isPinned,
+                      onClick: (e) => {
+                        e.stopPropagation();
+                        pinSkillSubfileAsPrompt(folder, sf);
+                      },
+                    })
+                  : h('span', { style: 'opacity:0.55;', textContent: 'bin' })
+              )
+            ));
+          }
+          subWrap.appendChild(listBox);
+        }
+        bodyEl.appendChild(subWrap);
+      }
       wrapEl.appendChild(bodyEl);
     }
 
@@ -50024,6 +50500,12 @@
       h('div', { className: 'zs-side-head', style: 'padding-top:4px;' },
         h('span', { className: 'zs-side-title', textContent: 'Local prompts' }),
         h('div', { className: 'zs-side-head-acts' },
+          h('button', {
+            type: 'button',
+            className: 'zs-icon-sm-btn',
+            title: 'Link Antigravity Skill Folder (SKILL.md + subfolders)',
+            onClick: () => openLinkSkillFolderModal(),
+          }, makeSvg(ICONS.sparkle || ICONS.plug || ICONS.folderOpen, 14)),
           h('button', {
             type: 'button',
             className: 'zs-icon-sm-btn',
