@@ -1334,7 +1334,7 @@
       #__zero_root.is-light .zs-rs-pill-sel-wrap .zs-tool-card-select { background: #ffffff !important; border-color: rgba(15,23,42,0.15) !important; color: #0f172a !important; }
       .zs-rs-status-dot { display: inline-block; width: 6px; height: 6px; border-radius: 999px; margin-right: 5px; vertical-align: middle; background: #34d399; box-shadow: 0 0 5px rgba(52,211,153,0.55); }
       .zs-rs-status-dot.is-miss { background: #f59e0b; box-shadow: 0 0 5px rgba(245,158,11,0.5); }
-      /* Antigravity Skill folders & subfolder resources */
+      /* Skill folders & subfolder resources */
       .zs-skill-badge {
         display: inline-flex;
         align-items: center;
@@ -37231,7 +37231,7 @@
   }
 
 
-  // ---- Antigravity Skill Folder linking, resync & subfolder pinning ----
+  // ---- Skill folder import, resync & subfolder pinning ----
   const skillSyncInFlight = new Set();
 
   async function applySingleSkillScanToStore(scan, existingFolder = null) {
@@ -37394,11 +37394,11 @@
       type: 'text',
       className: 'zs-pv-input',
       style: 'width:100%;font-family:ui-monospace,Consolas,monospace;font-size:12px;',
-      placeholder: 'C:\Users\CD\.gemini\config\plugins\google-antigravity-sdk\skills\google-antigravity-sdk',
+      placeholder: 'C:\\path\\to\\skill-folder (containing SKILL.md)',
     });
-    const statusEl = h('div', { style: 'font-size:12px;min-height:18px;color:var(--ais-muted,#9aa0a6);' }, 'Enter a local Antigravity skill folder path (containing SKILL.md) or a parent skills folder.');
+    const statusEl = h('div', { style: 'font-size:12px;min-height:18px;color:var(--ais-muted,#9aa0a6);' }, 'Enter a local skill folder path (containing SKILL.md) or a parent skills folder.');
     const multiWrap = h('div', { style: 'display:flex;flex-direction:column;gap:6px;max-height:220px;overflow:auto;' });
-    const scanBtn = h('button', { type: 'button', className: 'zs-pv-btn-primary', textContent: 'Link Skill Folder' });
+    const scanBtn = h('button', { type: 'button', className: 'zs-pv-btn-primary', textContent: 'Import skill' });
 
     const doScan = async (targetPath) => {
       const p = String(targetPath || pathInp.value || '').trim();
@@ -37416,18 +37416,18 @@
         }
         if (r.data.mode === 'single_skill') {
           const fld = await applySingleSkillScanToStore(r.data, null);
-          Z.io?.showToast?.(`Linked skill "${fld.title}" (${r.data.fileCount || 0} subfolder files)`, 3000);
+          Z.io?.showToast?.(`Imported skill "${fld.title}" (${r.data.fileCount || 0} subfolder files)`, 3000);
           overlay.remove();
           return;
         }
         if (r.data.mode === 'multi_skill' && Array.isArray(r.data.skills)) {
-          statusEl.textContent = `Found ${r.data.skills.length} skills in this parent folder. Click a skill to link it, or link all:`;
+          statusEl.textContent = `Found ${r.data.skills.length} skills in this parent folder. Click a skill to import it, or import all:`;
           statusEl.style.color = '#4ade80';
           const allBtn = h('button', {
             type: 'button',
             className: 'zs-pv-btn-primary',
             style: 'align-self:flex-start;',
-            textContent: `Link all ${r.data.skills.length} skills`,
+            textContent: `Import all ${r.data.skills.length} skills`,
             onClick: async () => {
               allBtn.disabled = true;
               let okCnt = 0;
@@ -37438,7 +37438,7 @@
                   okCnt++;
                 }
               }
-              Z.io?.showToast?.(`Linked ${okCnt} skills`, 3000);
+              Z.io?.showToast?.(`Imported ${okCnt} skills`, 3000);
               overlay.remove();
             },
           });
@@ -37454,7 +37454,7 @@
               h('button', {
                 type: 'button',
                 className: 'zs-pv-btn',
-                textContent: 'Link',
+                textContent: 'Import',
                 onClick: () => doScan(sk.path),
               })
             ));
@@ -37475,11 +37475,11 @@
       style: 'width:min(560px,94vw);background:#151821;border:1px solid rgba(255,255,255,0.12);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px;color:#e5e7eb;box-shadow:0 16px 48px rgba(0,0,0,0.55);',
     },
       h('div', { style: 'display:flex;align-items:center;justify-content:space-between;' },
-        h('div', { style: 'font-weight:700;font-size:14px;' }, 'Link Antigravity Skill Folder'),
+        h('div', { style: 'font-weight:700;font-size:14px;' }, 'Import skill'),
         h('button', { type: 'button', className: 'zs-icon-sm-btn', title: 'Close', onClick: () => overlay.remove() }, makeSvg(ICONS.close, 15))
       ),
       h('div', { style: 'font-size:12px;opacity:0.78;line-height:1.45;' },
-        'Links a skill directory (SKILL.md + subfolders like references/, examples/, scripts/) as a Skill Folder in Local prompts. When active, SKILL.md is injected together with a subfolder manifest so the AI can read subfolder files on demand (or pin any subfile inline).'
+        'Imports a skill directory (SKILL.md + subfolders like references/, examples/, scripts/) as a Skill Folder in Local prompts. When active, SKILL.md is injected together with a subfolder manifest so the AI can read subfolder files on demand (or pin any subfile inline).'
       ),
       pathInp,
       statusEl,
@@ -37606,7 +37606,7 @@
       titleNode,
       isSkillFolder ? h('span', {
         className: 'zs-skill-badge',
-        title: `Linked Antigravity Skill: ${folder.skillPath || ''} (${skillFilesList.length} subfolder files)`,
+        title: `Imported skill: ${folder.skillPath || ''} (${skillFilesList.length} subfolder files)`,
         textContent: 'SKILL',
       }) : null,
       psActive ? h('span', {
@@ -50503,7 +50503,7 @@
           h('button', {
             type: 'button',
             className: 'zs-icon-sm-btn',
-            title: 'Link Antigravity Skill Folder (SKILL.md + subfolders)',
+            title: 'Import skill',
             onClick: () => openLinkSkillFolderModal(),
           }, makeSvg(ICONS.sparkle || ICONS.plug || ICONS.folderOpen, 14)),
           h('button', {
