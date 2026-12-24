@@ -3848,7 +3848,7 @@
       .zs-safety-chip { font-size: 11px; padding: 1px 7px; border-radius: 999px; background: var(--ais-hover, rgba(255,255,255,0.07)); border: 1px solid var(--ais-border-soft, rgba(255,255,255,0.12)); color: var(--ais-muted, #9aa0a6); white-space: nowrap; }
       .zs-safety-chip.is-med { color: #fdd663; border-color: rgba(253, 214, 99, 0.42); background: rgba(253, 214, 99, 0.10); }
       .zs-safety-chip.is-high { color: #f28b82; border-color: rgba(242, 139, 130, 0.45); background: rgba(242, 139, 130, 0.14); font-weight: 600; }
-      .zs-block-notice-sub { font-size: 12px; color: var(--ais-text, #e3e3e3); opacity: 0.88; word-break: break-word; }
+      .zs-block-notice-sub { font-size: 12px; color: var(--ais-text, #e3e3e3); opacity: 0.88; word-break: break-word; white-space: pre-wrap; max-height: 280px; overflow-y: auto; line-height: 1.45; }
       .zs-block-notice-close { flex-shrink: 0; border: none; background: transparent; color: var(--ais-muted, #9aa0a6); font-size: 16px; line-height: 1; cursor: pointer; padding: 2px 5px; border-radius: 6px; }
       .zs-block-notice-close:hover { background: rgba(242, 139, 130, 0.16); color: var(--ais-text, #e3e3e3); }
       .zs-block-notice-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
@@ -9117,6 +9117,45 @@
         recordDiag({ source, err: 'json-parse', msg: String(e?.message || e), head: txt.slice(0, 80) });
       }
     };
+    const recordRpcHttpError = (status, url, rawText) => {
+      try {
+        const stNum = Number(status) || 0;
+        if (stNum < 400) return;
+        const cleanRaw = String(rawText || '').slice(0, 16000);
+        const epMatch = String(url || '').match(/MakerSuiteService\/([A-Za-z0-9_]+)/);
+        const endpoint = epMatch ? epMatch[1] : 'RPC';
+        const parsed = parseRpcErrorPayload(cleanRaw, stNum);
+        state._lastRpcHttpError = {
+          ts: Date.now(),
+          status: stNum,
+          url: String(url || '').slice(0, 240),
+          endpoint,
+          rawText: cleanRaw,
+          parsed,
+        };
+      } catch (_) {}
+    };
+    const handleRpcErrXhr = (xhr) => {
+      if (xhr.__aisZeroRpcErrHandled) return;
+      try {
+        const st = Number(xhr.status) || 0;
+        if (st < 400) return;
+        xhr.__aisZeroRpcErrHandled = true;
+        const rt = xhr.responseType || '';
+        const u = xhr.__aisZeroRpcUrl || '';
+        if (rt === '' || rt === 'text') {
+          recordRpcHttpError(st, u, xhr.responseText);
+        } else if (rt === 'json') {
+          recordRpcHttpError(st, u, xhr.response != null ? JSON.stringify(xhr.response) : '');
+        } else if (rt === 'arraybuffer' && xhr.response) {
+          recordRpcHttpError(st, u, new TextDecoder('utf-8').decode(xhr.response));
+        } else if (rt === 'blob' && xhr.response && typeof xhr.response.text === 'function') {
+          xhr.response.text().then(t => recordRpcHttpError(st, u, t)).catch(() => {});
+        } else {
+          recordRpcHttpError(st, u, '');
+        }
+      } catch (_) {}
+    };
     const handleXhrDone = (xhr, phase) => {
       if (xhr.__aisZeroLmHandled) return;
       try {
@@ -9151,6 +9190,10 @@
             this.__aisZeroIsLm = true;
             recordDiag({ phase: 'open', url: u.slice(0, 120) });
           }
+          if (u.includes('MakerSuiteService/')) {
+            this.__aisZeroIsMsRpc = true;
+            this.__aisZeroRpcUrl = u;
+          }
         } catch (_) {}
         return origOpen.apply(this, arguments);
       };
@@ -9161,6 +9204,14 @@
           });
           this.addEventListener('load', () => {
             handleXhrDone(this, 'load');
+          }, { once: true });
+        }
+        if (this.__aisZeroIsMsRpc) {
+          this.addEventListener('readystatechange', () => {
+            if (this.readyState === 4 && this.status >= 400) handleRpcErrXhr(this);
+          });
+          this.addEventListener('load', () => {
+            if (this.status >= 400) handleRpcErrXhr(this);
           }, { once: true });
         }
         return origSend.apply(this, arguments);
@@ -9179,6 +9230,15 @@
             p.then((resp) => {
               try {
                 if (resp && resp.ok) resp.clone().text().then(t => handleLmText(t, 'fetch')).catch(() => {});
+              } catch (_) {}
+            }).catch(() => {});
+          }
+          if (url.includes('MakerSuiteService/')) {
+            p.then((resp) => {
+              try {
+                if (resp && !resp.ok && resp.status >= 400) {
+                  resp.clone().text().then(t => recordRpcHttpError(resp.status, url, t)).catch(() => {});
+                }
               } catch (_) {}
             }).catch(() => {});
           }
@@ -16457,7 +16517,8 @@
               if (!dual) {
                 state.errorText = errStr;
                 state.statusTone = 'err';
-                state.statusText = rlInfo ? rlInfo.title : 'RPC error';
+                const _firstLine = String(errStr || '').split('\n')[0].trim();
+                state.statusText = rlInfo ? rlInfo.title : (_firstLine ? _firstLine.slice(0, 72) : 'RPC error');
               }
             }
           }
@@ -17914,6 +17975,113 @@
     return out;
   }
 
+  function parseRpcErrorPayload(rawText, httpStatus = 0) {
+    const st = Number(httpStatus) || 0;
+    const prefix = st >= 400 ? `HTTP ${st}` : 'RPC error';
+    const raw = String(rawText || '').trim();
+    if (!raw) return { summary: prefix, violations: [], formatted: prefix, grpcCode: null };
+    const clean = raw.replace(/^\)\]\}'\s*/, '').trim();
+    const violations = [];
+    const seenV = new Set();
+    const addViolation = (field, desc) => {
+      const f = field != null && String(field).trim() ? String(field).trim() : '';
+      const d = desc != null && String(desc).trim() ? String(desc).trim() : '';
+      if (!d && !f) return;
+      const line = (f && d && !d.includes(f)) ? `${f}: ${d}` : (d || f);
+      if (seenV.has(line)) return;
+      seenV.add(line);
+      violations.push(line);
+    };
+    const GRPC_NAMES = {
+      3: 'INVALID_ARGUMENT', 4: 'DEADLINE_EXCEEDED', 5: 'NOT_FOUND',
+      7: 'PERMISSION_DENIED', 8: 'RESOURCE_EXHAUSTED', 9: 'FAILED_PRECONDITION',
+      13: 'INTERNAL', 14: 'UNAVAILABLE', 16: 'UNAUTHENTICATED',
+    };
+    try {
+      const parsed = JSON.parse(clean);
+      // Format 1: Standard REST JSON { error: { code, status, message, details } }
+      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+        const eo = (parsed.error && typeof parsed.error === 'object') ? parsed.error : parsed;
+        const eStatus = eo.status ? String(eo.status) : '';
+        const eMsg = eo.message ? String(eo.message).trim() : '';
+        const details = Array.isArray(eo.details) ? eo.details : [];
+        for (const d of details) {
+          if (!d || typeof d !== 'object') continue;
+          if (Array.isArray(d.fieldViolations)) {
+            for (const fv of d.fieldViolations) addViolation(fv?.field, fv?.description);
+          }
+          if (Array.isArray(d.violations)) {
+            for (const v of d.violations) addViolation(v?.subject || v?.quotaMetric || v?.type, v?.description);
+          }
+          if (d.reason) addViolation(d.domain || '', `${d.reason}${d.metadata ? ' ' + JSON.stringify(d.metadata) : ''}`);
+        }
+        const head = `${prefix}${eStatus ? ` (${eStatus})` : ''}${eMsg ? `: ${eMsg}` : ''}`;
+        const shown = violations.slice(0, 10).map(v => `• ${v}`);
+        if (violations.length > 10) shown.push(`• ... (+${violations.length - 10} more)`);
+        return {
+          summary: head,
+          violations,
+          formatted: shown.length ? `${head}\n${shown.join('\n')}` : head,
+          grpcCode: Number.isFinite(Number(eo.code)) ? Number(eo.code) : null,
+        };
+      }
+      // Format 2: Google JSPB / RPC wire array (e.g. [3, "msg", [["type.googleapis.com/google.rpc.BadRequest", [[["field", "desc"], ...]]]]])
+      if (Array.isArray(parsed)) {
+        let grpcCode = null;
+        let topMsg = '';
+        if (typeof parsed[0] === 'number' && parsed[0] > 0 && parsed[0] < 20) grpcCode = parsed[0];
+        if (typeof parsed[1] === 'string' && parsed[1].trim()) topMsg = parsed[1].trim();
+        const walkJspb = (node, depth = 0) => {
+          if (!Array.isArray(node) || depth > 10 || violations.length >= 40) return;
+          if (node.length === 2
+              && (node[0] === null || (typeof node[0] === 'string' && !node[0].startsWith('type.googleapis.com/')))
+              && typeof node[1] === 'string' && node[1].trim().length >= 4) {
+            const left = node[0];
+            const right = node[1].trim();
+            if (right !== topMsg && !right.startsWith('type.googleapis.com/')) {
+              addViolation(left, right);
+              return;
+            }
+          }
+          for (const child of node) {
+            if (Array.isArray(child)) walkJspb(child, depth + 1);
+          }
+        };
+        walkJspb(parsed, 0);
+        const codeTag = grpcCode && GRPC_NAMES[grpcCode] ? GRPC_NAMES[grpcCode] : (grpcCode != null ? `code ${grpcCode}` : '');
+        const head = `${prefix}${codeTag ? ` (${codeTag})` : ''}${topMsg ? `: ${topMsg}` : ''}`;
+        const shown = violations.slice(0, 10).map(v => `• ${v}`);
+        if (violations.length > 10) shown.push(`• ... (+${violations.length - 10} more)`);
+        return {
+          summary: head,
+          violations,
+          formatted: shown.length ? `${head}\n${shown.join('\n')}` : head,
+          grpcCode,
+        };
+      }
+    } catch (_) {}
+    // Format 3: Plain text / HTML fallback
+    const stripped = /<html|<!doctype/i.test(clean)
+      ? clean.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
+      : clean.replace(/\s+/g, ' ').trim();
+    const snippet = stripped.slice(0, 500);
+    const head = snippet ? `${prefix}: ${snippet}` : prefix;
+    return { summary: head, violations: [], formatted: head, grpcCode: null };
+  }
+
+  function getRecentRpcHttpErrorDetail(err, maxAgeMs = 15000) {
+    try {
+      const rec = state._lastRpcHttpError;
+      if (!rec || !rec.parsed || !rec.parsed.formatted) return '';
+      if ((Date.now() - (Number(rec.ts) || 0)) > maxAgeMs) return '';
+      const errSt = Number(err?.status || 0);
+      if (errSt >= 400 && rec.status && errSt !== rec.status) return '';
+      return rec.parsed.formatted;
+    } catch (_) {
+      return '';
+    }
+  }
+
   function extractErrBlob(err) {
     if (!err) return '';
     if (typeof err === 'string') return err;
@@ -17923,7 +18091,16 @@
     if (!parts.length) {
       try { parts.push(JSON.stringify(err)); } catch (_) { parts.push(String(err)); }
     }
-    return parts.join(' ').trim();
+    const base = parts.join(' ').trim();
+    // If Closure gRPC-Web gave only a generic HTTP status message, enrich with the captured response payload.
+    const isGeneric = !base || /Http response at 400 or 500 level|RPC stream error|Service unavailable|^RPC error \d+:?\s*$/i.test(base) || base.length < 48;
+    if (isGeneric) {
+      const rich = getRecentRpcHttpErrorDetail(err);
+      if (rich && !base.includes(rich.slice(0, 40))) {
+        return base ? `${rich}\n(${base})` : rich;
+      }
+    }
+    return base;
   }
 
   function classifyRateLimitErr(err) {
@@ -23784,6 +23961,8 @@
   }
 
   function pvJsonSchemaToFcSchema(raw) {
+    // MakerSuite Schema proto wire array:
+    // [0:type(1=STR,2=NUM,3=INT,4=BOOL,5=ARR,6=OBJ), 1:format, 2:description, 3:nullable, 4:enum(string[]), 5:items(Schema), 6:properties([[k,Schema],...]), 7:required(string[])]
     const mapType = (t) => {
       const s = Array.isArray(t) ? String(t.find(x => String(x).toLowerCase() !== 'null') || 'string') : String(t || 'object');
       switch (s.toLowerCase()) {
@@ -23795,26 +23974,86 @@
         default: return 6;
       }
     };
-    const convert = (node) => {
-      if (!node || typeof node !== 'object') return [1, null, ''];
-      if (Array.isArray(node.anyOf) && node.anyOf.length) {
-        const nn = node.anyOf.find(x => x && String(x.type || '').toLowerCase() !== 'null') || node.anyOf[0];
-        return convert(Object.assign({}, nn, node.description ? { description: node.description } : {}));
+    const isNullType = (n) => {
+      if (!n || typeof n !== 'object') return false;
+      if (typeof n.type === 'string' && n.type.toLowerCase() === 'null') return true;
+      if (Array.isArray(n.type) && n.type.length === 1 && String(n.type[0]).toLowerCase() === 'null') return true;
+      return false;
+    };
+    const convert = (node, depth = 0) => {
+      if (!node || typeof node !== 'object' || Array.isArray(node)) return [1, null, ''];
+      if (depth > 8) return [1, null, String(node.description || '').slice(0, 240) || null];
+      let nullable = Boolean(node.nullable) || (Array.isArray(node.type) && node.type.some(x => String(x).toLowerCase() === 'null'));
+      // Unwrap anyOf / oneOf unions safely
+      const unionArr = (Array.isArray(node.anyOf) && node.anyOf.length)
+        ? node.anyOf
+        : ((Array.isArray(node.oneOf) && node.oneOf.length) ? node.oneOf : null);
+      if (unionArr) {
+        if (unionArr.some(isNullType)) nullable = true;
+        const nn = unionArr.find(x => x && typeof x === 'object' && !isNullType(x)) || unionArr[0];
+        const merged = Object.assign({}, (nn && typeof nn === 'object') ? nn : { type: 'string' });
+        if (node.description && !merged.description) merged.description = node.description;
+        if (nullable) merged.nullable = true;
+        return convert(merged, depth + 1);
       }
-      const tp = mapType(node.type || (node.properties ? 'object' : 'string'));
-      const desc = String(node.description || '').slice(0, 240);
+      // Merge allOf branches safely
+      if (Array.isArray(node.allOf) && node.allOf.length) {
+        const merged = { type: node.type || 'object', description: node.description || '', properties: {}, required: [] };
+        for (const sub of node.allOf) {
+          if (!sub || typeof sub !== 'object') continue;
+          if (sub.properties && typeof sub.properties === 'object') Object.assign(merged.properties, sub.properties);
+          if (Array.isArray(sub.required)) merged.required.push(...sub.required);
+          if (!merged.description && sub.description) merged.description = sub.description;
+        }
+        if (nullable) merged.nullable = true;
+        return convert(merged, depth + 1);
+      }
+      const inferredType = node.type
+        || (node.properties ? 'object' : (node.items ? 'array' : (typeof node.const === 'number' ? (Number.isInteger(node.const) ? 'integer' : 'number') : (typeof node.const === 'boolean' ? 'boolean' : 'string'))));
+      const tp = mapType(inferredType);
+      let desc = String(node.description || '');
+      let enumVals = null;
+      if (Array.isArray(node.enum) && node.enum.length) {
+        if (node.enum.some(v => v === null || v === undefined)) nullable = true;
+        const nonNull = node.enum.filter(v => v !== null && v !== undefined);
+        if (tp === 1 && nonNull.length && nonNull.every(v => typeof v === 'string')) {
+          enumVals = Array.from(new Set(nonNull)).slice(0, 64);
+        } else if (nonNull.length) {
+          const hint = ` (Allowed: ${nonNull.slice(0, 12).map(v => String(v)).join(', ')})`;
+          if (!desc.includes(hint)) desc = desc ? `${desc}${hint}` : hint.trim();
+        }
+      } else if (Object.prototype.hasOwnProperty.call(node, 'const') && node.const !== null && node.const !== undefined) {
+        if (tp === 1 && typeof node.const === 'string') {
+          enumVals = [node.const];
+        } else {
+          const hint = ` (Value: ${String(node.const)})`;
+          if (!desc.includes(hint)) desc = desc ? `${desc}${hint}` : hint.trim();
+        }
+      }
+      desc = desc.slice(0, 240);
+      const nullFlag = nullable ? true : null;
       if (tp === 6) {
-        const entries = Object.entries(node.properties || {}).slice(0, 24).map(([k, v]) => [k, convert(v)]);
-        const s = [6, null, desc || null, null, null, null, entries];
-        if (Array.isArray(node.required) && node.required.length) s.push(node.required.filter(r => node.properties && Object.prototype.hasOwnProperty.call(node.properties, r)));
+        const propsObj = (node.properties && typeof node.properties === 'object' && !Array.isArray(node.properties)) ? node.properties : {};
+        const entries = Object.entries(propsObj).slice(0, 24).map(([k, v]) => [String(k), convert(v, depth + 1)]);
+        const allowedKeys = new Set(entries.map(([k]) => k));
+        const s = [6, null, desc || null, nullFlag, null, null, entries];
+        if (Array.isArray(node.required) && node.required.length) {
+          const req = Array.from(new Set(node.required.map(r => String(r)).filter(r => allowedKeys.has(r))));
+          if (req.length) s.push(req);
+        }
         return s;
       }
       if (tp === 5) {
-        return [5, null, desc || null, null, convert(node.items || { type: 'string' })];
+        const rawItems = Array.isArray(node.items) ? (node.items[0] || { type: 'string' }) : (node.items || { type: 'string' });
+        // CRITICAL: index 4 is enum (must be null for ARRAY), index 5 is items (Schema)!
+        return [5, null, desc || null, nullFlag, null, convert(rawItems, depth + 1)];
       }
-      return [tp, null, desc];
+      if (tp === 1 && enumVals && enumVals.length) {
+        return [1, null, desc || null, nullFlag, enumVals];
+      }
+      return nullFlag ? [tp, null, desc || null, true] : [tp, null, desc];
     };
-    return convert(raw && typeof raw === 'object' ? raw : { type: 'object', properties: {} });
+    return convert(raw && typeof raw === 'object' ? raw : { type: 'object', properties: {} }, 0);
   }
 
   function pvBuildMcpNativeFcDeclarations(prefs = null) {
