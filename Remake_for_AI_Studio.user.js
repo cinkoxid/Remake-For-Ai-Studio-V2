@@ -42109,29 +42109,7 @@
     if (!messages.length) {
       lastRenderedChatId = chat.id;
       autoBottomPendingChatId = null;
-      uiRefs.chatCol.replaceChildren(
-        h('div', { className: 'zs-empty-state' },
-          h('h2', { textContent: 'Remake for AI Studio by Alex(GoD) aka WyccStreams' }),
-          h('div', { className: 'zs-empty-links' },
-            h('a', {
-              className: 'zs-empty-link is-gh',
-              href: 'https://github.com/darthalex2014/Remake-For-Ai-Studio',
-              target: '_blank',
-              rel: 'noopener noreferrer',
-              textContent: 'GitHub',
-            }),
-            h('span', { className: 'zs-empty-sep', textContent: '|' }),
-            h('a', {
-              className: 'zs-empty-link is-tg',
-              href: 'https://t.me/WyccStreams',
-              target: '_blank',
-              rel: 'noopener noreferrer',
-              textContent: 'Telegram',
-            })
-          ),
-          h('p', { textContent: 'Type a message below — your chats and prompts are saved locally.' })
-        )
-      );
+      uiRefs.chatCol.replaceChildren();
       renderChatsList();
       Z.emit('chat:rendered', { chatId: chat.id, count: 0 });
       Z.minimap?.scheduleUpdate?.();
