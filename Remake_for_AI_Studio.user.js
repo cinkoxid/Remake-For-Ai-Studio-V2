@@ -32195,6 +32195,10 @@
     let fenceChar = '';
     let fenceLen = 0;
     let inPlan = false;
+    let hasClosedPlan = false;
+    let planIsJson = false;
+    let planOpenLine = '';
+    let planRawLines = [];
     const planLines = [];
     const stepUpdates = [];
     let focus = '';
@@ -32216,10 +32220,77 @@
       return null;
     };
 
+    const replaceOutsideInlineCode = (text, replacer) => {
+      if (!text.includes('`')) return replacer(text);
+      const codeRe = /(`+)([\s\S]*?)\1/g;
+      let out = '';
+      let last = 0;
+      let m;
+      while ((m = codeRe.exec(text)) !== null) {
+        if (m.index > last) out += replacer(text.slice(last, m.index));
+        out += m[0];
+        last = m.index + m[0].length;
+      }
+      if (last < text.length) out += replacer(text.slice(last));
+      return out;
+    };
+
+    const processNormalLine = (line, isLastLine) => {
+      let cleaned = replaceOutsideInlineCode(line, (seg) => {
+        let s = seg.replace(/\[\[FOCUS:\s*([^\]]+?)\s*\]\]/gi, (_, lbl) => {
+          const v = String(lbl || '').trim();
+          if (v) focus = v;
+          return '';
+        });
+        s = s.replace(/\[\[STEP:\s*(\d+)\s*=\s*(done|completed|in_progress|in-progress|active|pending|todo|skipped)\s*\]\]/gi, (_, nStr, stRaw) => {
+          const idxNum = parseInt(nStr, 10);
+          const stNorm = String(stRaw || '').toLowerCase();
+          const status = (stNorm === 'done' || stNorm === 'completed')
+            ? 'done'
+            : (stNorm === 'skipped'
+                ? 'skipped'
+                : ((stNorm === 'in_progress' || stNorm === 'in-progress' || stNorm === 'active') ? 'in_progress' : 'pending'));
+          if (idxNum > 0) stepUpdates.push({ idx: idxNum - 1, status });
+          return '';
+        });
+        return s;
+      });
+
+      // Strip incomplete trailing marker prefix while streaming so raw [[ tags never flash
+      if (isStreaming && isLastLine && !cleaned.includes('`')) {
+        cleaned = cleaned.replace(/\[\[(?:\/?P(?:L(?:A(?:N)?)?)?|F(?:O(?:C(?:U(?:S(?::[^\]]*)?)?)?)?)?|S(?:T(?:E(?:P(?::[^\]]*)?)?)?)?)$/i, '');
+      }
+
+      if (cleaned !== line && !cleaned.trim()) return;
+      outLines.push(cleaned);
+    };
+
+    const rollbackOpenPlan = () => {
+      if (planOpenLine) outLines.push(planOpenLine);
+      for (const rl of planRawLines) outLines.push(rl);
+      planOpenLine = '';
+      planRawLines = [];
+      planLines.length = 0;
+      inPlan = false;
+      planIsJson = false;
+      foundPlanMarker = false;
+    };
+
     for (let i = 0; i < lines.length; i++) {
       const line = lines[i];
+      const isLastLine = (i === lines.length - 1);
       const fenceMatch = line.match(/^\s*(`{3,}|~{3,})/);
       if (fenceMatch) {
+        if (inPlan) {
+          if (planLines.length > 0) {
+            inPlan = false;
+            hasClosedPlan = true;
+            planOpenLine = '';
+            planRawLines = [];
+          } else {
+            rollbackOpenPlan();
+          }
+        }
         const seq = fenceMatch[1];
         if (!inFence) {
           inFence = true;
@@ -32230,7 +32301,7 @@
           fenceChar = '';
           fenceLen = 0;
         }
-        if (!inPlan) outLines.push(line);
+        outLines.push(line);
         continue;
       }
 
@@ -32240,69 +32311,108 @@
       }
 
       if (inPlan) {
-        const closeIdx = line.indexOf('[[/PLAN]]');
-        if (closeIdx !== -1) {
-          const before = line.slice(0, closeIdx).trim();
+        const closeMatch = line.match(/\[\[\/PLAN\]\]/i);
+        if (closeMatch) {
+          const before = line.slice(0, closeMatch.index).trim();
           if (before) planLines.push(before);
           inPlan = false;
-          const after = line.slice(closeIdx + 9).trim();
-          if (after) outLines.push(after);
-        } else {
-          const trimmed = line.trim();
-          if (trimmed && !(isStreaming && i === lines.length - 1 && /^\[\[\/?(?:P|PL|PLA|PLAN)?$/i.test(trimmed))) {
-            planLines.push(trimmed);
+          hasClosedPlan = true;
+          planOpenLine = '';
+          planRawLines = [];
+          const after = line.slice(closeMatch.index + closeMatch[0].length).trim();
+          if (after) processNormalLine(after, isLastLine);
+          continue;
+        }
+
+        const trimmed = line.trim();
+        if (!trimmed) {
+          planRawLines.push(line);
+          continue;
+        }
+        if (isStreaming && isLastLine && /^\[\[\/?(?:P|PL|PLA|PLAN)?$/i.test(trimmed)) {
+          continue;
+        }
+
+        // Markdown heading always ends an unclosed plan block so normal prose never leaks into Execution Plan
+        if (/^#{1,6}\s+/.test(trimmed)) {
+          if (planLines.length > 0) {
+            inPlan = false;
+            hasClosedPlan = true;
+            planOpenLine = '';
+            planRawLines = [];
+          } else {
+            rollbackOpenPlan();
           }
+          processNormalLine(line, isLastLine);
+          continue;
         }
-        continue;
-      }
 
-      const openMatch = line.match(/\[\[PLAN\]\]/i);
-      if (openMatch) {
-        foundPlanMarker = true;
-        const idx = openMatch.index;
-        const before = line.slice(0, idx).trim();
-        if (before) outLines.push(before);
-        const rest = line.slice(idx + openMatch[0].length);
-        const closeIdx = rest.search(/\[\[\/PLAN\]\]/i);
-        if (closeIdx !== -1) {
-          const inside = rest.slice(0, closeIdx).trim();
-          if (inside) planLines.push(inside);
-          const after = rest.slice(closeIdx + 9).trim();
-          if (after) outLines.push(after);
+        if (!planIsJson && planLines.length === 0 && trimmed.startsWith('[')) {
+          planIsJson = true;
+        }
+
+        if (planIsJson) {
+          planLines.push(trimmed);
+          planRawLines.push(line);
+          continue;
+        }
+
+        if (parsePlanItemLine(trimmed)) {
+          planLines.push(trimmed);
+          planRawLines.push(line);
+          continue;
+        }
+
+        // Non-list prose line inside an unclosed [[PLAN]] block:
+        // If streaming on the very last line, hold brief partial bullet prefix (e.g. "-" or "1.")
+        if (isStreaming && isLastLine && /^(?:[-*+]|\d+[.)]?)$/.test(trimmed)) {
+          continue;
+        }
+
+        // Otherwise the model forgot [[/PLAN]] and moved on to normal response prose.
+        if (planLines.length > 0) {
+          inPlan = false;
+          hasClosedPlan = true;
+          planOpenLine = '';
+          planRawLines = [];
         } else {
-          inPlan = true;
-          const inside = rest.trim();
-          if (inside) planLines.push(inside);
+          rollbackOpenPlan();
         }
+        processNormalLine(line, isLastLine);
         continue;
       }
 
-      // Extract standalone or inline [[FOCUS:...]] and [[STEP:n=status]] markers on non-code lines
-      let cleaned = line;
-      cleaned = cleaned.replace(/\[\[FOCUS:\s*([^\]]+?)\s*\]\]/gi, (_, lbl) => {
-        const v = String(lbl || '').trim();
-        if (v) focus = v;
-        return '';
-      });
-      cleaned = cleaned.replace(/\[\[STEP:\s*(\d+)\s*=\s*(done|completed|in_progress|in-progress|active|pending|todo|skipped)\s*\]\]/gi, (_, nStr, stRaw) => {
-        const idxNum = parseInt(nStr, 10);
-        const stNorm = String(stRaw || '').toLowerCase();
-        const status = (stNorm === 'done' || stNorm === 'completed')
-          ? 'done'
-          : (stNorm === 'skipped'
-              ? 'skipped'
-              : ((stNorm === 'in_progress' || stNorm === 'in-progress' || stNorm === 'active') ? 'in_progress' : 'pending'));
-        if (idxNum > 0) stepUpdates.push({ idx: idxNum - 1, status });
-        return '';
-      });
-
-      // Strip incomplete trailing marker prefix while streaming so raw [[ tags never flash
-      if (isStreaming && i === lines.length - 1) {
-        cleaned = cleaned.replace(/\[\[(?:\/?P(?:L(?:A(?:N)?)?)?|F(?:O(?:C(?:U(?:S(?::[^\]]*)?)?)?)?)?|S(?:T(?:E(?:P(?::[^\]]*)?)?)?)?)$/i, '');
+      // Only recognize [[PLAN]] as a block opener at the start of a line (never inline prose/backticks)
+      const openMatch = !hasClosedPlan ? line.match(/^\s*\[\[PLAN\]\]\s*(.*)$/i) : null;
+      if (openMatch) {
+        const rest = openMatch[1] || '';
+        const closeMatch = rest.match(/\[\[\/PLAN\]\]/i);
+        if (closeMatch) {
+          foundPlanMarker = true;
+          hasClosedPlan = true;
+          const inside = rest.slice(0, closeMatch.index).trim();
+          if (inside) planLines.push(inside);
+          const after = rest.slice(closeMatch.index + closeMatch[0].length).trim();
+          if (after) processNormalLine(after, isLastLine);
+          continue;
+        }
+        const restTrim = rest.trim();
+        const validRest = !restTrim || restTrim.startsWith('[') || Boolean(parsePlanItemLine(restTrim));
+        if (validRest) {
+          foundPlanMarker = true;
+          inPlan = true;
+          planIsJson = restTrim.startsWith('[');
+          planOpenLine = line;
+          planRawLines = [];
+          if (restTrim) {
+            planLines.push(restTrim);
+            planRawLines.push(rest);
+          }
+          continue;
+        }
       }
 
-      if (cleaned !== line && !cleaned.trim()) continue;
-      outLines.push(cleaned);
+      processNormalLine(line, isLastLine);
     }
 
     // Parse collected plan lines (JSON array or bullet/numbered list)
@@ -32330,6 +32440,13 @@
         const parsed = parsePlanItemLine(pl);
         if (parsed && parsed.title) steps.push(parsed);
       }
+    }
+
+    // If completed (not streaming) and an unclosed [[PLAN]] produced zero valid steps, restore raw lines
+    if (!isStreaming && inPlan && !steps.length && (planOpenLine || planRawLines.length)) {
+      if (planOpenLine) outLines.push(planOpenLine);
+      for (const rl of planRawLines) outLines.push(rl);
+      foundPlanMarker = false;
     }
 
     const hasExplicitStepState = stepUpdates.length > 0 || steps.some(s => s.status !== 'pending');

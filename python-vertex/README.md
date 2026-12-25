@@ -56,6 +56,26 @@ What `install.ps1` does:
 
 Copy `Config\mcp_servers.example.json` → `Config\mcp_servers.json` (or manage servers directly from the userscript modal).
 
+### Playwright CDP Helper (`Scripts/RunPlaywrightCdp.py`)
+
+When running PythonVertex as a Windows background service (Session 0), `@playwright/mcp --extension` cannot cross Windows Session 0 Isolation to reach your interactive browser. `Scripts/RunPlaywrightCdp.py` solves this by reading your Chromium/Comet browser's live `DevToolsActivePort` file (`port` + `/devtools/browser/<guid>`) and launching `@playwright/mcp@latest --cdp-endpoint ws://127.0.0.1:<port>/devtools/browser/<guid>` over localhost TCP/WebSocket (with automatic fallback to `http://127.0.0.1:9222`).
+
+Example custom stdio MCP entry:
+```json
+{
+  "id": "playwright-cdp",
+  "name": "Playwright (CDP)",
+  "transport": "stdio",
+  "command": "python",
+  "args": [
+    "Scripts/RunPlaywrightCdp.py",
+    "--devtools-port-file",
+    "%LOCALAPPDATA%\\Perplexity\\Comet\\User Data\\DevToolsActivePort"
+  ],
+  "enabled": true
+}
+```
+
 ---
 
 ## Security Notes
