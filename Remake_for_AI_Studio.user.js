@@ -822,15 +822,29 @@
     default: {
       name: 'Antigravity Legacy Dark',
       isDark: true,
-      bg: '#000000',
+      bg: '#101010',
       surface: '#1a1a1a',
       sidebar: '#141414',
       userBubble: '#1c1c1c',
       text: '#d4d4d4',
-      muted: '#9e9e9e',
-      accent: '#8ab4f8',
-      border: '#292929',
+      muted: '#8a8a8a',
+      accent: '#5ca9f9',
+      border: '#262626',
       borderAlpha: 100,
+      builtin: true,
+    },
+    antigravity_default: {
+      name: 'Antigravity Default Dark',
+      isDark: true,
+      bg: '#121317',
+      surface: '#1a1b22',
+      sidebar: '#181920',
+      userBubble: '#20222b',
+      text: '#e6e7eb',
+      muted: '#8f939e',
+      accent: '#537fc4',
+      border: '#2a2b36',
+      borderAlpha: 90,
       builtin: true,
     },
     light: {
@@ -1842,6 +1856,33 @@
       @keyframes zs-orch-ring { 0% { opacity: 0.72; transform: scale(1); } 100% { opacity: 0; transform: scale(1.13); } }
       .zs-orch-pill.is-google { color: #8ab4f8; border-color: rgba(138,180,248,0.34); background: rgba(138,180,248,0.10); }
       #__zero_root.is-light .zs-orch-pill.is-google { color: #1967d2; border-color: rgba(25,103,210,0.30); background: rgba(25,103,210,0.08); }
+      .zs-orch-pill.is-brief { color: #c58af9; border-color: rgba(197,138,249,0.34); background: rgba(197,138,249,0.10); }
+      #__zero_root.is-light .zs-orch-pill.is-brief { color: #7627bb; border-color: rgba(118,39,187,0.30); background: rgba(118,39,187,0.08); }
+      .zs-orch-brief-box {
+        margin-top: 7px;
+        padding: 6px 8px;
+        border-radius: 7px;
+        border: 1px solid rgba(197,138,249,0.24);
+        background: rgba(197,138,249,0.06);
+        font-size: 11px;
+        line-height: 1.42;
+      }
+      .zs-orch-brief-box summary {
+        cursor: pointer;
+        font-weight: 600;
+        color: #c58af9;
+        user-select: none;
+      }
+      #__zero_root.is-light .zs-orch-brief-box summary { color: #7627bb; }
+      .zs-orch-brief-pre {
+        margin: 5px 0 0 0;
+        white-space: pre-wrap;
+        word-break: break-word;
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+        font-size: 10.5px;
+        color: var(--zs-text, #e8eaed);
+        opacity: 0.92;
+      }
       @media (prefers-reduced-motion: reduce) {
         .zs-orch-card.is-live .zs-orch-dot,
         .zs-orch-edge.is-active,
@@ -3214,7 +3255,7 @@
       .zs-tool-round-tok { margin-left: auto; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10.5px; font-variant-numeric: tabular-nums; padding: 1px 6px; border-radius: 999px; background: var(--ais-hover, rgba(255,255,255,0.07)); color: var(--ais-muted, #9aa0a6); border: 1px solid var(--ais-border-soft, rgba(255,255,255,0.08)); white-space: nowrap; }
       .zs-tool-round-tok.is-est { opacity: 0.85; }
       .zs-tool-activity-tok { display: inline-flex; align-items: center; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; font-variant-numeric: tabular-nums; padding: 1px 7px; border-radius: 999px; background: var(--ais-hover, rgba(255,255,255,0.08)); border: 1px solid var(--ais-border-soft, rgba(255,255,255,0.1)); color: var(--ais-text, #d8dadd); opacity: 0.88; white-space: nowrap; flex-shrink: 0; }
-      /* Execution Plan & Timeline Card (Option A+B Hybrid, Antigravity Legacy Dark) */
+      /* Execution Plan & Worklog Timeline (Official Antigravity Legacy Dark / Light Palette) */
       @keyframes zs-plan-spin { to { transform: rotate(360deg); } }
       @keyframes zs-plan-pulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
       .zs-plan-card {
@@ -3224,37 +3265,38 @@
         margin: 2px 0 12px;
         padding: 0;
         overflow: visible;
-        color: #8e9196;
+        color: #6e6e6e;
         font-family: "Inter", "Segoe UI Variable Text", system-ui, -apple-system, sans-serif;
         font-size: 13px;
         line-height: 1.45;
       }
-      #__zero_root.is-light .zs-plan-card { color: #656d76; }
+      #__zero_root.is-light .zs-plan-card { color: #6b7280; }
       .zs-plan-card.is-sticky-live {
         position: sticky;
         top: -10px;
         z-index: 18;
-        background: rgba(18, 19, 22, 0.92);
+        background: rgba(16, 16, 16, 0.94);
         backdrop-filter: blur(8px);
         -webkit-backdrop-filter: blur(8px);
-        border: 1px solid rgba(255,255,255,0.08);
+        border: 1px solid #262626;
         border-radius: 10px;
         padding: 8px 10px 6px;
         max-height: min(48vh, 360px);
         display: flex;
         flex-direction: column;
-        box-shadow: 0 10px 26px rgba(0,0,0,0.42);
+        box-shadow: 0 10px 26px rgba(0,0,0,0.45);
       }
       #__zero_root.is-light .zs-plan-card.is-sticky-live {
-        background: rgba(248, 249, 251, 0.94);
+        background: rgba(248, 249, 251, 0.95);
         border-color: rgba(31,35,40,0.12);
-        box-shadow: 0 8px 22px rgba(31,35,40,0.12);
+        box-shadow: 0 8px 22px rgba(31,35,40,0.10);
       }
       .zs-plan-card.is-sticky-live > .zs-plan-body {
         overflow-y: auto;
         min-height: 0;
         overscroll-behavior: contain;
         scrollbar-width: thin;
+        scrollbar-color: rgba(255,255,255,0.14) transparent;
       }
       .zs-plan-top {
         display: inline-flex;
@@ -3265,7 +3307,7 @@
         border: 0;
         border-radius: 6px;
         background: transparent;
-        color: #8e9196;
+        color: #6e6e6e;
         font: inherit;
         font-size: 12.5px;
         font-weight: 400;
@@ -3274,13 +3316,15 @@
         user-select: none;
         transition: color 0.14s ease, background-color 0.14s ease;
       }
-      .zs-plan-top:hover { color: #c9cdd4; background: rgba(255,255,255,0.04); }
-      .zs-plan-top:focus-visible { outline: 1px solid #388bfd; outline-offset: 1px; }
-      #__zero_root.is-light .zs-plan-top { color: #656d76; }
+      .zs-plan-top:hover { color: #a8a8a8; background: rgba(255,255,255,0.035); }
+      .zs-plan-top:focus { outline: none; }
+      .zs-plan-top:focus-visible { outline: 1px solid rgba(255,255,255,0.22); outline-offset: 1px; }
+      #__zero_root.is-light .zs-plan-top { color: #6b7280; }
       #__zero_root.is-light .zs-plan-top:hover { color: #1f2328; background: rgba(0,0,0,0.04); }
-      .zs-plan-top.is-live .zs-plan-top-lbl { animation: zs-plan-pulse 1.8s ease-in-out infinite; color: #b4b8bf; }
+      #__zero_root.is-light .zs-plan-top:focus-visible { outline-color: rgba(31,35,40,0.28); }
+      .zs-plan-top.is-live .zs-plan-top-lbl { animation: zs-plan-pulse 1.8s ease-in-out infinite; color: #9c9c9c; }
       #__zero_root.is-light .zs-plan-top.is-live .zs-plan-top-lbl { color: #1f2328; }
-      .zs-plan-top.is-warn .zs-plan-top-lbl { color: #dbc58a; }
+      .zs-plan-top.is-warn .zs-plan-top-lbl { color: #c9b06b; }
       #__zero_root.is-light .zs-plan-top.is-warn .zs-plan-top-lbl { color: #8a6400; }
       .zs-plan-top-lbl { font-variant-numeric: tabular-nums; }
       .zs-plan-top-chev {
@@ -3290,7 +3334,7 @@
         width: 13px;
         height: 13px;
         color: inherit;
-        opacity: 0.78;
+        opacity: 0.72;
         transition: transform 0.15s ease;
       }
       .zs-plan-card.is-steps-open .zs-plan-top-chev { transform: rotate(90deg); }
@@ -3299,11 +3343,11 @@
         align-items: center;
         gap: 5px;
         margin-left: 6px;
-        color: #8e9196;
+        color: #6e6e6e;
         font-size: 12.5px;
         font-variant-numeric: tabular-nums;
       }
-      #__zero_root.is-light .zs-plan-top-steps { color: #656d76; }
+      #__zero_root.is-light .zs-plan-top-steps { color: #6b7280; }
       .zs-plan-ring { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
       .zs-plan-body { display: flex; flex-direction: column; gap: 2px; }
       .zs-plan-steps-box {
@@ -3313,8 +3357,8 @@
         margin: 5px 0 7px;
         padding: 11px 14px;
         border-radius: 10px;
-        border: 1px solid rgba(255,255,255,0.10);
-        background: rgba(255,255,255,0.014);
+        border: 1px solid #262626;
+        background: rgba(255,255,255,0.012);
       }
       #__zero_root.is-light .zs-plan-steps-box {
         border-color: rgba(31,35,40,0.12);
@@ -3336,12 +3380,14 @@
         width: 15px;
         height: 15px;
         flex-shrink: 0;
+        color: #6e6e6e;
       }
       .zs-plan-step-ico.is-spinning svg { animation: zs-plan-spin 1.15s linear infinite; }
-      .zs-plan-step-txt { color: #8e9196; word-break: break-word; }
-      .zs-plan-step.is-in-progress .zs-plan-step-txt { color: #d8dce2; font-weight: 500; }
-      .zs-plan-step.is-done .zs-plan-step-txt { color: #8e9196; }
-      .zs-plan-step.is-skipped .zs-plan-step-txt { color: #6e7681; text-decoration: line-through; }
+      .zs-plan-step-txt { color: #6e6e6e; word-break: break-word; }
+      .zs-plan-step.is-in-progress .zs-plan-step-txt { color: #c8c8c8; font-weight: 500; }
+      .zs-plan-step.is-done .zs-plan-step-txt { color: #6e6e6e; }
+      .zs-plan-step.is-skipped .zs-plan-step-txt { color: #555555; text-decoration: line-through; }
+      #__zero_root.is-light .zs-plan-step-ico { color: #6b7280; }
       #__zero_root.is-light .zs-plan-step-txt { color: #57606a; }
       #__zero_root.is-light .zs-plan-step.is-in-progress .zs-plan-step-txt { color: #1f2328; }
       .zs-plan-timeline { display: flex; flex-direction: column; }
@@ -3349,13 +3395,14 @@
         display: flex;
         align-items: center;
         gap: 6px;
-        width: 100%;
-        padding: 5px 9px;
-        margin: 0 -9px;
+        width: fit-content;
+        max-width: 100%;
+        padding: 4px 8px;
+        margin: 0 -8px;
         border: 1px solid transparent;
         border-radius: 7px;
         background: transparent;
-        color: #8e9196;
+        color: #6e6e6e;
         font: inherit;
         font-size: 12.5px;
         text-align: left;
@@ -3363,10 +3410,12 @@
         user-select: none;
         transition: color 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
       }
-      .zs-plan-tl-head:hover { color: #c9cdd4; background: rgba(255,255,255,0.035); }
-      .zs-plan-tl-head:focus-visible { outline: none; border-color: #388bfd; background: rgba(56,139,253,0.05); }
-      #__zero_root.is-light .zs-plan-tl-head { color: #656d76; }
+      .zs-plan-tl-head:hover { color: #a8a8a8; background: rgba(255,255,255,0.03); }
+      .zs-plan-tl-head:focus { outline: none; }
+      .zs-plan-tl-head:focus-visible { outline: none; border-color: rgba(255,255,255,0.22); background: rgba(255,255,255,0.03); }
+      #__zero_root.is-light .zs-plan-tl-head { color: #6b7280; }
       #__zero_root.is-light .zs-plan-tl-head:hover { color: #1f2328; background: rgba(0,0,0,0.035); }
+      #__zero_root.is-light .zs-plan-tl-head:focus-visible { border-color: rgba(31,35,40,0.28); }
       .zs-plan-tl-focus {
         overflow: hidden;
         text-overflow: ellipsis;
@@ -3380,7 +3429,7 @@
         width: 13px;
         height: 13px;
         color: inherit;
-        opacity: 0.78;
+        opacity: 0.72;
         transition: transform 0.14s ease;
         flex-shrink: 0;
       }
@@ -3388,18 +3437,25 @@
       .zs-plan-tl-list {
         display: none;
         margin: 3px 0 4px 10px;
-        padding: 2px 0 4px;
+        padding: 2px 4px 4px 0;
         flex-direction: column;
         gap: 6px;
         max-height: 460px;
         overflow-y: auto;
         overscroll-behavior: contain;
         scrollbar-width: thin;
+        scrollbar-color: rgba(255,255,255,0.12) transparent;
       }
+      .zs-plan-tl-list::-webkit-scrollbar { width: 5px; height: 5px; }
+      .zs-plan-tl-list::-webkit-scrollbar-track { background: transparent; }
+      .zs-plan-tl-list::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.10); border-radius: 999px; }
+      .zs-plan-tl-list:hover::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.22); }
+      #__zero_root.is-light .zs-plan-tl-list { scrollbar-color: rgba(0,0,0,0.14) transparent; }
+      #__zero_root.is-light .zs-plan-tl-list::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.12); }
       .zs-plan-timeline.is-open > .zs-plan-tl-list { display: flex; }
       .zs-plan-card.is-live-feed .zs-plan-tl-list {
         max-height: 225px;
-        padding: 8px 2px 6px;
+        padding: 8px 4px 6px 0;
       }
       .zs-plan-card.is-live-feed .zs-plan-tl-list.has-fade-overflow {
         -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 100%);
@@ -3407,29 +3463,29 @@
       }
       .zs-plan-feed-more {
         font-size: 11px;
-        color: #6e7681;
+        color: #555555;
         padding: 0 0 2px;
       }
       .zs-plan-tl-row {
         display: flex;
         align-items: center;
-        gap: 7px;
+        gap: 6px;
         font-size: 12.5px;
-        color: #8e9196;
+        color: #6e6e6e;
         line-height: 1.42;
         min-width: 0;
       }
       .zs-plan-tl-verb {
         font-size: 12.5px;
-        color: #8e9196;
+        color: #6e6e6e;
         flex-shrink: 0;
       }
-      .zs-plan-tl-row.is-thought .zs-plan-tl-verb { color: #8e9196; }
-      .zs-plan-tl-row.is-err .zs-plan-tl-verb { color: #f85149; }
-      .zs-plan-tl-row.is-interrupted .zs-plan-tl-target { color: #dbc58a; }
+      .zs-plan-tl-row.is-thought .zs-plan-tl-verb { color: #6b6b6b; }
+      .zs-plan-tl-row.is-err .zs-plan-tl-verb { color: #c95454; }
+      .zs-plan-tl-row.is-interrupted .zs-plan-tl-target { color: #c9b06b; }
       .zs-plan-tl-target {
         font-size: 12.5px;
-        color: #b4b8bf;
+        color: #767676;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -3438,18 +3494,21 @@
       .zs-plan-tl-target.is-mono {
         font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         font-size: 12px;
-        color: #b4b8bf;
+        color: #767676;
       }
-      #__zero_root.is-light .zs-plan-tl-verb { color: #656d76; }
-      #__zero_root.is-light .zs-plan-tl-target { color: #24292f; }
+      #__zero_root.is-light .zs-plan-tl-row,
+      #__zero_root.is-light .zs-plan-tl-verb { color: #6b7280; }
+      #__zero_root.is-light .zs-plan-tl-target,
+      #__zero_root.is-light .zs-plan-tl-target.is-mono { color: #57606a; }
       .zs-plan-tl-detail {
-        color: #7b7f85;
+        color: #666666;
         font-size: 12px;
         white-space: nowrap;
         flex-shrink: 0;
         font-variant-numeric: tabular-nums;
       }
-      .zs-plan-tl-detail.is-good { color: #3fb950; }
+      .zs-plan-tl-detail.is-good { color: #5ea363; }
+      #__zero_root.is-light .zs-plan-tl-detail { color: #6b7280; }
       .zs-plan-diff-stats {
         display: inline-flex;
         align-items: center;
@@ -3461,15 +3520,15 @@
         flex-shrink: 0;
         margin-left: 2px;
       }
-      .zs-plan-diff-add { color: #3fb950; }
-      .zs-plan-diff-del { color: #f85149; }
+      .zs-plan-diff-add { color: #5ea363; }
+      .zs-plan-diff-del { color: #c95454; }
       #__zero_root.is-light .zs-plan-diff-add { color: #1a7f37; }
       #__zero_root.is-light .zs-plan-diff-del { color: #cf222e; }
       .zs-plan-tl-dot {
         width: 6px;
         height: 6px;
         border-radius: 50%;
-        background: #8ab4f8;
+        background: #5ca9f9;
         flex-shrink: 0;
         animation: zs-plan-pulse 1.3s ease-in-out infinite;
       }
@@ -3481,44 +3540,49 @@
         font-size: 11px;
         font-weight: 500;
         line-height: 1.45;
-        color: #3fb950;
-        border: 1px solid rgba(63,185,80,0.3);
-        background: rgba(63,185,80,0.09);
+        color: #5ea363;
+        border: 1px solid rgba(94,163,99,0.32);
+        background: rgba(94,163,99,0.09);
         white-space: nowrap;
         flex-shrink: 0;
       }
-      .zs-plan-tl-pill.is-active { color: #8ab4f8; border-color: rgba(138,180,248,0.32); background: rgba(138,180,248,0.10); }
-      .zs-plan-tl-pill.is-err { color: #f85149; border-color: rgba(248,81,73,0.32); background: rgba(248,81,73,0.10); }
-      .zs-plan-tl-pill.is-warn { color: #dbc58a; border-color: rgba(219,197,138,0.34); background: rgba(219,197,138,0.10); }
+      .zs-plan-tl-pill.is-active { color: #5ca9f9; border-color: rgba(92,169,249,0.32); background: rgba(92,169,249,0.10); }
+      .zs-plan-tl-pill.is-err { color: #c95454; border-color: rgba(201,84,84,0.32); background: rgba(201,84,84,0.10); }
+      .zs-plan-tl-pill.is-warn { color: #c9b06b; border-color: rgba(201,176,107,0.34); background: rgba(201,176,107,0.10); }
       #__zero_root.is-light .zs-plan-tl-pill.is-warn { color: #8a6400; border-color: rgba(138,100,0,0.28); background: rgba(138,100,0,0.09); }
+      /* Antigravity borderless colored file-type glyphs (no chunky pill boxes) */
       .zs-plan-file-badge {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        min-width: 17px;
+        min-width: 14px;
         height: 14px;
-        padding: 0 3px;
-        border-radius: 3px;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
         font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-        font-size: 8.5px;
+        font-size: 10px;
         font-weight: 700;
-        letter-spacing: 0.02em;
+        letter-spacing: -0.02em;
         line-height: 1;
         flex-shrink: 0;
-        background: rgba(255,255,255,0.08);
-        color: #c8c8c8;
+        color: #8a8a8a;
       }
-      .zs-plan-file-badge.is-js { background: rgba(235,203,107,0.18); color: #e5c07b; }
-      .zs-plan-file-badge.is-ts { background: rgba(96,165,250,0.18); color: #60a5fa; }
-      .zs-plan-file-badge.is-py { background: rgba(63,185,160,0.18); color: #3fb9a0; }
-      .zs-plan-file-badge.is-yaml { background: rgba(196,181,253,0.17); color: #c4b5fd; }
-      .zs-plan-file-badge.is-ps { background: rgba(96,165,250,0.18); color: #60a5fa; }
-      .zs-plan-file-badge.is-json { background: rgba(63,185,80,0.16); color: #3fb950; }
-      .zs-plan-file-badge.is-md { background: rgba(96,165,250,0.16); color: #60a5fa; }
-      #__zero_root.is-light .zs-plan-file-badge.is-js { background: rgba(161,115,0,0.12); color: #8a6400; }
-      #__zero_root.is-light .zs-plan-file-badge.is-py { background: rgba(15,118,110,0.12); color: #0f766e; }
-      #__zero_root.is-light .zs-plan-file-badge.is-yaml { background: rgba(109,40,217,0.10); color: #6d28d9; }
-      #__zero_root.is-light .zs-plan-file-badge.is-md { background: rgba(26,115,232,0.10); color: #1967d2; }
+      .zs-plan-file-badge.is-js { color: #fb9b0c; }
+      .zs-plan-file-badge.is-ts { color: #5ca9f9; }
+      .zs-plan-file-badge.is-py { color: #29b0a2; }
+      .zs-plan-file-badge.is-yaml { color: #d07ca8; }
+      .zs-plan-file-badge.is-ps { color: #5ca9f9; }
+      .zs-plan-file-badge.is-json { color: #fb9b0c; }
+      .zs-plan-file-badge.is-md { color: #5ca9f9; }
+      #__zero_root.is-light .zs-plan-file-badge.is-js { color: #b45309; }
+      #__zero_root.is-light .zs-plan-file-badge.is-ts { color: #1967d2; }
+      #__zero_root.is-light .zs-plan-file-badge.is-py { color: #0f766e; }
+      #__zero_root.is-light .zs-plan-file-badge.is-yaml { color: #9d174d; }
+      #__zero_root.is-light .zs-plan-file-badge.is-ps { color: #1967d2; }
+      #__zero_root.is-light .zs-plan-file-badge.is-json { color: #b45309; }
+      #__zero_root.is-light .zs-plan-file-badge.is-md { color: #1967d2; }
       .zs-plan-tl-item {
         display: flex;
         flex-direction: column;
@@ -3539,22 +3603,28 @@
         user-select: none;
         transition: background-color 0.12s ease, color 0.12s ease;
       }
-      .zs-plan-tl-row.is-expandable:hover { background: rgba(255,255,255,0.045); color: #c9cdd4; }
-      #__zero_root.is-light .zs-plan-tl-row.is-expandable:hover { background: rgba(0,0,0,0.045); color: #1f2328; }
-      .zs-plan-tl-row.is-expandable:focus-visible { outline: 1px solid #388bfd; outline-offset: 1px; }
+      .zs-plan-tl-row.is-expandable:hover { background: rgba(255,255,255,0.035); color: #a8a8a8; }
+      .zs-plan-tl-row.is-expandable:hover .zs-plan-tl-verb,
+      .zs-plan-tl-row.is-expandable:hover .zs-plan-tl-target { color: #a8a8a8; }
+      #__zero_root.is-light .zs-plan-tl-row.is-expandable:hover { background: rgba(0,0,0,0.04); color: #1f2328; }
+      #__zero_root.is-light .zs-plan-tl-row.is-expandable:hover .zs-plan-tl-verb,
+      #__zero_root.is-light .zs-plan-tl-row.is-expandable:hover .zs-plan-tl-target { color: #1f2328; }
+      .zs-plan-tl-row.is-expandable:focus { outline: none; }
+      .zs-plan-tl-row.is-expandable:focus-visible { outline: 1px solid rgba(255,255,255,0.22); outline-offset: 1px; }
+      #__zero_root.is-light .zs-plan-tl-row.is-expandable:focus-visible { outline-color: rgba(31,35,40,0.28); }
       .zs-plan-tl-exp-chev {
         display: inline-flex;
         align-items: center;
-        color: #6e7681;
+        color: #5e5e5e;
         transition: transform 0.14s ease, color 0.14s ease;
         flex-shrink: 0;
         margin-left: 1px;
       }
-      .zs-plan-tl-row.is-expandable:hover .zs-plan-tl-exp-chev { color: #b4b8bf; }
+      .zs-plan-tl-row.is-expandable:hover .zs-plan-tl-exp-chev { color: #9c9c9c; }
       #__zero_root.is-light .zs-plan-tl-row.is-expandable:hover .zs-plan-tl-exp-chev { color: #24292f; }
       .zs-plan-tl-item.is-open > .zs-plan-tl-row .zs-plan-tl-exp-chev {
         transform: rotate(90deg);
-        color: #b4b8bf;
+        color: #8a8a8a;
       }
       .zs-plan-tl-panel {
         display: none;
@@ -3566,9 +3636,9 @@
       .zs-plan-tl-item.is-open > .zs-plan-tl-panel { display: flex; }
       /* Antigravity Terminal / Command Line Card */
       .zs-plan-cmd-box {
-        border: 1px solid rgba(255,255,255,0.10);
+        border: 1px solid #262626;
         border-radius: 9px;
-        background: #0e0f11;
+        background: #161616;
         overflow: hidden;
       }
       #__zero_root.is-light .zs-plan-cmd-box { border-color: #d8dee4; background: #f6f8fa; }
@@ -3579,37 +3649,39 @@
         line-height: 1.45;
         white-space: pre-wrap;
         word-break: break-word;
-        border-bottom: 1px solid rgba(255,255,255,0.08);
+        border-bottom: 1px solid #242424;
       }
       .zs-plan-cmd-head.is-no-out { border-bottom: 0; }
       #__zero_root.is-light .zs-plan-cmd-head { border-bottom-color: #e1e4e8; }
-      .zs-plan-cmd-cwd { color: #6e7681; }
-      .zs-plan-cmd-txt { color: #7ee787; }
+      .zs-plan-cmd-cwd { color: #6e6e6e; }
+      .zs-plan-cmd-txt { color: #a6cc52; }
       #__zero_root.is-light .zs-plan-cmd-txt { color: #116329; }
       .zs-plan-cmd-out {
         padding: 8px 12px;
         font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         font-size: 11.5px;
         line-height: 1.45;
-        color: #b4b8bf;
+        color: #c8c8c8;
         max-height: 220px;
         overflow: auto;
         white-space: pre;
         scrollbar-width: thin;
+        scrollbar-color: rgba(255,255,255,0.14) transparent;
       }
-      .zs-plan-cmd-out.is-err { color: #ffa198; }
+      .zs-plan-cmd-out.is-err { color: #d97070; }
       #__zero_root.is-light .zs-plan-cmd-out { color: #24292f; }
       #__zero_root.is-light .zs-plan-cmd-out.is-err { color: #cf222e; }
       /* Antigravity Tool Arguments & Output Panel */
       .zs-plan-tool-lbl {
         font-size: 11.5px;
-        color: #8e9196;
+        color: #949494;
         margin: 2px 0 0;
       }
+      #__zero_root.is-light .zs-plan-tool-lbl { color: #57606a; }
       .zs-plan-json-box {
-        border: 1px solid rgba(255,255,255,0.10);
+        border: 1px solid #2a2a2a;
         border-radius: 8px;
-        background: #0e0f11;
+        background: #1a1a1a;
         overflow: hidden;
       }
       #__zero_root.is-light .zs-plan-json-box { border-color: #d8dee4; background: #f6f8fa; }
@@ -3618,60 +3690,64 @@
         align-items: center;
         justify-content: space-between;
         padding: 4px 10px;
-        border-bottom: 1px solid rgba(255,255,255,0.07);
+        border-bottom: 1px solid #262626;
         font-size: 11px;
-        color: #7b7f85;
+        color: #6e6e6e;
       }
-      #__zero_root.is-light .zs-plan-json-bar { border-bottom-color: #e1e4e8; }
+      #__zero_root.is-light .zs-plan-json-bar { border-bottom-color: #e1e4e8; color: #6b7280; }
       .zs-plan-json-copy {
         border: 0;
         background: transparent;
-        color: #7b7f85;
+        color: #6e6e6e;
         font-size: 11px;
         cursor: pointer;
         padding: 1px 5px;
         border-radius: 4px;
       }
-      .zs-plan-json-copy:hover { color: #e4e4e4; background: rgba(255,255,255,0.08); }
+      .zs-plan-json-copy:hover { color: #d4d4d4; background: rgba(255,255,255,0.06); }
       .zs-plan-json-pre {
         margin: 0;
         padding: 8px 11px;
         font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         font-size: 11.5px;
         line-height: 1.45;
-        color: #c9cdd4;
+        color: #d4d4d4;
         white-space: pre-wrap;
         word-break: break-word;
         max-height: 180px;
         overflow: auto;
         scrollbar-width: thin;
+        scrollbar-color: rgba(255,255,255,0.14) transparent;
       }
       #__zero_root.is-light .zs-plan-json-pre { color: #24292f; }
-      .zs-jk { color: #e06c75; }
-      .zs-js { color: #98c379; }
-      .zs-jn { color: #d19a66; }
-      .zs-jb { color: #56b6c2; }
-      #__zero_root.is-light .zs-jk { color: #0550ae; }
-      #__zero_root.is-light .zs-js { color: #0a3069; }
-      #__zero_root.is-light .zs-jn { color: #953800; }
+      /* Official Antigravity JSON syntax colors (measured from Legacy Dark) */
+      .zs-jk { color: #d94b78; }
+      .zs-js { color: #a6cc52; }
+      .zs-jn { color: #9580ff; }
+      .zs-jb { color: #5ca9f9; }
+      #__zero_root.is-light .zs-jk { color: #be185d; }
+      #__zero_root.is-light .zs-js { color: #3f6212; }
+      #__zero_root.is-light .zs-jn { color: #6d28d9; }
+      #__zero_root.is-light .zs-jb { color: #1967d2; }
       .zs-plan-tool-out {
         font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         font-size: 11.5px;
         line-height: 1.45;
-        color: #c9cdd4;
+        color: #b4b4b4;
         white-space: pre-wrap;
         word-break: break-word;
         max-height: 200px;
         overflow: auto;
         padding: 2px 2px 4px;
         scrollbar-width: thin;
+        scrollbar-color: rgba(255,255,255,0.14) transparent;
       }
       #__zero_root.is-light .zs-plan-tool-out { color: #24292f; }
       /* Antigravity Diff Preview Box */
       .zs-plan-diff-box {
-        border: 1px solid rgba(255,255,255,0.10);
+        border: 1px solid #262626;
         border-radius: 8px;
-        background: #0e0f11;
+        background: #161616;
         font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         font-size: 11.5px;
         line-height: 1.42;
@@ -3679,30 +3755,32 @@
         overflow: auto;
         padding: 5px 0;
         scrollbar-width: thin;
+        scrollbar-color: rgba(255,255,255,0.14) transparent;
       }
       #__zero_root.is-light .zs-plan-diff-box { border-color: #d8dee4; background: #f6f8fa; }
-      .zs-plan-diff-line { padding: 0 10px; white-space: pre; color: #9aa0a6; }
-      .zs-plan-diff-line.is-add { background: rgba(63,185,80,0.12); color: #7ee787; }
-      .zs-plan-diff-line.is-del { background: rgba(248,81,73,0.12); color: #ffa198; }
-      .zs-plan-diff-line.is-hunk { color: #79c0ff; }
+      .zs-plan-diff-line { padding: 0 10px; white-space: pre; color: #8a8a8a; }
+      .zs-plan-diff-line.is-add { background: rgba(94,163,99,0.13); color: #8ad18f; }
+      .zs-plan-diff-line.is-del { background: rgba(201,84,84,0.13); color: #e07b7b; }
+      .zs-plan-diff-line.is-hunk { color: #5ca9f9; }
       #__zero_root.is-light .zs-plan-diff-line { color: #57606a; }
       #__zero_root.is-light .zs-plan-diff-line.is-add { background: rgba(46,160,67,0.14); color: #116329; }
       #__zero_root.is-light .zs-plan-diff-line.is-del { background: rgba(248,81,73,0.14); color: #82071e; }
       #__zero_root.is-light .zs-plan-diff-line.is-hunk { color: #0550ae; }
-      /* Antigravity Inline Thought Box */
+      /* Antigravity Inline Thought Body (borderless neutral prose directly on canvas) */
       .zs-plan-thought-box {
-        padding: 6px 12px;
-        border-left: 2px solid rgba(255,255,255,0.12);
-        color: #9aa0a6;
-        font-size: 12px;
-        line-height: 1.5;
+        padding: 4px 0 8px 6px;
+        border-left: 0;
+        color: #a4a4a4;
+        font-size: 12.5px;
+        line-height: 1.52;
         max-height: 240px;
         overflow-y: auto;
         white-space: pre-wrap;
         word-break: break-word;
         scrollbar-width: thin;
+        scrollbar-color: rgba(255,255,255,0.12) transparent;
       }
-      #__zero_root.is-light .zs-plan-thought-box { border-left-color: #d0d7de; color: #57606a; }
+      #__zero_root.is-light .zs-plan-thought-box { color: #4b5563; }
       /* Legacy match list styling (used by grep/find/PA results) */
       .zs-plan-tl-matches {
         display: flex;
@@ -3710,12 +3788,13 @@
         gap: 3px;
         padding: 7px 10px;
         border-radius: 7px;
-        border: 1px solid rgba(255,255,255,0.10);
-        background: #0e0f11;
+        border: 1px solid #262626;
+        background: #161616;
         max-height: 190px;
         overflow-y: auto;
         overscroll-behavior: contain;
         scrollbar-width: thin;
+        scrollbar-color: rgba(255,255,255,0.14) transparent;
       }
       #__zero_root.is-light .zs-plan-tl-matches { border-color: #d8dee4; background: #ffffff; }
       .zs-plan-tl-match-line {
@@ -5841,7 +5920,7 @@
     driveFileToolsNativeFc: false,
     pvPaCodeGraphAutoTool: true,
     pvPaLocalAccelDrive: true,
-    pvPaCodeGraphMaxCalls: 8,
+    pvPaCodeGraphMaxCalls: 16,
     autoRetryTransient: false,
     uploadMediaToDrive: false,
     driveUploadPdf: true,
@@ -5889,10 +5968,12 @@
     orchestratorMode: 'smart',
     orchestratorModel: '',
     orchestratorThinkLevel: 3,
-    orchestratorMaxReGather: 0,
+    orchestratorMaxReGather: 1,
     orchestratorStubMedia: false,
     orchestratorFallbackOnErr: true,
     orchestratorPreferGoogleOnFinal: true,
+    orchestratorTwoGear: true,
+    orchestratorBriefHandoff: true,
     thoughtBoardMode: 'auto',
     pvPaSrcDir: 'F:\\My Drive\\mediconcept\\Folyamatok\\Vállalatirányítás\\App\\src\\Src',
     pvSaveBackup: false,
@@ -6780,6 +6861,8 @@
     'orchestratorStubMedia',
     'orchestratorFallbackOnErr',
     'orchestratorPreferGoogleOnFinal',
+    'orchestratorTwoGear',
+    'orchestratorBriefHandoff',
     'hideThoughtsCtx',
     'collapseAllCode',
     'thoughtBoardMode',
@@ -11177,7 +11260,7 @@
           objSchema({
             target: strProp('Target spec: sym:<name>, ctrl:<screen>:<control> (or ctrl:<control>), or file:<name>:<from>-<to>.'),
             mode: strProp('Optional slice mode: raw (default, byte-exact) or compact.'),
-            max_chars: intProp('Optional max characters to return (default 12000, max 20000). Omit to use default 12000; avoid tiny values like 1500-3000 on Power Apps controls/formulas to prevent mid-formula truncation.'),
+            max_chars: intProp('Optional max characters to return (default 18000, max 28000). Omit to use default 18000; avoid tiny values like 1500-3000 on Power Apps controls/formulas to prevent mid-formula truncation.'),
             offset: intProp('Optional character pagination offset (default 0).'),
             force_refresh: boolProp('Set true to bypass multi-turn PA cache dedupe.'),
           }, ['target']),
@@ -11294,7 +11377,7 @@
       const params = { target };
       if (args.mode) params.mode = String(args.mode).trim();
       const mc = Number(args.max_chars);
-      if (Number.isFinite(mc) && mc > 0) params.max_chars = Math.min(20000, Math.floor(mc));
+      if (Number.isFinite(mc) && mc > 0) params.max_chars = Math.min(28000, Math.floor(mc));
       const off = Number(args.offset);
       if (Number.isFinite(off) && off >= 0) params.offset = Math.floor(off);
       const extras = [params.mode ? `mode=${params.mode}` : '', params.max_chars ? `max=${params.max_chars}` : '', params.offset ? `offset=${params.offset}` : ''].filter(Boolean);
@@ -11469,11 +11552,24 @@
     const parsed = (rawPref === null || rawPref === undefined || String(rawPref).trim() === '') ? 3 : Number(rawPref);
     // Default to High (3). Never return null for a different helper model so global XHIGH cannot leak silently.
     let wanted = (Number.isFinite(parsed) && parsed > 0) ? parsed : (isDifferentModel ? 3 : 0);
-    // On re-gather rounds (after the primary model already started synthesizing), cap helper thinking
-    // at Medium (2, rank 3) so follow-up verification stops in seconds instead of burning 40-60s at Extra High.
+    // Adaptive Two-Gear Triage Thinking:
+    // - Early / active heavy discovery (R1-R4 while last round fetched >= 6 tool calls): stay in Gear 1 (user level)
+    //   so deep full-module audits never drop sharpness mid-gather or leave unread schemas/gaps for the primary model.
+    // - Tapering / confirmation rounds (R3+ when last round fetched <= 5 calls, or R5+): step down cleanly
+    //   (Medium -> Low) so final confirmation finishes in seconds instead of burning 40-60s prose aborts.
+    // - Re-gather rounds: R1 -> Medium, R2+ -> Low. Never upgrades a user's lower setting (Low/Minimal/None).
+    const useTwoGear = opts?.twoGear !== undefined ? Boolean(opts.twoGear) : (prefs.orchestratorTwoGear !== false);
+    const cycleDepth = Math.max(0, Number(opts?.cycleDepth) || 0);
+    const lastToolCount = Number.isFinite(Number(opts?.lastToolCount)) ? Math.max(0, Number(opts.lastToolCount)) : 0;
+    const activeHeavyBurst = Boolean(cycleDepth < 4 && lastToolCount >= 6);
     if (opts?.isReGather && wanted) {
-      const capRank = THINKING_RANK[2] ?? 3;
-      if ((THINKING_RANK[wanted] ?? 99) > capRank) wanted = 2;
+      const capLvl = (useTwoGear && cycleDepth >= 1) ? 1 : 2;
+      const capRank = THINKING_RANK[capLvl] ?? (capLvl === 1 ? 2 : 3);
+      if ((THINKING_RANK[wanted] ?? 99) > capRank) wanted = capLvl;
+    } else if (useTwoGear && wanted && cycleDepth >= 2 && !activeHeavyBurst) {
+      const capLvl = (cycleDepth >= 5 || (cycleDepth >= 3 && lastToolCount <= 4) || (cycleDepth >= 2 && lastToolCount >= 1 && lastToolCount <= 2)) ? 1 : 2;
+      const capRank = THINKING_RANK[capLvl] ?? (capLvl === 1 ? 2 : 3);
+      if ((THINKING_RANK[wanted] ?? 99) > capRank) wanted = capLvl;
     }
     if (!wanted) return null;
     const meta = metaOverride || getModelMeta(modelId);
@@ -11503,26 +11599,29 @@
   // Returns true when the primary model emitted ONLY targeted slice pagination continuations
   // (e.g. pa_get_block / PA_SLICE with offset > 0). Routing these back through the helper model
   // never saves a primary call and only wastes a prose_abort round, so return straight to primary.
-  function isTargetedPrimaryContinuation(nativeFcCalls = [], driveCalls = [], paCalls = [], learnCalls = [], localTextCalls = []) {
+  function isTargetedPrimaryContinuation(nativeFcCalls = [], driveCalls = [], paCalls = [], learnCalls = [], localTextCalls = [], reGatherCount = 0) {
     const fcArr = Array.isArray(nativeFcCalls) ? nativeFcCalls : [];
     const dArr = Array.isArray(driveCalls) ? driveCalls : [];
     const pArr = Array.isArray(paCalls) ? paCalls : [];
     const lArr = Array.isArray(learnCalls) ? learnCalls : [];
     const locArr = Array.isArray(localTextCalls) ? localTextCalls : [];
-    if (dArr.length > 0 || lArr.length > 0 || locArr.length > 0) return false;
-    const total = fcArr.length + pArr.length;
+    if (lArr.length > 0 || locArr.length > 0) return false;
+    const total = fcArr.length + dArr.length + pArr.length;
     if (total === 0) return false;
-    for (const fc of fcArr) {
-      if (!fc || fc.name !== 'pa_get_block') return false;
-      const off = Number(fc.args?.offset);
-      if (!Number.isFinite(off) || off <= 0) return false;
+    // Always bypass re-gather on pure offset > 0 paginated PA_SLICE continuations.
+    const isOffsetCont = (dArr.length === 0) &&
+      fcArr.every(fc => fc && fc.name === 'pa_get_block' && Number.isFinite(Number(fc.args?.offset)) && Number(fc.args?.offset) > 0) &&
+      pArr.every(pc => pc && pc.op === 'get_block' && Number.isFinite(Number(pc.params?.offset)) && Number(pc.params?.offset) > 0);
+    if (isOffsetCont) return true;
+    // After the helper has already had >= 1 re-gather pass, bypass redundant 0-tool helper echoes
+    // whenever the primary model issues exclusively targeted reads (no exploratory search/find/impact/trace).
+    if (Number(reGatherCount) >= 1) {
+      const targetedFcOk = fcArr.every(fc => fc && (fc.name === 'pa_get_block' || fc.name === 'drive_read_lines'));
+      const targetedDriveOk = dArr.every(dc => dc && String(dc.op || '').toUpperCase() === 'READ');
+      const targetedPaOk = pArr.every(pc => pc && pc.op === 'get_block');
+      if (targetedFcOk && targetedDriveOk && targetedPaOk) return true;
     }
-    for (const pc of pArr) {
-      if (!pc || pc.op !== 'get_block') return false;
-      const off = Number(pc.params?.offset);
-      if (!Number.isFinite(off) || off <= 0) return false;
-    }
-    return true;
+    return false;
   }
 
   function parseOrchestratorMaxReGather(val) {
@@ -11576,14 +11675,33 @@
     const resolvedModelId = resolveOrchestratorModelId(mainModelId, p, modelsList);
     const modelDiffers = resolvedModelId !== mainModelId;
     const isReGatherRound = Boolean(resumeOpts?.orchestratorPhase && Number(resumeOpts?.reGatherCount || 0) > 0);
-    const thinkLvl = resolveOrchestratorThinkingLevel(resolvedModelId, modelDiffers, p, metaOverride, mainThinkLevelOverride, { isReGather: isReGatherRound });
+    const cycleDepth = Math.max(0, Number(resumeOpts?.orchCycleDepth ?? resumeOpts?.toolDepth ?? 0) || 0);
+    const priorRounds = Array.isArray(resumeOpts?._orchTrace?.rounds) ? resumeOpts._orchTrace.rounds : [];
+    const lastRound = priorRounds.length ? priorRounds[priorRounds.length - 1] : null;
+    const lastToolCount = Math.max(0, Number(lastRound?.toolCount) || 0);
+    const twoGearOn = p.orchestratorTwoGear !== false;
+    const thinkLvl = resolveOrchestratorThinkingLevel(resolvedModelId, modelDiffers, p, metaOverride, mainThinkLevelOverride, {
+      isReGather: isReGatherRound,
+      cycleDepth,
+      lastToolCount,
+      twoGear: twoGearOn,
+    });
     if (!modelDiffers && thinkLvl == null) {
       return { run: false, reason: 'same_model_and_think', mode, modelId: resolvedModelId, thinkLevel: null };
     }
     if (mode === 'smart' && !resumeOpts?.orchestratorPhase && isTrivialOrchestratorBypass(rawSlice)) {
       return { run: false, reason: 'bypass_trivial', mode, modelId: resolvedModelId, thinkLevel: thinkLvl };
     }
-    return { run: true, reason: resumeOpts?.orchestratorPhase ? 're_gather' : 'triage', mode, modelId: resolvedModelId, modelDiffers, thinkLevel: thinkLvl };
+    return {
+      run: true,
+      reason: resumeOpts?.orchestratorPhase ? 're_gather' : 'triage',
+      mode,
+      modelId: resolvedModelId,
+      modelDiffers,
+      thinkLevel: thinkLvl,
+      cycleDepth,
+      twoGearStepped: Boolean(twoGearOn && (isReGatherRound || cycleDepth >= 2)),
+    };
   }
 
   const ORCH_FINAL_GOOGLE_SEARCH_NOTE = [
@@ -11605,7 +11723,7 @@
     return Boolean(p.useGoogleSearch || p.pvLearnAutoTool);
   }
 
-  function buildOrchestratorTriageNote({ driveOn = false, paOn = false, learnOn = false, useNativeFc = false, isReGather = false } = {}) {
+  function buildOrchestratorTriageNote({ driveOn = false, paOn = false, learnOn = false, useNativeFc = false, isReGather = false, cycleDepth = 0, lastToolCount = 0, allowBrief = false } = {}) {
     const enabled = [];
     if (driveOn && paOn) {
       enabled.push(useNativeFc ? 'Local PA Code Graph (pa_* functions)' : 'Local PA Code Graph ([[PA_UI / PA_LOGIC / PA_SLICE / PA_IMPACT / PA_TRACE ...]])');
@@ -11616,6 +11734,20 @@
     if (learnOn) {
       enabled.push('Microsoft Learn MCP Tools ([[LEARN_SEARCH / LEARN_CODE / LEARN_FETCH: ...]])');
     }
+    const readyFinishBlock = allowBrief
+      ? [
+          'When all required data is loaded, output ONLY [[READY]] followed immediately by a compact [[BRIEF]]...[[/BRIEF]] factual inventory (max 8 short bullets, <= 700 chars total) and STOP:',
+          '[[READY]]',
+          '[[BRIEF]]',
+          '- <file/screen & line range>: <loaded control/symbol + verified unique anchor lines>',
+          '- Gaps/notes: <none or concise factual note>',
+          '[[/BRIEF]]',
+          'STRICT ANTI-ANCHORING RULE: Put ONLY verified file paths, line ranges, control/symbol names, anchor locations, and factual inventory in [[BRIEF]]. NEVER write code, formulas, patches, fixes, or solution drafts inside [[BRIEF]].',
+        ]
+      : [
+          'If existing context and loaded results are already enough to answer accurately (no extra file or official-doc lookup is truly needed), output ONLY this single line IMMEDIATELY and stop:',
+          '[[READY]]',
+        ];
     const phaseTitle = isReGather
       ? 'ORCHESTRATOR FOLLOW-UP RE-GATHER (the primary model already requested specific missing data and its tool result just arrived):'
       : 'ORCHESTRATOR TRIAGE & GATHER PHASE (smart context prep before the primary model answers):';
@@ -11623,22 +11755,68 @@
       ? [
           phaseTitle,
           `Enabled tools for this turn: ${enabled.join(' + ') || 'none'}. Emit ONLY enabled tools — never invent or call disabled tools.`,
-          '1. If the tool result that just arrived already fulfills what the primary model asked for (no obvious missing sibling block/dependency remains), output ONLY this single line IMMEDIATELY and stop:',
-          '[[READY]]',
-          '2. Emit additional tool calls ONLY if a concrete missing sibling slice/dependency is still clearly needed to prevent the primary model from calling tools again. Batch them in ONE call (omit tiny max_chars caps on pa_get_block).',
-          'STRICT RULE: Do NOT re-analyze the whole task, summarize, or draft the answer. Output ONLY tool calls OR [[READY]].',
+          '1. Emit additional tool calls ONLY if a concrete missing sibling slice, truncated continuation, or unique edit anchor (to avoid ambiguous multi-match diff/FXJSON anchors) is still clearly missing. Batch them in ONE call (omit tiny max_chars caps on pa_get_block).',
+          '2. ' + readyFinishBlock.join('\n'),
+          'STRICT RULE: Do NOT re-analyze the whole task or draft the answer. Output ONLY tool calls OR [[READY]]' + (allowBrief ? ' + [[BRIEF]]...[[/BRIEF]].' : '.'),
         ]
       : [
           phaseTitle,
           `Enabled tools for this turn: ${enabled.join(' + ') || 'none'}. Emit ONLY enabled tools — never invent or call disabled tools.`,
           '1. Check ALREADY IN ACTIVE CONTEXT and full attachments on this turn first. Do NOT re-read files, line ranges, patches, or cached Learn docs already loaded.',
-          '2. Gather everything genuinely needed in ONE parallel batch so the primary model can deliver the complete final answer in a single pass without asking for follow-up data. Omit tiny max_chars values on pa_get_block (default 12000) so full formulas load in one shot.',
-          '3. Be proportional — do NOT over-fetch unrelated files or run speculative searches. Use targeted OUTLINE/GREP/READ ranges or PA_SLICE instead of dumping whole large files when a slice suffices.',
-          '4. If existing context and attachments are already enough to answer accurately (no extra file or official-doc lookup is truly needed), output ONLY this single line and stop:',
-          '[[READY]]',
-          'STRICT RULE: Do NOT explain, summarize, or draft the final answer in this phase. Your output is discarded automatically when ready; write only tool markers/calls OR [[READY]].',
+          '2. Gather everything genuinely needed in parallel batches so the primary model can deliver the complete final answer in ONE primary call without burning extra primary quota. For Power Apps .pa.yaml screens, start with pa_trace_screen (NEVER also call drive_outline_file on the same .pa.yaml file) and use its exact RawChunks(28k) line ranges with pa_get_block(max_chars=28000) for zero-overlap full-line reads. Omit tiny max_chars values on pa_get_block (default 18000, max 28000) so full formulas load in one shot.',
+          '3. COMPLETENESS BEFORE [[READY]]: (a) If drive_find_files returned relevant schema/registry/spec files (e.g. dataverse_compact_schema.txt) or pa_trace_screen/pa_impact_graph/pa_search_logic revealed key App.pa.yaml UDFs/Named Formulas or cross-screen handlers for a full-module audit, ACTUALLY READ their bodies before emitting [[READY]] (prefer the coalesced AppDeps line slices like file:App:100-165 from pa_trace_screen over 30+ individual sym: calls — 1-line search previews are NOT enough). (b) If any drive_read_lines/pa_get_block returned [NOTE] slice capped on a target screen under full audit/edit, close the remaining unread line gaps first so the primary model never has to chase missing slices.',
+          '4. ANCHOR VERIFICATION (when the task involves writing code patches, diff hunks, or FXJSON edits — skip for pure read-only Q&A): before finishing, ensure exact verbatim target lines with enough unique surrounding context (no ambiguous 1-line matches like repeated Visible:/OnSelect: headers) are loaded in active context for every edit target.',
+          '5. Be proportional — do NOT over-fetch unrelated screens or run speculative searches. Use targeted OUTLINE/GREP/READ ranges or PA_SLICE instead of dumping unrelated files.',
+          ...((Number(cycleDepth) >= 4 || (Number(cycleDepth) >= 2 && Number(lastToolCount) <= 4))
+            ? [`LATE TRIAGE ROUND (R${Number(cycleDepth) + 1}): Avoid speculative extra fetches; if all required targets, schemas, gaps, and anchors are already loaded, emit ONLY [[READY]]${allowBrief ? ' + [[BRIEF]]...[[/BRIEF]]' : ''} IMMEDIATELY — NEVER write the final answer, analysis, or code/JSON (the primary model will write it).`]
+            : []),
+          '6. ' + readyFinishBlock.join('\n'),
+          'STRICT RULE: Do NOT explain, summarize, or draft the final answer in this phase. Write ONLY tool markers/calls OR [[READY]]' + (allowBrief ? ' + [[BRIEF]]...[[/BRIEF]].' : '.'),
         ];
     return lines.join('\n');
+  }
+
+  function extractOrchestratorHandoffBrief(rawText) {
+    const s = String(rawText || '');
+    if (!s) return '';
+    const openRe = /\[\[BRIEF\]\]/i;
+    const mOpen = openRe.exec(s);
+    if (!mOpen) return '';
+    let body = s.slice(mOpen.index + mOpen[0].length);
+    const closeIdx = body.search(/\[\[\/BRIEF\]\]/i);
+    if (closeIdx >= 0) body = body.slice(0, closeIdx);
+    // Strip any fenced code blocks (anti-anchoring safeguard) and stray control markers.
+    body = body
+      .replace(/```[\s\S]*?(?:```|$)/g, '')
+      .replace(/\[\[(?:READY|BRIEF|\/BRIEF)\]\]/gi, '')
+      .replace(/\[\[(?:FIND|OUTLINE|GREP|READ|PA_[A-Z]+|LEARN_[A-Z]+)[^\]]*\]\]/gi, '');
+    const rawLines = body.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    if (!rawLines.length) return '';
+    const kept = [];
+    let totalLen = 0;
+    for (const ln of rawLines) {
+      if (kept.length >= 10) break;
+      const clipped = ln.length > 220 ? (ln.slice(0, 217) + '...') : ln;
+      const addLen = clipped.length + (kept.length ? 1 : 0);
+      if (totalLen + addLen > 900) {
+        if (!kept.length) kept.push(clipped.slice(0, 897) + '...');
+        break;
+      }
+      kept.push(clipped);
+      totalLen += addLen;
+    }
+    const out = kept.join('\n').trim();
+    return out.length >= 12 ? out : '';
+  }
+
+  function formatOrchestratorBriefForPrimary(brief) {
+    const clean = String(brief || '').trim();
+    if (!clean) return '';
+    return [
+      'ORCHESTRATOR VERIFIED CONTEXT BRIEF (factual inventory from helper gather — NOT a solution):',
+      clean,
+      'Note: Use this strictly as a verified map of loaded files, line ranges, and anchors. Analyze the loaded source independently and design your own solution.',
+    ].join('\n');
   }
 
   function buildMediaStubText(att) {
@@ -11652,7 +11830,7 @@
     return `[Attached ${kindLbl}: ${nm}${metaParts.length ? ` (${metaParts.join(', ')})` : ''} — binary omitted during orchestrator triage; full media will be sent to the primary model]`;
   }
 
-  function inspectGatherStreamForAbort(rawText, isDrive, isLearn, isPa = isDrive, isTriageRound = false) {
+  function inspectGatherStreamForAbort(rawText, isDrive, isLearn, isPa = isDrive, isTriageRound = false, allowBrief = false) {
     const s = String(rawText || '');
     if (!s) return null;
     const trimmed = s.trim();
@@ -11672,6 +11850,33 @@
       if ((isDrive && driveRe.test(ln)) || ((isPa || isDrive) && paRe.test(ln)) || (isLearn && learnRe.test(ln))) {
         markerCount++;
         lastMarkerIdx = i;
+      }
+    }
+    if (markerCount === 0 && allowBrief) {
+      const mBriefOpen = /\[\[BRIEF\]\]/i.exec(s);
+      const hasBriefClose = /\[\[\/BRIEF\]\]/i.test(s);
+      if (hasBriefClose) {
+        return { abort: true, reason: 'ready_brief' };
+      }
+      if (hasReady || mBriefOpen) {
+        const afterTag = mBriefOpen
+          ? s.slice(mBriefOpen.index + mBriefOpen[0].length)
+          : s.replace(/^[\s\S]*?\[\[READY\]\]/i, '');
+        if (/```/.test(afterTag)) {
+          return { abort: true, reason: 'ready_brief_fence_abort' };
+        }
+        if (!mBriefOpen) {
+          const afterTrim = afterTag.trim();
+          if (afterTrim.length >= 120 && !afterTrim.startsWith('[')) {
+            return { abort: true, reason: 'ready' };
+          }
+          return null;
+        }
+        const briefNonEmptyLines = afterTag.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+        if (briefNonEmptyLines.length > 12 || afterTag.length >= 1000) {
+          return { abort: true, reason: 'ready_brief_cap' };
+        }
+        return null;
       }
     }
     if (hasReady && markerCount === 0) {
@@ -15489,6 +15694,7 @@
     let orchReGatherCount = Math.max(0, Number(resumeOpts?.reGatherCount) || 0);
     let orchDecision = null;
     let isAnyGather = false;
+    let orchAllowBriefNow = false;
     let finalOrchPreferGoogle = false;
     let gatherModelDiffers = false;
     let gatherThinkLvl = null;
@@ -15929,10 +16135,21 @@
               mParts.push(pArr);
             }
             const uParts = [];
-            for (const fr of nextM.nativeFcResponses) {
+            const isFinalFcTriageRes = Boolean(isOrchestratorGather && (vi + 1 === visibleSlice.length - 1));
+            const fcTriageHint = isFinalFcTriageRes
+              ? 'ORCHESTRATOR TRIAGE ONLY: Call more tools ONLY if required data/anchors are still missing; otherwise Do NOT answer, analyze, explain, or write code/JSON — output ONLY [[READY]] (plus compact [[BRIEF]]...[[/BRIEF]] if instructed) and STOP immediately.'
+              : '';
+            for (let fri = 0; fri < nextM.nativeFcResponses.length; fri++) {
+              const fr = nextM.nativeFcResponses[fri];
+              let effResp = fr.response || {};
+              if (isFinalFcTriageRes && fri === nextM.nativeFcResponses.length - 1) {
+                effResp = (effResp && typeof effResp === 'object' && !Array.isArray(effResp))
+                  ? { ...effResp, _orchestrator_triage_instruction: fcTriageHint }
+                  : { result: effResp, _orchestrator_triage_instruction: fcTriageHint };
+              }
               const frTuple = fr.id
-                ? [fr.name, encodeProtoStruct(fr.response || {}), fr.id]
-                : [fr.name, encodeProtoStruct(fr.response || {})];
+                ? [fr.name, encodeProtoStruct(effResp), fr.id]
+                : [fr.name, encodeProtoStruct(effResp)];
               const pArr = new Array(12).fill(null);
               pArr[11] = frTuple;
               uParts.push(pArr);
@@ -16032,7 +16249,20 @@
           : (typeof m.thoughtHidden === 'boolean' ? m.thoughtHidden : Boolean(hideTh && !m.shielded));
         const isRescueTarget = Boolean(!pairWithMsgId && resumeOpts && resumeOpts.mode === 'rescue_thoughts' && m.id === resumeOpts.targetMsgId);
         const skipText = Boolean(thExcl && m.thought && !(m.text || '').trim());
-        const effText = skipText ? '' : (Z.tokens?.getEffectiveMessageText ? Z.tokens.getEffectiveMessageText(m) : (m.text || ''));
+        let effText = skipText ? '' : (Z.tokens?.getEffectiveMessageText ? Z.tokens.getEffectiveMessageText(m) : (m.text || ''));
+        if (
+          isOrchestratorGather &&
+          vi === visibleSlice.length - 1 &&
+          m.role === 'user' &&
+          (m.driveToolResult || m.paToolResult || m.learnToolResult) &&
+          effText.length
+        ) {
+          const orchFooterHint = 'ORCHESTRATOR TRIAGE: call more tools ONLY if required data/anchors are still missing; otherwise Do NOT answer, explain, or write code/JSON — output ONLY [[READY]] (plus compact [[BRIEF]]...[[/BRIEF]] if instructed) and STOP.';
+          effText = effText.replace(
+            /(\[TOOL RESULT\][^\n]*? - )(?:this was the LAST allowed round\.[^\n]*|call more functions if needed, otherwise answer now\.|request more with markers if needed, otherwise answer now without markers\.|continue now using these parallel tool results[^\n]*|answer now using these official cached Microsoft Learn sources[^\n]*)/i,
+            `$1${orchFooterHint}`
+          );
+        }
         if (isRescueTarget && effText.trim()) resumeOpts._hasPartialText = true;
         if (effText.length) parts.push([null, effText]);
         if (parts.length) preparedContents.push([parts, m.role]);
@@ -16052,7 +16282,7 @@
             ? ` (trimmed at checkpoint ${meta.cpLabel}, ~${meta.endPct || 0}% — ${meta.droppedCount || 0} drift/loop block(s) excluded)`
             : ` (trimmed to clean prefix up to ${explicitCut} chars)`;
         } else if (explicitCut === null && typeof Z.turns?.getRecommendedThoughtCutPos === 'function') {
-          const autoCut = Z.turns.getRecommendedThoughtCutPos(rawRescueThought, 0);
+          const autoCut = Z.turns.getRecommendedThoughtCutPos(rawRescueThought, Number(resumeOpts.thoughtTokens) || 0);
           if (autoCut && autoCut.shouldTrim && autoCut.cutPos > 0 && autoCut.cutPos < rawRescueThought.length) {
             rawRescueThought = rawRescueThought.slice(0, autoCut.cutPos).trimEnd();
             trimMetaNote = ` (auto-trimmed at safe checkpoint ~${autoCut.endPct || 0}% — ${autoCut.droppedCount || 0} drift/loop block(s) excluded)`;
@@ -16140,6 +16370,22 @@
       if (isLearnGather) {
         sysTextForReq = sysTextForReq ? `${sysTextForReq}\n\n${LEARN_TOOL_GATHER_NOTE}` : LEARN_TOOL_GATHER_NOTE;
       }
+      const orchCycleDepthNow = Math.max(0, Number(resumeOpts?.orchCycleDepth ?? resumeOpts?.toolDepth ?? 0) || 0);
+      const orchHasGatheredToolsNow = Boolean(
+        (Number(resumeOpts?.toolDepth || 0) > 0) ||
+        (Number(resumeOpts?.learnToolDepth || 0) > 0) ||
+        (Array.isArray(orchTrace?.rounds) && orchTrace.rounds.some(r => r && r.outcome === 'tools'))
+      );
+      orchAllowBriefNow = Boolean(
+        isOrchestratorGather &&
+        runPrefs.orchestratorBriefHandoff !== false &&
+        orchHasGatheredToolsNow &&
+        (!isOrchestratorReGather || orchCycleDepthNow >= 2)
+      );
+      const orchLastToolCountNow = (() => {
+        const rs = Array.isArray(orchTrace?.rounds) ? orchTrace.rounds : [];
+        return rs.length ? Math.max(0, Number(rs[rs.length - 1]?.toolCount) || 0) : 0;
+      })();
       if (isOrchestratorGather) {
         const orchNote = buildOrchestratorTriageNote({
           driveOn: Boolean(runPrefs.driveFileTools),
@@ -16147,8 +16393,16 @@
           learnOn: Boolean(runPrefs.pvLearnAutoTool),
           useNativeFc,
           isReGather: isOrchestratorReGather,
+          cycleDepth: orchCycleDepthNow,
+          lastToolCount: orchLastToolCountNow,
+          allowBrief: orchAllowBriefNow,
         });
         sysTextForReq = sysTextForReq ? `${sysTextForReq}\n\n${orchNote}` : orchNote;
+      } else if (isOrchestratorFlow && resumeOpts?._orchHandoffBrief) {
+        const briefBlock = formatOrchestratorBriefForPrimary(resumeOpts._orchHandoffBrief);
+        if (briefBlock) {
+          sysTextForReq = sysTextForReq ? `${sysTextForReq}\n\n${briefBlock}` : briefBlock;
+        }
       }
       const learnStatsNow = Z.pv?.getLearnStats ? Z.pv.getLearnStats(chat) : null;
       const learnJustRan = Number(resumeOpts?.learnToolDepth || 0) > 0;
@@ -16329,6 +16583,8 @@
           let lastLoopCheckLen = 0;
           let hopContTok = null;
           let hopFinishReason = 0;
+          const hopThoughtBase = hopRoundIdx > 0 ? (Number(modelMsg.thoughtTokenCount) || 0) : 0;
+          const hopCandBase = hopRoundIdx > 0 ? (Number(modelMsg.candidatesTokenCount) || 0) : 0;
           await new Promise((resolve, reject) => {
             if (masterJob.cancelled || sj.cancelled) { resolve(); return; }
             const _qKind = (hopAttemptIdx > 0) ? 'retry' : (isAnyGather ? 'helper' : 'primary');
@@ -16459,7 +16715,8 @@
                     isOrchestratorGather ? Boolean(runPrefs.driveFileTools) : isDriveGather,
                     isOrchestratorGather ? Boolean(runPrefs.pvLearnAutoTool) : isLearnGather,
                     isOrchestratorGather ? Boolean(runPrefs.driveFileTools && paGraphActive) : (isDriveGather || paGraphActive),
-                    isOrchestratorGather
+                    isOrchestratorGather,
+                    orchAllowBriefNow
                   );
                   if (gGuard?.abort) {
                     sj.gatherEarlyAborted = true;
@@ -16486,10 +16743,10 @@
               if (piece.ratings?.length) mergeSafetyRatings(streamFeedback.ratings, piece.ratings);
               if (piece.usage) {
                 if (Number.isFinite(piece.usage.thoughtTokens) && piece.usage.thoughtTokens > 0) {
-                  modelMsg.thoughtTokenCount = piece.usage.thoughtTokens;
+                  modelMsg.thoughtTokenCount = hopThoughtBase + piece.usage.thoughtTokens;
                 }
                 if (Number.isFinite(piece.usage.candidatesTokens) && piece.usage.candidatesTokens > 0) {
-                  modelMsg.candidatesTokenCount = piece.usage.candidatesTokens;
+                  modelMsg.candidatesTokenCount = hopCandBase + piece.usage.candidatesTokens;
                 }
                 if (Number.isFinite(piece.usage.promptTokens) && piece.usage.promptTokens > 0) {
                   modelMsg.promptTokenCount = piece.usage.promptTokens;
@@ -16498,7 +16755,8 @@
                   modelMsg.cachedContentTokenCount = piece.usage.cachedTokens;
                 }
                 if (Number.isFinite(piece.usage.totalTokens) && piece.usage.totalTokens > 0) {
-                  modelMsg.totalTokenCount = piece.usage.totalTokens;
+                  const estTotal = (Number(modelMsg.promptTokenCount) || 0) + (Number(modelMsg.thoughtTokenCount) || 0) + (Number(modelMsg.candidatesTokenCount) || 0);
+                  modelMsg.totalTokenCount = hopRoundIdx > 0 ? Math.max(piece.usage.totalTokens, estTotal) : piece.usage.totalTokens;
                 }
               }
               if (Z.db.store.prefs.activeChatId === targetChatId) {
@@ -16553,7 +16811,10 @@
               const hBlob = extractErrBlob(hopErr);
               const hCode = Number(hopErr?.code ?? 0);
               const hStatus = Number(hopErr?.status ?? 0);
-              const isLdArgErr = useLd && hopRound === 0 && (hCode === 3 || hStatus === 400 || /invalid_argument|400/i.test(hBlob)) && !(modelMsg.text || '').trim() && !(modelMsg.thought || '').trim();
+              const isLdRateOrServerErr = hCode === 8 || hCode === 13 || hCode === 14 || hStatus === 429 || hStatus >= 500 ||
+                /\b(?:429|502|503|504)\b|status(?:\s+code)?[:=\s]+(?:429|5\d\d)\b/i.test(hBlob) ||
+                (!(hCode === 3 || hStatus === 400 || /invalid_?argument|status(?:\s+code)?[:=\s]+400\b/i.test(hBlob)) && /resource_exhausted|rate[_\s-]*limit|quota|unavailable|overloaded/i.test(hBlob));
+              const isLdArgErr = useLd && hopRound === 0 && !isLdRateOrServerErr && !(modelMsg.text || '').trim() && !(modelMsg.thought || '').trim() && (hCode === 3 || hStatus === 400 || /invalid_?argument|status(?:\s+code)?[:=\s]+400\b/i.test(hBlob));
               if (isLdArgErr) {
                 console.warn('[AISZero:LongDecode] Server rejected field 46/17; falling back to single-hop 64K:', hBlob);
                 useLd = false;
@@ -16696,7 +16957,7 @@
               if (!dual) {
                 const _gPrefix = isOrchestratorGather ? 'Orchestrator' : (isLearnGather ? 'Learn gather' : 'Drive gather');
                 state.statusTone = 'wait';
-                state.statusText = sj.gatherAbortReason === 'ready' ? `${_gPrefix}: ready — handing off...` : `${_gPrefix}: handing off to primary...`;
+                state.statusText = /^ready/.test(String(sj.gatherAbortReason || '')) ? `${_gPrefix}: ready — handing off...` : `${_gPrefix}: handing off to primary...`;
               }
             } else if (!hasAnsText && hasThoughtText && !(modelMsg.nativeFcCalls?.length)) {
               sj.hadErr = true;
@@ -16706,6 +16967,16 @@
                 state.errorText = modelMsg.errorMessage;
                 state.statusTone = 'err';
                 state.statusText = 'Thinking interrupted';
+              }
+            } else if (fr === 2 && !isAnyGather && hasAnsText) {
+              sj.maxTokensTruncated = true;
+              modelMsg.finishReason = 2;
+              modelMsg.wasInterrupted = true;
+              modelMsg.interruptedReason = streamFeedback.finishMessage || 'Max output tokens limit reached — response truncated mid-output.';
+              modelMsg.interruptedAt = Date.now();
+              if (!dual) {
+                state.statusTone = 'wait';
+                state.statusText = `Max tokens reached (${(modelMsg.durationMs / 1000).toFixed(2)}s)`;
               }
             } else if (!dual) {
               state.statusTone = 'ok';
@@ -16849,7 +17120,7 @@
           !mm.isGatherPhase &&
           !isAnyGather &&
           !mm.promptFeedback &&
-          (lastSj?.hadErr || isSilentThinkingDrop) &&
+          (lastSj?.hadErr || lastSj?.maxTokensTruncated || isSilentThinkingDrop) &&
           (hasAnsAc || hasThoughtAc)
         );
         if (shouldAutoContinue) {
@@ -16964,14 +17235,23 @@
       );
       const anyToolWillRun0 = Boolean(nativeFcWillRun || combinedWillRun || driveWillRun || localTextWillRun || driveHandledByLearn);
       const totalToolCalls0 = nativeFcCalls0.length + driveCalls0.length + paCalls0.length + localTextCalls0.length + learnCalls0.length;
+      const extractedOrchBrief0 = (isOrchestratorGather && orchAllowBriefNow && mmTool0 && !anyToolWillRun0 && !(allErr || sjTool0?.hadErr || mmTool0.errorMessage))
+        ? extractOrchestratorHandoffBrief(mmTool0.text)
+        : '';
+      if (extractedOrchBrief0 && orchTrace) {
+        orchTrace.handoffBrief = extractedOrchBrief0;
+      }
       if (isOrchestratorGather && orchTrace && mmTool0 && !masterJob.cancelled) {
+        const isReadyAbort0 = /^ready/.test(String(sjTool0?.gatherAbortReason || ''));
         const roundOutcome = (allErr || sjTool0?.hadErr || mmTool0.errorMessage)
           ? 'error'
           : (anyToolWillRun0
             ? 'tools'
-            : (sjTool0?.gatherAbortReason === 'ready'
-              ? 'ready'
-              : (sjTool0?.gatherAbortReason ? 'prose_abort' : 'ready')));
+            : (extractedOrchBrief0
+              ? 'ready_brief'
+              : (isReadyAbort0
+                ? 'ready'
+                : (sjTool0?.gatherAbortReason ? 'prose_abort' : 'ready'))));
         orchTrace.rounds.push({
           kind: isOrchestratorReGather ? 're_gather' : 'triage',
           modelName: usedModelName || mmTool0.modelName || 'Helper',
@@ -16990,8 +17270,14 @@
         }
         mmTool0.orchestratorTrace = { ...orchTrace, rounds: orchTrace.rounds.slice() };
       } else if (!isOrchestratorGather && orchTrace && mmTool0 && !masterJob.cancelled) {
-        orchTrace.endedAt = Date.now();
-        orchTrace.status = (sjTool0?.hadErr || mmTool0.errorMessage) ? 'error' : (orchTrace.bypassed ? 'bypass' : 'done');
+        const hasErr0 = Boolean(sjTool0?.hadErr || mmTool0.errorMessage);
+        if (anyToolWillRun0 && !hasErr0) {
+          orchTrace.endedAt = 0;
+          orchTrace.status = 'running';
+        } else {
+          orchTrace.endedAt = Date.now();
+          orchTrace.status = hasErr0 ? 'error' : (orchTrace.bypassed ? 'bypass' : 'done');
+        }
         mmTool0.orchestratorTrace = { ...orchTrace, rounds: orchTrace.rounds.slice() };
         if (Z.db.store.prefs.activeChatId === targetChatId) {
           Z.turns?.patchTurnCard?.(mmTool0.id);
@@ -17032,7 +17318,7 @@
         const curMainModelId = Z.db.store.prefs.modelId;
         const cycleDepth = Number(resumeOpts?.orchCycleDepth ?? toolDepth);
         const learnCycleDepth = Number(resumeOpts?.orchLearnCycleDepth ?? learnDepth);
-        const directPrimaryContinuation = Boolean(!isOrchestratorGather && isOrchestratorFlow && isTargetedPrimaryContinuation(nativeFcCalls0, driveCalls0, paCalls0, learnCalls0, localTextCalls0));
+        const directPrimaryContinuation = Boolean(!isOrchestratorGather && isOrchestratorFlow && isTargetedPrimaryContinuation(nativeFcCalls0, driveCalls0, paCalls0, learnCalls0, localTextCalls0, orchReGatherCount));
         const canReGatherNow = Boolean(!isOrchestratorGather && isOrchestratorFlow && !directPrimaryContinuation && shouldAllowOrchestratorReGather(Z.db.store.prefs, orchReGatherCount, true));
         const nextOrchActive = Boolean(isOrchestratorGather || canReGatherNow);
         const nextReGatherCount = canReGatherNow ? (orchReGatherCount + 1) : orchReGatherCount;
@@ -17156,14 +17442,19 @@
             });
           }, 120);
         } else if (isOrchestratorGather) {
+          const _isReadyReason = /^ready/.test(String(sjTool0?.gatherAbortReason || ''));
           const _handoffExtra = (sjTool0?.gatherEarlyAborted)
             ? {
-                _roundStatus: sjTool0.gatherAbortReason === 'ready' ? 'ready' : 'handoff',
-                _roundReason: sjTool0.gatherAbortReason === 'ready'
-                  ? 'Helper replied [[READY]] — handed off to primary'
-                  : 'Helper started prose — intentionally handed off to primary',
+                _roundStatus: _isReadyReason ? 'ready' : 'handoff',
+                _roundReason: extractedOrchBrief0
+                  ? 'Helper emitted [[READY]] + Verified Context Brief — handed off to primary'
+                  : (_isReadyReason
+                    ? 'Helper replied [[READY]] — handed off to primary'
+                    : 'Helper started prose — intentionally handed off to primary'),
               }
-            : {};
+            : (extractedOrchBrief0
+              ? { _roundStatus: 'ready', _roundReason: 'Helper emitted [[READY]] + Verified Context Brief — handed off to primary' }
+              : {});
           setTimeout(() => {
             driveToolHandoffToFinal(targetChatId, mmTool0.id, toolDepth, {
               learnToolDepth: learnDepth,
@@ -17173,6 +17464,7 @@
               skipLearnGather: true,
               reGatherCount: orchReGatherCount,
               _orchTrace: orchTrace,
+              _orchHandoffBrief: extractedOrchBrief0 || undefined,
               ..._handoffExtra,
             }).catch((e) => {
               Z.io?.showToast?.(`Orchestrator handoff: ${String(e?.message || e)}`, 4500);
@@ -17349,6 +17641,7 @@
         thinkLabel: String(r.thinkLabel || ''),
         thought: th,
         thoughtOrigLen: Number(r.thoughtOrigLen) || String(r.thought || '').length,
+        thoughtTokenCount: Number(r.thoughtTokenCount) || 0,
         thoughtStartAt: Number(r.thoughtStartAt) || 0,
         lastThoughtAt: Number(r.lastThoughtAt) || 0,
         firstTextAt: Number(r.firstTextAt) || 0,
@@ -17387,6 +17680,7 @@
       prev.status === status
     ) {
       if (meta.reason && !prev.reason) prev.reason = String(meta.reason).slice(0, 220);
+      if (!prev.thoughtTokenCount && Number(msg?.thoughtTokenCount) > 0) prev.thoughtTokenCount = Number(msg.thoughtTokenCount);
       return base;
     }
     const nextNum = base.length + 1;
@@ -17399,6 +17693,7 @@
       thinkLabel: String(meta.thinkLabel || msg?.thinkLabel || ''),
       thought: bounded,
       thoughtOrigLen: origLen,
+      thoughtTokenCount: Number(meta.thoughtTokenCount ?? msg?.thoughtTokenCount) || 0,
       thoughtStartAt: Number(msg?.thoughtStartAt) || 0,
       lastThoughtAt: Number(msg?.lastThoughtAt) || 0,
       firstTextAt: Number(msg?.firstTextAt) || 0,
@@ -17477,9 +17772,10 @@
     }
     if (depth === 0 && !opts?.preserveSeen) driveToolSeen.delete(chatId);
     const round = depth + 1;
-    const dispRound = opts?.isReGatherEntry ? 1 : round;
+    const dispRound = round;
+    const dispMaxRounds = effMaxRounds;
     let collectedDriveMeta = null;
-    const resultText = await runDriveToolCalls(calls, dispRound, maxRounds, chatId, true, {
+    const resultText = await runDriveToolCalls(calls, dispRound, dispMaxRounds, chatId, true, {
       historyMessages: messages.slice(0, idx),
       historyDedupe: Z.db?.store?.prefs?.driveFileToolsHistoryDedupe !== false,
       onMeta: (m) => { collectedDriveMeta = m; },
@@ -17495,7 +17791,7 @@
     const _loopRounds = collectThoughtRoundsFromMsg(mm, {
       kind: classifyRoundKindFromMsg(mm, 'gather'),
       status: 'tools',
-      reason: `Drive round ${dispRound}/${maxRounds} (${calls.length} marker${calls.length === 1 ? '' : 's'})`,
+      reason: `Drive round ${dispRound}/${dispMaxRounds} (${calls.length} marker${calls.length === 1 ? '' : 's'})`,
     });
     const nextOpts = opts?.orchestratorPhase
       ? { toolDepth: round, orchestratorPhase: true, orchestratorFlow: true, orchCycleDepth: Number(opts.orchCycleDepth) || 1, reGatherCount: Number(opts.reGatherCount) || 0, _orchTrace: opts._orchTrace || null }
@@ -17623,15 +17919,16 @@
     }
     if (depth === 0 && !opts?.preserveSeen) driveToolSeen.delete(chatId);
     const round = depth + 1;
-    const dispRound = opts?.isReGatherEntry ? 1 : round;
+    const dispRound = round;
+    const dispMaxRounds = effMaxRounds;
     let collectedDriveMeta = null;
     let collectedPaMeta = null;
     let collectedPaIndexHash = '';
-    setLiveToolExec(modelMsgId, fcList, dispRound, maxRounds);
+    setLiveToolExec(modelMsgId, fcList, dispRound, dispMaxRounds);
     if (Z.db.store.prefs.activeChatId === chatId) Z.turns?.patchTurnCard?.(modelMsgId);
     let fcOut;
     try {
-      fcOut = await runDriveNativeFcCalls(fcList, dispRound, maxRounds, chatId, true, {
+      fcOut = await runDriveNativeFcCalls(fcList, dispRound, dispMaxRounds, chatId, true, {
         historyMessages: messages.slice(0, idx),
         historyDedupe: Z.db?.store?.prefs?.driveFileToolsHistoryDedupe !== false,
         onMeta: (m) => { collectedDriveMeta = m; },
@@ -17664,7 +17961,7 @@
     const _fcRounds = collectThoughtRoundsFromMsg(mm, {
       kind: classifyRoundKindFromMsg(mm, 'gather'),
       status: 'tools',
-      reason: `Drive FC round ${dispRound}/${maxRounds} (${fcList.length} call${fcList.length === 1 ? '' : 's'})`,
+      reason: `Drive FC round ${dispRound}/${dispMaxRounds} (${fcList.length} call${fcList.length === 1 ? '' : 's'})`,
     });
     const nextOpts = opts?.orchestratorPhase
       ? { toolDepth: round, orchestratorPhase: true, orchestratorFlow: true, orchCycleDepth: Number(opts.orchCycleDepth) || 1, reGatherCount: Number(opts.reGatherCount) || 0, _orchTrace: opts._orchTrace || null }
@@ -17793,8 +18090,9 @@
       return;
     }
     const round = depth + 1;
-    const dispRound = opts?.isReGatherEntry ? 1 : round;
-    const resultText = await Z.pv.runLearnToolCalls(calls, dispRound, maxRounds, chat);
+    const dispRound = round;
+    const dispMaxRounds = effMaxRounds;
+    const resultText = await Z.pv.runLearnToolCalls(calls, dispRound, dispMaxRounds, chat);
     if (state.activeStreams.has(chatId) || Z.db.getActiveChat()?.id !== chatId) return;
     if (messages[messages.length - 1]?.id !== modelMsgId) return;
     const userMsg = { id: uid('msg'), role: 'user', text: resultText, timestamp: Date.now(), driveToolResult: true, learnToolResult: true };
@@ -17805,7 +18103,7 @@
     const _learnRounds = collectThoughtRoundsFromMsg(mm, {
       kind: classifyRoundKindFromMsg(mm, 'learn_gather'),
       status: 'tools',
-      reason: `Learn MCP round ${dispRound}/${maxRounds} (${calls.length} marker${calls.length === 1 ? '' : 's'})`,
+      reason: `Learn MCP round ${dispRound}/${dispMaxRounds} (${calls.length} marker${calls.length === 1 ? '' : 's'})`,
     });
     const nextOpts = opts?.orchestratorPhase
       ? { toolDepth: Number(opts.toolDepth) || 0, learnToolDepth: round, orchestratorPhase: true, orchestratorFlow: true, orchLearnCycleDepth: Number(opts.orchLearnCycleDepth) || 1, reGatherCount: Number(opts.reGatherCount) || 0, _orchTrace: opts._orchTrace || null }
@@ -17857,10 +18155,12 @@
     let collectedPaIndexHash = '';
     const histSlice = messages.slice(0, idx);
     const histDedupe = Z.db?.store?.prefs?.driveFileToolsHistoryDedupe !== false;
+    const dispMaxDriveR = effMaxDriveR;
+    const dispMaxLearnR = effMaxLearnR;
     const tasks = [];
     if (canPa) {
       tasks.push(
-        Z.pv.runPaGraphToolCalls(paCalls, nextDriveRound, maxDriveR, chat, {
+        Z.pv.runPaGraphToolCalls(paCalls, nextDriveRound, dispMaxDriveR, chat, {
           historyMessages: histSlice,
           historyDedupe: histDedupe,
           omitHeaderFooter: true,
@@ -17874,7 +18174,7 @@
     }
     if (canDrive) {
       tasks.push(
-        runDriveToolCalls(driveCalls, nextDriveRound, maxDriveR, chatId, true, {
+        runDriveToolCalls(driveCalls, nextDriveRound, dispMaxDriveR, chatId, true, {
           historyMessages: histSlice,
           historyDedupe: histDedupe,
           omitHeaderFooter: true,
@@ -17884,7 +18184,7 @@
     }
     if (canLearn) {
       tasks.push(
-        Z.pv.runLearnToolCalls(learnCalls, nextLearnRound, maxLearnR, chat, {
+        Z.pv.runLearnToolCalls(learnCalls, nextLearnRound, dispMaxLearnR, chat, {
           omitHeaderFooter: true,
         }).then(txt => ({ kind: 'learn', txt })).catch(e => ({ kind: 'learn', txt: `[LEARN-ERROR] Learn MCP failed: ${String(e?.message || e)}` }))
       );
@@ -17895,13 +18195,13 @@
 
     const parts = [];
     const headerParts = [];
-    if (canPa) headerParts.push(`PA Code Graph round ${nextDriveRound}/${maxDriveR}`);
-    else if (paCalls.length) headerParts.push(`PA Code Graph skipped (max ${maxDriveR}/${maxDriveR})`);
-    if (canDrive) headerParts.push(`Drive round ${nextDriveRound}/${maxDriveR}`);
-    else if (driveCalls.length) headerParts.push(`Drive skipped (max ${maxDriveR}/${maxDriveR})`);
-    if (canLearn) headerParts.push(`Learn MCP round ${nextLearnRound}/${maxLearnR}`);
-    else if (learnCalls.length) headerParts.push(`Learn skipped (max ${maxLearnR}/${maxLearnR})`);
-    const allLast = (!canDrive && !canPa || nextDriveRound >= maxDriveR) && (!canLearn || nextLearnRound >= maxLearnR);
+    if (canPa) headerParts.push(`PA Code Graph round ${nextDriveRound}/${dispMaxDriveR}`);
+    else if (paCalls.length) headerParts.push(`PA Code Graph skipped (max ${dispMaxDriveR}/${dispMaxDriveR})`);
+    if (canDrive) headerParts.push(`Drive round ${nextDriveRound}/${dispMaxDriveR}`);
+    else if (driveCalls.length) headerParts.push(`Drive skipped (max ${dispMaxDriveR}/${dispMaxDriveR})`);
+    if (canLearn) headerParts.push(`Learn MCP round ${nextLearnRound}/${dispMaxLearnR}`);
+    else if (learnCalls.length) headerParts.push(`Learn skipped (max ${dispMaxLearnR}/${dispMaxLearnR})`);
+    const allLast = (!canDrive && !canPa || nextDriveRound >= dispMaxDriveR) && (!canLearn || nextLearnRound >= dispMaxLearnR);
     parts.push(
       `[TOOL RESULT] ${headerParts.join(' + ')} - ${allLast ? 'this was the LAST allowed round. Answer now using only what you have, without markers.' : 'continue now using these parallel tool results (request more markers only if still missing facts, otherwise answer now without markers).'}`
     );
@@ -17909,13 +18209,13 @@
       if (r && r.txt) parts.push(r.txt);
     }
     if (paCalls.length && !canPa) {
-      parts.push(`[NOTE] PA Code Graph already reached max rounds (${maxDriveR}/${maxDriveR}); skipped ${paCalls.length} PA marker(s).`);
+      parts.push(`[NOTE] PA Code Graph already reached max rounds (${dispMaxDriveR}/${dispMaxDriveR}); skipped ${paCalls.length} PA marker(s).`);
     }
     if (driveCalls.length && !canDrive) {
-      parts.push(`[NOTE] Drive tools already reached max rounds (${maxDriveR}/${maxDriveR}); skipped ${driveCalls.length} Drive marker(s).`);
+      parts.push(`[NOTE] Drive tools already reached max rounds (${dispMaxDriveR}/${dispMaxDriveR}); skipped ${driveCalls.length} Drive marker(s).`);
     }
     if (learnCalls.length && !canLearn) {
-      parts.push(`[NOTE] Learn MCP already reached max rounds (${maxLearnR}/${maxLearnR}); skipped ${learnCalls.length} Learn marker(s).`);
+      parts.push(`[NOTE] Learn MCP already reached max rounds (${dispMaxLearnR}/${dispMaxLearnR}); skipped ${learnCalls.length} Learn marker(s).`);
     }
     const userMsg = {
       id: uid('msg'),
@@ -17994,6 +18294,29 @@
     }
   }
 
+  function resolveRescueThinkingOverride(resolvedMode, effectiveThoughtLen, partialTextLen, curThinkLvl, meta = null, modelId = '') {
+    if (resolvedMode !== 'rescue_thoughts' && resolvedMode !== 'continue') return null;
+    if (curThinkLvl == null || Number(curThinkLvl) <= 0) return null;
+    const curRank = THINKING_RANK[curThinkLvl] ?? 0;
+    let targetCap = null;
+    if (resolvedMode === 'continue' && (effectiveThoughtLen >= 12000 || partialTextLen >= 8000)) {
+      targetCap = 2; // Medium: finish streaming output cleanly without re-burning 100k+ thought tokens
+    } else if (resolvedMode === 'rescue_thoughts' && effectiveThoughtLen >= 12000) {
+      targetCap = 3; // High: step down from Extra High when substantial completed thoughts are attached
+    }
+    if (targetCap == null) return null;
+    const capRank = THINKING_RANK[targetCap] ?? 4;
+    if (curRank <= capRank) return null; // Never upgrade a user's lower thinking level
+    const allowed = Array.isArray(meta?.thinkingLevels)
+      ? [...new Set(meta.thinkingLevels.map(l => normalizeThinkingLevelForModel(modelId, l)))]
+      : [];
+    if (!allowed.length || allowed.includes(targetCap)) return targetCap;
+    const leq = allowed
+      .filter(l => (THINKING_RANK[l] ?? 99) <= capRank && (THINKING_RANK[l] ?? 99) < curRank)
+      .sort((a, b) => (THINKING_RANK[b] ?? 0) - (THINKING_RANK[a] ?? 0));
+    return leq.length ? leq[0] : null;
+  }
+
   function continueInterruptedTurn(msgId, mode = 'auto', autoDepth = 0, extraOpts = null) {
     const chat = Z.db.getActiveChat();
     const messages = Z.db.getActiveMessages();
@@ -18039,6 +18362,7 @@
       mode: resolvedMode,
       targetMsgId: m.id,
       thoughtText: resolvedMode === 'retry' ? '' : (m.thought || ''),
+      thoughtTokens: resolvedMode === 'retry' ? 0 : (Number(m.thoughtTokenCount) || 0),
       autoDepth,
       ...(_contRounds.length ? { _thoughtRounds: _contRounds } : {}),
     };
@@ -18060,6 +18384,17 @@
       }
       if (extraOpts.overrideThinkingLevel !== undefined && extraOpts.overrideThinkingLevel !== null && Number(extraOpts.overrideThinkingLevel) > 0) {
         nextResumeOpts.overrideThinkingLevel = Number(extraOpts.overrideThinkingLevel);
+      }
+    }
+    if (!nextResumeOpts.overrideThinkingLevel && (resolvedMode === 'rescue_thoughts' || resolvedMode === 'continue')) {
+      const _rawThLen = (m.thought || '').trim().length;
+      const _effThLen = (nextResumeOpts.thoughtCutPos != null) ? Math.min(_rawThLen, nextResumeOpts.thoughtCutPos) : _rawThLen;
+      const _partTxtLen = (m.text || '').trim().length;
+      const _tgtModel = String(Z.db?.store?.prefs?.modelId || m.modelId || '');
+      const _curThink = getEffectiveThinkingLevel(_tgtModel);
+      const _autoRescueThink = resolveRescueThinkingOverride(resolvedMode, _effThLen, _partTxtLen, _curThink, getModelMeta(_tgtModel), _tgtModel);
+      if (_autoRescueThink != null) {
+        nextResumeOpts.overrideThinkingLevel = _autoRescueThink;
       }
     }
     if (resolvedMode === 'retry') {
@@ -19188,6 +19523,8 @@
     isTrivialOrchestratorBypass,
     shouldRunOrchestratorTriage,
     buildOrchestratorTriageNote,
+    extractOrchestratorHandoffBrief,
+    formatOrchestratorBriefForPrimary,
     shouldPreferGoogleOnFinalOrch,
     buildMediaStubText,
     inspectGatherStreamForAbort,
@@ -22932,7 +23269,7 @@
   // ---- Local PA Code Graph (SQLite + FTS5 via PythonVertex 127.0.0.1:8090, 0 extra AI cost) ----
   const PA_TOOL_MARKER_RE = /\[\[(PA_(?:UI|LOGIC|SLICE|IMPACT|TRACE))(!?)(?::[ \t]*|[ \t]+)([^\]\r\n]+?)\]\]/gi;
   const PA_AT_REF_RE = /(^|\s)@(pa-ui|pa-slice|pa-impact)[ \t]+([^\n;]+)/gi;
-  const PA_TOOL_MAX_CALLS = 8;
+  const PA_TOOL_MAX_CALLS = 16;
 
   function pvFenceBlock(body, lang = '') {
     const s = String(body || '');
@@ -23121,7 +23458,7 @@
         params.target = primary;
         if (filters.mode) params.mode = filters.mode;
         const mc = Number(filters.max ?? filters.max_chars);
-        if (Number.isFinite(mc) && mc > 0) params.max_chars = Math.min(20000, Math.floor(mc));
+        if (Number.isFinite(mc) && mc > 0) params.max_chars = Math.min(28000, Math.floor(mc));
         const off = Number(filters.offset);
         if (Number.isFinite(off) && off >= 0) params.offset = Math.floor(off);
       } else if (marker === 'PA_IMPACT') {
@@ -23176,9 +23513,9 @@
         'Call the native functions directly in parallel (do NOT emit [[PA_*]] text markers):',
         '- pa_find_ui(query, screen?, limit?)  - locate visible UI labels, tooltips, accessible labels, Confirm dialogs, component props, and App.Formulas HTML UI text',
         '- pa_search_logic(query, kind?, screen?, limit?)  - search UDFs (fn*), Named Formulas (nf*), UDTs, controls, variables (loc*/col*/gbl*/scp*), and formulas',
-        '- pa_get_block(target, mode="raw", max_chars=12000, offset=0)  - byte-exact raw slice by sym:<name>, ctrl:<screen>:<control>, or file:<name>:<from>-<to> (safe for FXJSON anchors; omit max_chars to get up to 12000 chars and avoid mid-formula splits)',
+        '- pa_get_block(target, mode="raw", max_chars=18000, offset=0)  - byte-exact raw slice by sym:<name>, ctrl:<screen>:<control>, or file:<name>:<from>-<to> (safe for FXJSON anchors; omit max_chars to get up to 18000 chars and avoid mid-formula splits)',
         '- pa_impact_graph(symbol, direction="both"|"in"|"out", depth=2, edge_types?, limit=40)  - reverse/forward dependency & Dataverse READ/WRITE graph',
-        '- pa_trace_screen(screen, depth=2, include_components=true)  - compact skeleton tree, PHASE sections, components, vars, and Dataverse tables',
+        '- pa_trace_screen(screen, depth=2, include_components=true)  - compact skeleton tree with char sizes, RawChunks(28k) exact full-line ranges, PHASE sections, components, UDFs, vars, and Dataverse tables (replaces drive_outline_file for .pa.yaml)',
         `${capText} Reuse prior PA results already in this chat (set force_refresh=true only after an external edit).`
       );
     } else {
@@ -23319,7 +23656,7 @@
       const fileRec = _pvBridgeState.paFileMap?.get(fileName.toLowerCase()) || _pvBridgeState.paFileMap?.get(pvNormalizePaFileStem(fileName)) || null;
       const shaVal = String(res.file_sha256 || res.sha256 || fileRec?.sha256 || '').trim();
       const localMt = shaVal ? `pa:${shaVal}` : '';
-      const suffix = label ? ` (${label} · local-idx)` : ' (local-idx)';
+      const suffix = label ? (label.includes('local-idx') ? ` (${label})` : ` (${label} · local-idx)`) : ' (local-idx)';
       const head = `[FILE] ${fileName} L${startLine}-${endLine} of ${totalLines}${suffix}`;
       return {
         body: `${head}\n${pvFenceBlock(code, lang)}`,
@@ -23807,8 +24144,8 @@
         }
       }
       const readQueries = numericRanges
-        ? numericRanges.map(pr => ({ op: 'local_read', file: rec.name, start_line: pr.from, end_line: pr.to }))
-        : [{ op: 'local_read', file: rec.name, symbol: call.arg }];
+        ? numericRanges.map(pr => ({ op: 'local_read', file: rec.name, start_line: pr.from, end_line: pr.to, max_chars: 20000 }))
+        : [{ op: 'local_read', file: rec.name, symbol: call.arg, max_chars: 20000 }];
       const resp = await pvPostJson('/api/pa_index/batch', {
         src_dir: cfg.paSrcDir,
         queries: readQueries,
@@ -28910,6 +29247,7 @@
       rounds.length, Math.round(totalMs / 250), Math.round((msg.thoughtTokenCount || 0) / 25),
       Math.round((msg.candidatesTokenCount || 0) / 25), isStreaming, String(msg.errorMessage || '').slice(0, 60),
       Boolean(rawTrace?.googlePreferred), Number(rawTrace?.googleRedirected) || 0,
+      String(rawTrace?.handoffBrief || '').length,
     ]);
 
     const activeNodeId = phase === 'triaging'
@@ -28923,6 +29261,7 @@
       phase,
       googlePreferred: Boolean(rawTrace?.googlePreferred),
       googleRedirected: Math.max(0, Number(rawTrace?.googleRedirected) || 0),
+      handoffBrief: String(rawTrace?.handoffBrief || '').trim(),
       isLive,
       cardCls,
       mode: mode === 'always' ? 'Always' : (mode === 'smart' ? 'Smart' : mode),
@@ -29105,15 +29444,23 @@
           ? `${r.toolCount || 0} call${(r.toolCount || 0) === 1 ? '' : 's'}`
           : String(r.outcome || 'done').replace(/_/g, ' ');
         const chipCls = 'zs-orch-round-chip' + (r.outcome === 'tools' ? ' is-tools' : (r.outcome === 'error' ? ' is-error' : ''));
+        const thk = r.thinkLabel ? ` (${r.thinkLabel})` : '';
         rWrap.appendChild(h('span', {
           className: chipCls,
-          textContent: `#${idx + 1} ${kindLbl} · ${shortOrchModelName(r.modelName)}${dur ? ` ${dur}` : ''} → ${outcomeLbl}`,
+          textContent: `#${idx + 1} ${kindLbl} · ${shortOrchModelName(r.modelName)}${thk}${dur ? ` ${dur}` : ''} → ${outcomeLbl}`,
         }));
       });
       if (vm.roundsOverflow > 0) {
         rWrap.appendChild(h('span', { className: 'zs-orch-round-chip', textContent: `+${vm.roundsOverflow} more` }));
       }
       wrap.appendChild(rWrap);
+    }
+    if (vm.handoffBrief) {
+      const briefLines = vm.handoffBrief.split(/\r?\n/).filter(Boolean).length;
+      wrap.appendChild(h('details', { className: 'zs-orch-brief-box' },
+        h('summary', { textContent: `Verified Context Brief (${briefLines} item${briefLines === 1 ? '' : 's'})` }),
+        h('pre', { className: 'zs-orch-brief-pre', textContent: vm.handoffBrief })
+      ));
     }
     return wrap;
   }
@@ -29162,6 +29509,7 @@
           vm.googleRedirected > 0
             ? h('span', { className: 'zs-orch-pill is-google', textContent: `G-Search ×${vm.googleRedirected}`, title: 'Learn search redirected to built-in Google Search on final turn' })
             : (vm.googlePreferred ? h('span', { className: 'zs-orch-pill is-google', textContent: 'G-Search', title: 'Built-in Google Search preferred on final turn' }) : null),
+          vm.handoffBrief ? h('span', { className: 'zs-orch-pill is-brief', textContent: 'Brief', title: 'Verified Context Brief passed to primary model' }) : null,
           vm.saved > 0 ? h('span', { className: 'zs-orch-pill is-saved', textContent: `saved ${vm.saved}r` }) : null,
           vm.reGatherCount > 0 ? h('span', { className: 'zs-orch-pill is-re', textContent: `${vm.reGatherCount} re` }) : null,
           (vm.isFallback || vm.hasErr) ? h('span', { className: 'zs-orch-pill is-err', textContent: vm.isFallback ? 'fallback' : 'error' }) : null,
@@ -29864,6 +30212,125 @@
     };
   }
 
+  function evaluateHiddenLoopCollapse(diag, thoughtTokens = 0, rawLen = 0) {
+    const tokens = Number(thoughtTokens) || 0;
+    const len = Number(rawLen) || Number(diag?.totalLen) || 0;
+    const tokPerChar = (tokens > 0 && len >= 800) ? (tokens / len) : 0;
+    const blocks = Array.isArray(diag?.blockDiag) ? diag.blockDiag : [];
+    const recentSlice = blocks.slice(-4);
+    const recentZeroNewEnt = recentSlice.length >= 4 && recentSlice.every(x => x.zeroNewEntities);
+    const recent6 = blocks.slice(-6);
+    const recentZeroNewEnt6 = recent6.length >= 6 && recent6.every(x => x.zeroNewEntities);
+    const recentLoopCount = recentSlice.filter(x => x.isLoop).length;
+    const recentTailDegenerate = recentSlice.filter(x => x.isLoop || x.bpHit || x.exactDup || x.synDup || x.bodylessDup || x.selfTerm).length;
+    const snrPct = Number.isFinite(Number(diag?.snrPct)) ? Number(diag.snrPct) : 100;
+    const bodylessDupCount = Number(diag?.bodylessDupCount) || 0;
+    const selfTermCount = Number(diag?.selfTermCount) || 0;
+    const hasHiddenCollapseCorroboration = Boolean(
+      recentLoopCount >= 2 ||
+      recentTailDegenerate >= 2 ||
+      snrPct <= 75 ||
+      bodylessDupCount >= 2 ||
+      selfTermCount >= 2
+    );
+    const isCorroboratedHiddenCollapse = Boolean(
+      tokPerChar >= 2.25 && tokens >= 24000 && recentZeroNewEnt && hasHiddenCollapseCorroboration
+    );
+    const isExtremeRunawayHiddenCollapse = Boolean(
+      tokPerChar >= 3.6 && tokens >= 40000 && recentZeroNewEnt6
+    );
+    const isHiddenCollapse = Boolean(isCorroboratedHiddenCollapse || isExtremeRunawayHiddenCollapse);
+    const ratioStatus = isHiddenCollapse
+      ? 'bad'
+      : (tokPerChar >= 1.85 && tokens >= 4000 ? 'warn' : 'normal');
+    return {
+      tokPerChar,
+      recentZeroNewEnt,
+      recentZeroNewEnt6,
+      hasHiddenCollapseCorroboration,
+      isCorroboratedHiddenCollapse,
+      isExtremeRunawayHiddenCollapse,
+      isHiddenCollapse,
+      ratioStatus,
+    };
+  }
+
+  const TB_TELEMETRY_SPIN_RE = /\b(?:system\s+telemetry|metric\s+outputs?|performance\s+metrics?|execution\s+parameters?|operational\s+integrity|tracking\s+mechanisms?|no\s+additional\s+updates?\s+are\s+needed|all\s+operations?\s+are\s+functioning\s+correctly|functioning\s+seamlessly\s+without\s+errors)\b/i;
+
+  function resolveHiddenCollapseCut(diag, cpInfo) {
+    const cps = Array.isArray(cpInfo?.checkpoints) ? cpInfo.checkpoints : [];
+    let recommendedCutIdx = Number.isFinite(cpInfo?.recommendedCutIdx) ? cpInfo.recommendedCutIdx : -1;
+    let recommendedCutPos = Number(cpInfo?.recommendedCutPos) || 0;
+    let exactCutDropped = -1;
+    let exactCutPct = -1;
+    if (cps.length >= 1 && recommendedCutIdx === cps.length - 1) {
+      const blocks = Array.isArray(diag?.blockDiag) ? diag.blockDiag : [];
+      // Pass 1: exact trim over explicit loop/boilerplate/generic telemetry-spin tail blocks
+      // so clean Gemini 4 prose coding blocks (which lack backticked entities) are never discarded.
+      let strongTailIdx = blocks.length;
+      for (let i = blocks.length - 1; i >= 0; i--) {
+        const d = blocks[i];
+        const noEnts = Array.isArray(d?.ents) ? d.ents.length === 0 : Boolean(d?.zeroNewEntities);
+        const bText = `${d?.block?.heading || ''} ${d?.block?.text || ''}`;
+        const isTelemetrySpin = Boolean(noEnts && TB_TELEMETRY_SPIN_RE.test(bText));
+        if (d && (d.isLoop || d.bpHit || d.exactDup || d.synDup || d.bodylessDup || d.selfTerm || isTelemetrySpin)) {
+          strongTailIdx = i;
+        } else {
+          break;
+        }
+      }
+      if (strongTailIdx < blocks.length && strongTailIdx > 0 && blocks[strongTailIdx - 1]?.block) {
+        const cleanEndPos = blocks[strongTailIdx - 1].block.endPos || blocks[strongTailIdx - 1].block.pos;
+        if (cleanEndPos > 0 && cleanEndPos < (diag?.totalLen || Infinity)) {
+          let matchCp = cps.length - 1;
+          for (let ci = cps.length - 1; ci >= 0; ci--) {
+            if (cps[ci].startPos <= cleanEndPos) {
+              matchCp = ci;
+              break;
+            }
+          }
+          recommendedCutIdx = matchCp;
+          recommendedCutPos = cleanEndPos;
+          exactCutDropped = blocks.length - strongTailIdx;
+          exactCutPct = Math.round((cleanEndPos / Math.max(1, diag?.totalLen || 1)) * 100);
+        }
+      }
+      // Pass 2 fallback: when no explicit loop/telemetry tail matched on a 2+ checkpoint collapse,
+      // trim back cleanly by 1 checkpoint (or to the zeroNewEntities tail boundary capped at cps[length-2]).
+      if (exactCutDropped < 0 && cps.length >= 2) {
+        let tailStartIdx = blocks.length;
+        for (let i = blocks.length - 1; i >= 0; i--) {
+          const d = blocks[i];
+          if (d && (d.zeroNewEntities || d.isLoop || d.bpHit || d.exactDup || d.synDup || d.bodylessDup || d.selfTerm)) {
+            tailStartIdx = i;
+          } else {
+            break;
+          }
+        }
+        const tailStartPos = (tailStartIdx < blocks.length && blocks[tailStartIdx]?.block)
+          ? blocks[tailStartIdx].block.pos
+          : cps[cps.length - 1].startPos;
+        let cutIdx = cps.length - 2;
+        for (let ci = cps.length - 2; ci >= 0; ci--) {
+          if (cps[ci].endPos <= tailStartPos) {
+            cutIdx = ci;
+            break;
+          }
+          cutIdx = ci;
+        }
+        recommendedCutIdx = Math.max(0, Math.min(cps.length - 2, cutIdx));
+        recommendedCutPos = cps[recommendedCutIdx].endPos;
+      }
+    }
+    const droppedBlocks = exactCutDropped >= 0
+      ? exactCutDropped
+      : cps.slice(recommendedCutIdx + 1).reduce((acc, cp) => acc + cp.blockCount, 0);
+    const endPct = exactCutPct >= 0
+      ? exactCutPct
+      : (recommendedCutIdx >= 0 && cps[recommendedCutIdx] ? cps[recommendedCutIdx].endPct : 0);
+    return { recommendedCutIdx, recommendedCutPos, droppedBlocks, endPct };
+  }
+
   function classifyInsightChapter(item, drift) {
     if (item.category === 'loop' || item.isLoopCluster) return 'loop';
     const txt = `${item.heading || ''} ${item.title || ''} ${item.snippet || ''}`;
@@ -30383,6 +30850,7 @@
         interrupted: Boolean(sr.interrupted || rStatus === 'interrupted' || rStatus === 'retry' || rStatus === 'error'),
         thought: rThought,
         thoughtLen: Number(sr.thoughtOrigLen) || rThought.length,
+        thoughtTokenCount: Number(sr.thoughtTokenCount) || 0,
         histGapMs: rHistGap,
         lastThoughtAt: rLastTh,
         firstTextAt: rFirstTx,
@@ -30431,6 +30899,7 @@
         interrupted: Boolean(msg.wasInterrupted || msg.errorMessage || curStatus === 'interrupted' || curStatus === 'error'),
         thought: rawThought,
         thoughtLen: rawThought.length,
+        thoughtTokenCount: Number(msg.thoughtTokenCount) || 0,
         histGapMs: curHistGap,
         lastThoughtAt: curLastTh,
         firstTextAt: curFirstTx,
@@ -30560,14 +31029,18 @@
     }
     const snrPct = totalBlocks > 0 ? Math.round((signalCount / totalBlocks) * 100) : 100;
     const sparkBins = activeDiag?.sparkBins || [];
-    const thoughtTokensNum = Number(msg.thoughtTokenCount) || 0;
-    const rawThoughtLenForRatio = viewRound ? (viewRound.thoughtLen || viewRound.thought.length) : rawThought.length;
+    const lastRound = rounds[rounds.length - 1] || null;
+    const thoughtTokensNum = viewRound
+      ? (viewRound.isCurrent ? (Number(msg.thoughtTokenCount) || 0) : (Number(viewRound.thoughtTokenCount) || 0))
+      : (rawThought.length >= 800 ? (Number(msg.thoughtTokenCount) || 0) : (Number(lastRound?.thoughtTokenCount) || 0));
+    const rawThoughtLenForRatio = viewRound
+      ? (viewRound.thoughtLen || viewRound.thought.length)
+      : (rawThought.length >= 800 ? rawThought.length : (lastRound ? (lastRound.thoughtLen || lastRound.thought.length) : rawThought.length));
+    const hiddenEval = evaluateHiddenLoopCollapse(activeDiag, thoughtTokensNum, rawThoughtLenForRatio);
     const tokPerChar = (thoughtTokensNum >= 400 && rawThoughtLenForRatio >= 800)
-      ? Number((thoughtTokensNum / rawThoughtLenForRatio).toFixed(2))
+      ? Number(hiddenEval.tokPerChar.toFixed(2))
       : 0;
-    const ratioStatus = (tokPerChar >= 1.65 && thoughtTokensNum >= 4000)
-      ? 'bad'
-      : (tokPerChar >= 1.35 && thoughtTokensNum >= 1500 ? 'warn' : 'normal');
+    const ratioStatus = hiddenEval.ratioStatus;
     const hiddenLoopSuspect = ratioStatus === 'bad';
     const cpPack = buildThoughtCheckpoints(activeDiag, thoughtTokensNum);
     const entities = collectTopEntities(insights);
@@ -31293,8 +31766,32 @@
       };
     });
 
-    // Recommended cut = last CLEAN checkpoint strictly before the first drift/loop checkpoint.
-    let firstBad = checkpoints.findIndex(cp => cp.status !== 'clean');
+    // Recommended cut = last CLEAN checkpoint strictly before the first real drift/loop checkpoint.
+    // Skip an isolated 1-block transient loop stutter (no drift, no self-termination) if followed immediately by >=4 clean recovery blocks (max 2 skipped stutters).
+    let firstBad = -1;
+    let skippedStutters = 0;
+    for (let i = 0; i < checkpoints.length; i++) {
+      const cp = checkpoints[i];
+      if (cp.status === 'clean') continue;
+      let immediateCleanBlocks = 0;
+      for (let j = i + 1; j < checkpoints.length; j++) {
+        if (checkpoints[j].status !== 'clean') break;
+        immediateCleanBlocks += checkpoints[j].blockCount;
+      }
+      const isTransientStutter = (
+        skippedStutters < 2 &&
+        cp.status === 'loop' &&
+        cp.blockCount <= 1 &&
+        !(Array.isArray(cp.reasons) && cp.reasons.includes('self-termination')) &&
+        immediateCleanBlocks >= 4
+      );
+      if (isTransientStutter) {
+        skippedStutters++;
+        continue;
+      }
+      firstBad = i;
+      break;
+    }
     let recommendedCutIdx = -1;
     if (firstBad < 0) recommendedCutIdx = checkpoints.length - 1;
     else if (firstBad > 0) recommendedCutIdx = firstBad - 1;
@@ -31304,19 +31801,27 @@
   }
 
   function getRecommendedThoughtCutPos(rawThought, thoughtTokens = 0) {
-    const diag = analyzeThoughtBlocks(rawThought);
+    const src = String(rawThought || '');
+    const diag = analyzeThoughtBlocks(src);
     const cpInfo = buildThoughtCheckpoints(diag, thoughtTokens);
-    const hasProblem = Boolean(diag.loopDetected || diag.drift);
-    const droppedCount = cpInfo.checkpoints
-      .slice(cpInfo.recommendedCutIdx + 1)
-      .reduce((acc, cp) => acc + cp.blockCount, 0);
-    const endPct = cpInfo.recommendedCutIdx >= 0 ? cpInfo.checkpoints[cpInfo.recommendedCutIdx].endPct : 0;
+    const hiddenEval = evaluateHiddenLoopCollapse(diag, thoughtTokens, src.length);
+    const hasProblem = Boolean(diag.loopDetected || diag.drift || hiddenEval.isHiddenCollapse);
+    const cut = hiddenEval.isHiddenCollapse
+      ? resolveHiddenCollapseCut(diag, cpInfo)
+      : {
+          recommendedCutIdx: cpInfo.recommendedCutIdx,
+          recommendedCutPos: cpInfo.recommendedCutPos,
+          droppedBlocks: cpInfo.checkpoints
+            .slice(cpInfo.recommendedCutIdx + 1)
+            .reduce((acc, cp) => acc + cp.blockCount, 0),
+          endPct: cpInfo.recommendedCutIdx >= 0 ? cpInfo.checkpoints[cpInfo.recommendedCutIdx].endPct : 0,
+        };
     return {
-      shouldTrim: Boolean(hasProblem && cpInfo.recommendedCutPos > 0 && cpInfo.recommendedCutPos < String(rawThought || '').length),
-      cutPos: cpInfo.recommendedCutPos,
-      endPct,
-      droppedCount,
-      recommendedCutIdx: cpInfo.recommendedCutIdx,
+      shouldTrim: Boolean(hasProblem && cut.recommendedCutPos > 0 && cut.recommendedCutPos < src.length),
+      cutPos: cut.recommendedCutPos,
+      endPct: cut.endPct,
+      droppedCount: cut.droppedBlocks,
+      recommendedCutIdx: cut.recommendedCutIdx,
     };
   }
 
@@ -31325,9 +31830,8 @@
     if (src.length < 1200) return { kill: false };
     const diag = analyzeThoughtBlocks(src);
     if (!diag || diag.totalBlocks < 4) return { kill: false };
-    const tokPerChar = (thoughtTokens > 0 && src.length >= 800) ? (thoughtTokens / src.length) : 0;
-    const recentSlice = diag.blockDiag.slice(-4);
-    const recentZeroNewEnt = recentSlice.length >= 4 && recentSlice.every(x => x.zeroNewEntities);
+    const hiddenEval = evaluateHiddenLoopCollapse(diag, thoughtTokens, src.length);
+    const tokPerChar = hiddenEval.tokPerChar;
 
     let reason = '';
     if (diag.bodylessDupCount >= 3) {
@@ -31338,25 +31842,32 @@
       reason = `${diag.loopCount} loop blocks (${diag.snrPct}% SNR)`;
     } else if (diag.drift && diag.drift.kind === 'approval_to_exec' && diag.selfTermCount >= 2) {
       reason = `role-drift (${diag.drift.label}) + ${diag.selfTermCount} self-termination blocks`;
-    } else if (tokPerChar >= 1.85 && thoughtTokens >= 16000 && recentZeroNewEnt) {
+    } else if (hiddenEval.isHiddenCollapse) {
       reason = `hidden loop collapse (${tokPerChar.toFixed(2)} tok/char, ${thoughtTokens.toLocaleString()} tok)`;
     }
     if (!reason) return { kill: false };
 
     const cpInfo = buildThoughtCheckpoints(diag, thoughtTokens);
-    const droppedBlocks = cpInfo.checkpoints
-      .slice(cpInfo.recommendedCutIdx + 1)
-      .reduce((acc, cp) => acc + cp.blockCount, 0);
+    const cut = hiddenEval.isHiddenCollapse
+      ? resolveHiddenCollapseCut(diag, cpInfo)
+      : {
+          recommendedCutIdx: cpInfo.recommendedCutIdx,
+          recommendedCutPos: cpInfo.recommendedCutPos,
+          droppedBlocks: cpInfo.checkpoints
+            .slice(cpInfo.recommendedCutIdx + 1)
+            .reduce((acc, cp) => acc + cp.blockCount, 0),
+          endPct: cpInfo.recommendedCutIdx >= 0 ? cpInfo.checkpoints[cpInfo.recommendedCutIdx].endPct : 0,
+        };
     return {
       kill: true,
       reason,
       snrPct: diag.snrPct,
       loopCount: diag.loopCount,
       tokPerChar: tokPerChar ? Number(tokPerChar.toFixed(2)) : 0,
-      recommendedCutIdx: cpInfo.recommendedCutIdx,
-      recommendedCutPos: cpInfo.recommendedCutPos,
-      droppedBlocks,
-      endPct: cpInfo.recommendedCutIdx >= 0 ? cpInfo.checkpoints[cpInfo.recommendedCutIdx].endPct : 0,
+      recommendedCutIdx: cut.recommendedCutIdx,
+      recommendedCutPos: cut.recommendedCutPos,
+      droppedBlocks: cut.droppedBlocks,
+      endPct: cut.endPct,
     };
   }
 
@@ -32547,12 +33058,12 @@
       c.setAttribute('cx', '8');
       c.setAttribute('cy', '8');
       c.setAttribute('r', '5.8');
-      c.setAttribute('stroke', '#8e9196');
+      c.setAttribute('stroke', 'currentColor');
       c.setAttribute('stroke-width', '1.3');
       svg.appendChild(c);
       const p = document.createElementNS(ns, 'path');
       p.setAttribute('d', 'M5.3 8.1 7.1 9.9 10.8 6.1');
-      p.setAttribute('stroke', '#8e9196');
+      p.setAttribute('stroke', 'currentColor');
       p.setAttribute('stroke-width', '1.45');
       p.setAttribute('stroke-linecap', 'round');
       p.setAttribute('stroke-linejoin', 'round');
@@ -32562,7 +33073,7 @@
       c.setAttribute('cx', '8');
       c.setAttribute('cy', '8');
       c.setAttribute('r', '5.8');
-      c.setAttribute('stroke', '#8ab4f8');
+      c.setAttribute('stroke', '#5ca9f9');
       c.setAttribute('stroke-width', '1.6');
       c.setAttribute('stroke-dasharray', '14 22');
       c.setAttribute('stroke-linecap', 'round');
@@ -32572,12 +33083,14 @@
       c.setAttribute('cx', '8');
       c.setAttribute('cy', '8');
       c.setAttribute('r', '5.5');
-      c.setAttribute('stroke', '#6e7681');
+      c.setAttribute('stroke', 'currentColor');
+      c.setAttribute('stroke-opacity', '0.6');
       c.setAttribute('stroke-width', '1.25');
       svg.appendChild(c);
       const ln = document.createElementNS(ns, 'path');
       ln.setAttribute('d', 'M5.2 8h5.6');
-      ln.setAttribute('stroke', '#6e7681');
+      ln.setAttribute('stroke', 'currentColor');
+      ln.setAttribute('stroke-opacity', '0.6');
       ln.setAttribute('stroke-width', '1.35');
       ln.setAttribute('stroke-linecap', 'round');
       svg.appendChild(ln);
@@ -32586,7 +33099,8 @@
       c.setAttribute('cx', '8');
       c.setAttribute('cy', '8');
       c.setAttribute('r', '5.5');
-      c.setAttribute('stroke', '#6e7681');
+      c.setAttribute('stroke', 'currentColor');
+      c.setAttribute('stroke-opacity', '0.7');
       c.setAttribute('stroke-width', '1.25');
       svg.appendChild(c);
     }
@@ -32651,12 +33165,12 @@
     let cls = '';
     if (/\.(?:js|mjs|cjs|jsx)$/.test(f)) { label = 'JS'; cls = 'is-js'; }
     else if (/\.(?:ts|tsx)$/.test(f)) { label = 'TS'; cls = 'is-ts'; }
-    else if (/\.(?:yaml|yml)$/.test(f)) { label = 'YAML'; cls = 'is-yaml'; }
-    else if (/\.(?:ps1|psm1|psd1)$/.test(f)) { label = 'PS1'; cls = 'is-ps'; }
+    else if (/\.(?:yaml|yml)$/.test(f)) { label = 'YML'; cls = 'is-yaml'; }
+    else if (/\.(?:ps1|psm1|psd1)$/.test(f)) { label = 'PS'; cls = 'is-ps'; }
     else if (/\.py$/.test(f)) { label = 'PY'; cls = 'is-py'; }
-    else if (/\.json$/.test(f)) { label = 'JSON'; cls = 'is-json'; }
+    else if (/\.json$/.test(f)) { label = '{}'; cls = 'is-json'; }
     else if (/\.csv$/.test(f)) { label = 'CSV'; cls = 'is-json'; }
-    else if (/\.md$/.test(f)) { label = 'MD'; cls = 'is-md'; }
+    else if (/\.md$/.test(f)) { label = 'M\u2193'; cls = 'is-md'; }
     else if (/\.txt$/.test(f)) { label = 'TXT'; cls = 'is-md'; }
     else return null;
     return h('span', { className: `zs-plan-file-badge ${cls}`, textContent: label });
@@ -32892,6 +33406,7 @@
       type: 'button',
       className: rowEl.className + ' is-expandable',
       'aria-expanded': isOpen ? 'true' : 'false',
+      onMouseDown: (e) => e.preventDefault(),
     });
     if (rowEl.title) btn.title = rowEl.title;
     while (rowEl.firstChild) btn.appendChild(rowEl.firstChild);
@@ -33570,6 +34085,7 @@
       const tlHead = h('button', {
         type: 'button',
         className: 'zs-plan-tl-head',
+        onMouseDown: (e) => e.preventDefault(),
         onClick: (e) => {
           e.stopPropagation();
           const nextTl = !tlWrap.classList.contains('is-open');
@@ -37519,6 +38035,8 @@
       if (uiRefs.orchStubMediaChk) uiRefs.orchStubMediaChk.checked = Boolean(prefs.orchestratorStubMedia);
       if (uiRefs.orchFallbackChk) uiRefs.orchFallbackChk.checked = prefs.orchestratorFallbackOnErr !== false;
       if (uiRefs.orchPreferGoogleChk) uiRefs.orchPreferGoogleChk.checked = prefs.orchestratorPreferGoogleOnFinal !== false;
+      if (uiRefs.orchTwoGearChk) uiRefs.orchTwoGearChk.checked = prefs.orchestratorTwoGear !== false;
+      if (uiRefs.orchBriefHandoffChk) uiRefs.orchBriefHandoffChk.checked = prefs.orchestratorBriefHandoff !== false;
     }
 
     if (uiRefs.driveToolCtrl) {
@@ -51255,6 +51773,26 @@
         syncToolsUi();
       },
     });
+    const orchTwoGearChk = h('input', {
+      type: 'checkbox',
+      checked: store.prefs.orchestratorTwoGear !== false,
+      onClick: (e) => e.stopPropagation(),
+      onChange: (e) => {
+        store.prefs.orchestratorTwoGear = Boolean(e.target.checked);
+        Z.db.markPrefsDirty(true);
+        syncToolsUi();
+      },
+    });
+    const orchBriefHandoffChk = h('input', {
+      type: 'checkbox',
+      checked: store.prefs.orchestratorBriefHandoff !== false,
+      onClick: (e) => e.stopPropagation(),
+      onChange: (e) => {
+        store.prefs.orchestratorBriefHandoff = Boolean(e.target.checked);
+        Z.db.markPrefsDirty(true);
+        syncToolsUi();
+      },
+    });
     const orchToolBody = h('div', {
       className: 'zs-tool-card-body',
       hidden: String(store.prefs.orchestratorMode || 'smart') === 'off',
@@ -51292,7 +51830,17 @@
         className: 'zs-tool-card-chk',
         title: 'On the primary model\'s final Orchestrator turn, enable built-in Google Search and steer doc/web lookups there instead of launching extra Learn MCP re-gather rounds.',
         onClick: (e) => e.stopPropagation(),
-      }, orchPreferGoogleChk, h('span', { className: 'zs-tool-card-chk-lbl', textContent: 'Prefer Google Search on final' }))
+      }, orchPreferGoogleChk, h('span', { className: 'zs-tool-card-chk-lbl', textContent: 'Prefer Google Search on final' })),
+      h('label', {
+        className: 'zs-tool-card-chk',
+        title: 'Keep selected helper thinking level on discovery rounds (R1-R2), then automatically step down on late/confirmation rounds (R3 Medium, R4+ Low) for faster handoff.',
+        onClick: (e) => e.stopPropagation(),
+      }, orchTwoGearChk, h('span', { className: 'zs-tool-card-chk-lbl', textContent: 'Two-gear thinking (step down R3+)' })),
+      h('label', {
+        className: 'zs-tool-card-chk',
+        title: 'After tool gathering, pass a compact factual file/line/anchor checklist (no code drafts) from the helper to the primary model so it starts warm.',
+        onClick: (e) => e.stopPropagation(),
+      }, orchBriefHandoffChk, h('span', { className: 'zs-tool-card-chk-lbl', textContent: 'Verified Context Brief on handoff' }))
     );
     const orchToolCtrl = (() => {
       const input = h('input', {
@@ -52379,7 +52927,7 @@
     document.body.appendChild(root);
     uiRefs = {
       leftSide, rightSide, titleInput, syncTopTitleUi, modelSelect, modelQuotaMini, thinkLevelSelect, maxTokensWrap, maxTokensInput,
-      searchToolCtrl, urlToolCtrl, driveToolCtrl, autoContinueToolCtrl, loopKillToolCtrl, orchToolCtrl, orchToolBody, orchModeSelect, orchThinkSelect, orchReGatherSelect, orchModelSelect, orchStubMediaChk, orchFallbackChk, orchPreferGoogleChk, driveAgentToolCtrl, driveAgentToolBody, driveAgentRoundsInput, driveAgentMaxCallsInput, driveAgentThinkSelect, driveAgentModelSelect, driveAgentModelRow, driveAgentDedupeRow, driveAgentDedupeChk, driveAgentNativeFcRow, driveAgentNativeFcChk, driveAgentPaGraphRow, driveAgentPaGraphChk, driveAgentPaAccelRow, driveAgentPaAccelChk, localToolsCtrl, localToolsBody, localToolsPresetSelect, localToolsPresetDot, syncRsGroupCounts, mcpToolsCtrl, mcpToolsBody, gdocsToolCtrl, gdocsToolBody, gdocsPresetSelect, learnAutoToolCtrl, learnToolBody, learnToolControlsGroup, learnToolSourcesBtn, learnToolRoundsInput, learnToolMaxCallsInput, learnToolThinkSelect, learnToolModelSelect, learnToolModelRow, learnToolSubRow, learnCacheUseChk, learnCacheUseLbl, learnSuppressRow, learnSuppressChk, runSettingsCard, runSettingsBadges, syncRunSettingsCollapsed,
+      searchToolCtrl, urlToolCtrl, driveToolCtrl, autoContinueToolCtrl, loopKillToolCtrl, orchToolCtrl, orchToolBody, orchModeSelect, orchThinkSelect, orchReGatherSelect, orchModelSelect, orchStubMediaChk, orchFallbackChk, orchPreferGoogleChk, orchTwoGearChk, orchBriefHandoffChk, driveAgentToolCtrl, driveAgentToolBody, driveAgentRoundsInput, driveAgentMaxCallsInput, driveAgentThinkSelect, driveAgentModelSelect, driveAgentModelRow, driveAgentDedupeRow, driveAgentDedupeChk, driveAgentNativeFcRow, driveAgentNativeFcChk, driveAgentPaGraphRow, driveAgentPaGraphChk, driveAgentPaAccelRow, driveAgentPaAccelChk, localToolsCtrl, localToolsBody, localToolsPresetSelect, localToolsPresetDot, syncRsGroupCounts, mcpToolsCtrl, mcpToolsBody, gdocsToolCtrl, gdocsToolBody, gdocsPresetSelect, learnAutoToolCtrl, learnToolBody, learnToolControlsGroup, learnToolSourcesBtn, learnToolRoundsInput, learnToolMaxCallsInput, learnToolThinkSelect, learnToolModelSelect, learnToolModelRow, learnToolSubRow, learnCacheUseChk, learnCacheUseLbl, learnSuppressRow, learnSuppressChk, runSettingsCard, runSettingsBadges, syncRunSettingsCollapsed,
       composerBox, attTray, quoteTray, quoteBtn, attachBtn, largePasteBtn, syncLargePasteBtn, attachInput,
       chatsListBox, promptsListBox, chatCol, scroller, chatBgLayer, jumpBottomBtn,
       composerTa, sttBtn, snippetsBtn, snippetsPop, syncSnippetsBadgeUi, renderSnippetsPopover, closeSnippetsPop, insertSnippetIntoComposer,
