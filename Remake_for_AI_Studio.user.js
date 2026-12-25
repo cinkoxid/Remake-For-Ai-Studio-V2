@@ -5844,6 +5844,7 @@
     autoContinueInterrupted: false,
     thoughtLoopKill: true,
     modelQuotaTracker: { days: {}, limits: {} },
+    chatSettingsById: {},
     driveFileTools: false,
     driveFileToolsMaxRounds: 6,
     driveFileToolsMaxCalls: 6,
@@ -6529,6 +6530,9 @@
         await flushPendingSaves();
       }
       syncActivePromptFromChat(store.chats.find(c => c.id === store.prefs.activeChatId));
+      if (store.prefs.activeChatId) {
+        applyChatSettings(store.prefs.activeChatId, { emit: false });
+      }
 
       store.ready = true;
       notifySync('tab-who', TAB_ID);
@@ -6737,7 +6741,173 @@
     return immediate ? flushPendingSaves() : (scheduleFlush(250), Promise.resolve());
   };
 
+  const CHAT_SCOPED_PREF_KEYS = Object.freeze([
+    'modelId',
+    'thinkingLevel',
+    'thinkingLevelsByModel',
+    'useThinking',
+    'temperature',
+    'topP',
+    'maxOutputTokens',
+    'structuredOutputEnabled',
+    'structuredOutputSchema',
+    'useGoogleSearch',
+    'useUrlContext',
+    'useCodeExecution',
+    'autoContinueInterrupted',
+    'thoughtLoopKill',
+    'autoRetryTransient',
+    'driveFileTools',
+    'driveFileToolsMaxRounds',
+    'driveFileToolsMaxCalls',
+    'driveFileToolsThinkLevel',
+    'driveFileToolsGatherModel',
+    'driveFileToolsHistoryDedupe',
+    'driveFileToolsNativeFc',
+    'pvPaCodeGraphAutoTool',
+    'pvPaLocalAccelDrive',
+    'pvPaCodeGraphMaxCalls',
+    'uploadMediaToDrive',
+    'driveUploadPdf',
+    'driveUploadVideo',
+    'driveUploadImage',
+    'driveUploadAudio',
+    'pvLocalToolsEnabled',
+    'pvLocalPermPreset',
+    'pvLocalPermOverrides',
+    'pvMcpEnabled',
+    'pvMcpSelectedServers',
+    'pvGdocsEnabled',
+    'pvGdocsPreset',
+    'pvUseCachedLearnSources',
+    'pvSuppressGoogleWhenLearnCached',
+    'pvLearnAutoTool',
+    'pvLearnMaxToolRounds',
+    'pvLearnMaxToolCalls',
+    'pvLearnGatherModel',
+    'pvLearnGatherThinkLevel',
+    'orchestratorMode',
+    'orchestratorModel',
+    'orchestratorThinkLevel',
+    'orchestratorMaxReGather',
+    'orchestratorStubMedia',
+    'orchestratorFallbackOnErr',
+    'orchestratorPreferGoogleOnFinal',
+    'hideThoughtsCtx',
+    'collapseAllCode',
+    'thoughtBoardMode',
+    'executionPlanEnabled',
+    'executionPlanFeedMode',
+    'conversationMode',
+    'convShowTyping',
+  ]);
+
+  let isRestoringChatSettings = false;
+
+  function cloneChatSettingVal(val) {
+    if (val === null || val === undefined || typeof val !== 'object') return val;
+    if (Array.isArray(val)) return val.map(cloneChatSettingVal);
+    const out = {};
+    for (const [k, v] of Object.entries(val)) {
+      if (v !== undefined) out[k] = cloneChatSettingVal(v);
+    }
+    return out;
+  }
+
+  function ensureChatSettingsMap() {
+    if (!store.prefs || typeof store.prefs !== 'object') return {};
+    if (!store.prefs.chatSettingsById || typeof store.prefs.chatSettingsById !== 'object' || Array.isArray(store.prefs.chatSettingsById)) {
+      store.prefs.chatSettingsById = {};
+    }
+    return store.prefs.chatSettingsById;
+  }
+
+  function extractChatScopedPrefs(sourcePrefs = store.prefs) {
+    const src = (sourcePrefs && typeof sourcePrefs === 'object') ? sourcePrefs : DEFAULT_PREFS;
+    const snap = {};
+    for (const key of CHAT_SCOPED_PREF_KEYS) {
+      const val = Object.prototype.hasOwnProperty.call(src, key) && src[key] !== undefined
+        ? src[key]
+        : DEFAULT_PREFS[key];
+      snap[key] = cloneChatSettingVal(val);
+    }
+    return snap;
+  }
+
+  function saveChatSettingsSnapshot(chatId = store.prefs?.activeChatId, sourcePrefs = store.prefs) {
+    const cid = String(chatId || '').trim();
+    if (!cid) return null;
+    const map = ensureChatSettingsMap();
+    const snap = extractChatScopedPrefs(sourcePrefs);
+    map[cid] = snap;
+    return snap;
+  }
+
+  function getChatSettings(chatId) {
+    const cid = String(chatId || '').trim();
+    if (!cid) return null;
+    const map = ensureChatSettingsMap();
+    const saved = map[cid];
+    if (!saved || typeof saved !== 'object' || Array.isArray(saved)) return null;
+    return cloneChatSettingVal(saved);
+  }
+
+  function copyChatSettings(fromChatId, toChatId) {
+    const srcId = String(fromChatId || '').trim();
+    const dstId = String(toChatId || '').trim();
+    if (!dstId) return null;
+    const map = ensureChatSettingsMap();
+    const saved = srcId ? map[srcId] : null;
+    if (saved && typeof saved === 'object' && !Array.isArray(saved)) {
+      map[dstId] = extractChatScopedPrefs(saved);
+      return map[dstId];
+    }
+    if (srcId && srcId === store.prefs?.activeChatId) {
+      map[dstId] = extractChatScopedPrefs(store.prefs);
+      return map[dstId];
+    }
+    return null;
+  }
+
+  function applyChatSettings(chatId, opts = {}) {
+    const cid = String(chatId || '').trim();
+    if (!cid || !store.prefs) return false;
+    const map = ensureChatSettingsMap();
+    const saved = map[cid];
+    if (!saved || typeof saved !== 'object' || Array.isArray(saved)) {
+      // Legacy or brand-new chat without a snapshot yet: seed with current baseline so future edits stay isolated.
+      map[cid] = extractChatScopedPrefs(store.prefs);
+      return false;
+    }
+    isRestoringChatSettings = true;
+    try {
+      for (const key of CHAT_SCOPED_PREF_KEYS) {
+        if (!Object.prototype.hasOwnProperty.call(saved, key) || saved[key] === undefined) continue;
+        const val = saved[key];
+        if (key === 'modelId') {
+          if (typeof val === 'string' && val.trim()) store.prefs.modelId = val.trim();
+          continue;
+        }
+        if (key === 'maxOutputTokens') {
+          const n = Math.round(Number(val));
+          if (Number.isFinite(n) && n > 0) store.prefs.maxOutputTokens = n;
+          continue;
+        }
+        store.prefs[key] = cloneChatSettingVal(val);
+      }
+    } finally {
+      isRestoringChatSettings = false;
+    }
+    if (opts.emit !== false) {
+      try { Z.emit('prefs:updated', { reason: 'chat-switch', chatId: cid }); } catch (_) {}
+    }
+    return true;
+  }
+
   const markPrefsDirty = (immediate = true) => {
+    if (store.ready && !isRestoringChatSettings && store.prefs?.activeChatId) {
+      saveChatSettingsSnapshot(store.prefs.activeChatId, store.prefs);
+    }
     store.dirtyPrefs = true;
     return immediate ? flushPendingSaves() : (scheduleFlush(250), Promise.resolve());
   };
@@ -7267,6 +7437,11 @@
     store.draftAttachments.delete(chatId);
     store.draftQuotes.delete(chatId);
     store.bodies.delete(chatId);
+    if (store.prefs?.chatSettingsById && Object.prototype.hasOwnProperty.call(store.prefs.chatSettingsById, chatId)) {
+      delete store.prefs.chatSettingsById[chatId];
+      store.dirtyPrefs = true;
+      scheduleFlush(250);
+    }
     if (!store.db) return;
     const tx = store.db.transaction(['chats', 'chat_bodies', 'kv'], 'readwrite');
     tx.objectStore('chats').delete(chatId);
@@ -7303,7 +7478,13 @@
     }
     Z.uiState.editingTurnId = null;
     Z.uiState.editingPromptId = null;
+    if (prevCid && prevCid !== chatId) {
+      saveChatSettingsSnapshot(prevCid, store.prefs);
+    }
     store.prefs.activeChatId = chatId;
+    if (prevCid !== chatId) {
+      applyChatSettings(chatId);
+    }
     syncActivePromptFromChat(store.chats.find(c => c.id === chatId));
     Z.rpc?.clearUnreadReady?.(chatId);
     markPrefsDirty(false);
@@ -7315,6 +7496,7 @@
           Z.emit('db:remote-claim', { chatId });
           if (prevCid && prevCid !== chatId && store.chats.some(c => c.id === prevCid)) {
             store.prefs.activeChatId = prevCid;
+            applyChatSettings(prevCid);
             syncActivePromptFromChat(store.chats.find(c => c.id === prevCid));
             markPrefsDirty(false);
             if (!store.bodies.has(prevCid)) await loadChatBody(prevCid);
@@ -8392,6 +8574,11 @@
     hasRemoteClaimSync,
     getActiveChat,
     getActiveMessages,
+    CHAT_SCOPED_PREF_KEYS,
+    saveChatSettingsSnapshot,
+    applyChatSettings,
+    copyChatSettings,
+    getChatSettings,
     getChatSystemPromptId,
     syncActivePromptFromChat,
     setChatSystemPrompt,
@@ -16593,6 +16780,13 @@
           notifyBgGenerationDone(chat, !allErr);
         }
         if (Z.db.store.prefs.activeChatId === targetChatId) {
+          if (!dual && !masterJob.cancelled && useNativeFc) {
+            const sjPre = masterJob.subJobs[0];
+            const mmPre = sjPre?.modelMsg;
+            if (mmPre && !sjPre.hadErr && !mmPre.errorMessage && Array.isArray(mmPre.nativeFcCalls) && mmPre.nativeFcCalls.length > 0) {
+              setLiveToolExec(mmPre.id, mmPre.nativeFcCalls, (resumeOpts?.toolDepth || 0) + 1, getDriveToolMaxRounds());
+            }
+          }
           let allPatched = masterJob.subJobs.length > 0;
           for (const sj of masterJob.subJobs) {
             if (!sj.modelMsg || !Z.turns?.patchTurnCard?.(sj.modelMsg.id)) {
@@ -17283,6 +17477,80 @@
     });
   }
 
+  const liveToolExecMap = new Map();
+  const LIVE_TOOL_EXEC_MAX_AGE_MS = 300000;
+
+  function formatLiveToolCallEntry(fc) {
+    const rawName = String(fc?.name || 'tool').trim();
+    const argsObj = (fc && fc.args && typeof fc.args === 'object') ? fc.args : {};
+    let tag = 'Tool';
+    let label = rawName;
+    if (rawName.startsWith('mcp__')) {
+      tag = 'MCP';
+      const parts = rawName.slice(5).split('__');
+      label = parts.length >= 2 ? `${parts[0]} · ${parts.slice(1).join('__')}` : rawName.slice(5);
+    } else if (rawName.startsWith('local_') || rawName === 'drive_write_file') {
+      tag = 'Local';
+      label = rawName;
+    } else if (rawName.startsWith('gdocs_')) {
+      tag = 'GDocs';
+      label = rawName.slice(6);
+    } else if (rawName.startsWith('pa_')) {
+      tag = 'PA';
+      label = rawName;
+    } else if (rawName.startsWith('drive_')) {
+      tag = 'Drive';
+      label = rawName;
+    }
+    const argParts = [];
+    for (const [k, v] of Object.entries(argsObj)) {
+      if (v === undefined || v === null || v === '') continue;
+      let sv = typeof v === 'string' ? v : JSON.stringify(v);
+      if (sv.length > 48) sv = sv.slice(0, 45) + '...';
+      argParts.push(`${k}=${typeof v === 'string' ? `"${sv}"` : sv}`);
+      if (argParts.length >= 2) break;
+    }
+    return { name: rawName, tag, label, detail: argParts.join(', ') };
+  }
+
+  function setLiveToolExec(msgId, fcList, round, maxRounds) {
+    if (!msgId || !Array.isArray(fcList) || !fcList.length) return null;
+    const calls = fcList.map(formatLiveToolCallEntry);
+    const primaryTag = calls[0]?.tag || 'Tool';
+    const summary = calls.length === 1
+      ? `Running ${calls[0].tag} · ${calls[0].label}${calls[0].detail ? ` (${calls[0].detail})` : ''}`
+      : `Running ${calls.length} tool calls (${calls.slice(0, 2).map(c => c.label).join(', ')}${calls.length > 2 ? '…' : ''})`;
+    const prev = liveToolExecMap.get(msgId);
+    const info = {
+      active: true,
+      startedAt: (prev && prev.active && prev.startedAt) ? prev.startedAt : Date.now(),
+      round: Number(round) || 1,
+      maxRounds: Number(maxRounds) || 1,
+      primaryTag,
+      summary,
+      calls,
+      sig: `${round}/${maxRounds}|${calls.map(c => c.name).join(',')}`,
+    };
+    liveToolExecMap.set(msgId, info);
+    return info;
+  }
+
+  function clearLiveToolExec(msgId) {
+    if (!msgId) return;
+    liveToolExecMap.delete(msgId);
+  }
+
+  function getLiveToolExec(msgId) {
+    if (!msgId) return null;
+    const info = liveToolExecMap.get(msgId);
+    if (!info || !info.active) return null;
+    if ((Date.now() - Number(info.startedAt || 0)) > LIVE_TOOL_EXEC_MAX_AGE_MS) {
+      liveToolExecMap.delete(msgId);
+      return null;
+    }
+    return info;
+  }
+
   async function driveFcLoopStep(chatId, modelMsgId, depth, opts = {}) {
     const chat = Z.db.getActiveChat();
     if (!chat || chat.id !== chatId || state.activeStreams.has(chatId)) return;
@@ -17301,6 +17569,8 @@
       _orchTrace: opts._orchTrace || null,
     } : null;
     if (depth >= effMaxRounds) {
+      clearLiveToolExec(modelMsgId);
+      if (Z.db.store.prefs.activeChatId === chatId) Z.turns?.patchTurnCard?.(modelMsgId);
       if (mm?.isGatherPhase) {
         await driveToolHandoffToFinal(chatId, modelMsgId, depth, orchHandoffExtra);
         return;
@@ -17314,12 +17584,20 @@
     let collectedDriveMeta = null;
     let collectedPaMeta = null;
     let collectedPaIndexHash = '';
-    const fcOut = await runDriveNativeFcCalls(fcList, dispRound, maxRounds, chatId, true, {
-      historyMessages: messages.slice(0, idx),
-      historyDedupe: Z.db?.store?.prefs?.driveFileToolsHistoryDedupe !== false,
-      onMeta: (m) => { collectedDriveMeta = m; },
-      onPaMeta: (pm, ih) => { collectedPaMeta = pm; if (ih) collectedPaIndexHash = ih; },
-    });
+    setLiveToolExec(modelMsgId, fcList, dispRound, maxRounds);
+    if (Z.db.store.prefs.activeChatId === chatId) Z.turns?.patchTurnCard?.(modelMsgId);
+    let fcOut;
+    try {
+      fcOut = await runDriveNativeFcCalls(fcList, dispRound, maxRounds, chatId, true, {
+        historyMessages: messages.slice(0, idx),
+        historyDedupe: Z.db?.store?.prefs?.driveFileToolsHistoryDedupe !== false,
+        onMeta: (m) => { collectedDriveMeta = m; },
+        onPaMeta: (pm, ih) => { collectedPaMeta = pm; if (ih) collectedPaIndexHash = ih; },
+      });
+    } finally {
+      clearLiveToolExec(modelMsgId);
+      if (Z.db.store.prefs.activeChatId === chatId) Z.turns?.patchTurnCard?.(modelMsgId);
+    }
     if (state.activeStreams.has(chatId) || Z.db.getActiveChat()?.id !== chatId) return;
     if (messages[messages.length - 1]?.id !== modelMsgId) return;
     const userMsg = {
@@ -18832,6 +19110,7 @@
     hasSubstantialToolAnswer,
     driveToolLoopStep,
     driveFcLoopStep,
+    getLiveToolExec,
     runDriveNativeFcCalls,
     buildDriveNativeFcDeclarations,
     mapNativeFcToDriveCall,
@@ -24183,7 +24462,7 @@
 
   function pvBuildLocalNativeFcDeclarations(prefs = null) {
     const p = prefs || Z.db?.store?.prefs || {};
-    if (!pvIsLocalToolsActive(p)) return [];
+    const localOn = pvIsLocalToolsActive(p);
     const strProp = (desc) => [1, null, desc];
     const intProp = (desc) => [3, null, desc];
     const boolProp = (desc) => [4, null, desc];
@@ -24193,7 +24472,7 @@
       return s;
     };
     const decls = [];
-    if (pvResolveLocalOpPolicy('local_list_dir', p) !== 'deny') {
+    if (localOn && pvResolveLocalOpPolicy('local_list_dir', p) !== 'deny') {
       decls.push(
         [
           'local_list_dir',
@@ -24231,7 +24510,7 @@
         ]
       );
     }
-    if (pvResolveLocalOpPolicy('local_edit_block', p) !== 'deny') {
+    if (localOn && pvResolveLocalOpPolicy('local_edit_block', p) !== 'deny') {
       decls.push([
         'local_edit_block',
         'Replace an exact unique text block in a local file (preserves BOM/EOL, backs up to EditBackups, runs AST/JSON/PS/YAML validation with auto-rollback).',
@@ -24242,7 +24521,7 @@
         }, ['file_path', 'target_text', 'replacement_text']),
       ]);
     }
-    if (pvResolveLocalOpPolicy('local_edit_block', p) !== 'deny') {
+    if (localOn && pvResolveLocalOpPolicy('local_edit_block', p) !== 'deny') {
       decls.push([
         'drive_write_file',
         'Write back a non-native file to Google Drive (primary: cloud file_id in-place update; fallback: configurable local Drive root). Validates .ps1 UTF-8 BOM+CRLF, .pa.yaml No-BOM, backup, and AST gate.',
@@ -24254,7 +24533,7 @@
         }, ['file_name', 'content']),
       ]);
     }
-    if (pvResolveLocalOpPolicy('local_run_cmd', p) !== 'deny') {
+    if (localOn && pvResolveLocalOpPolicy('local_run_cmd', p) !== 'deny') {
       decls.push([
         'local_run_cmd',
         'Execute a local command on Windows via PythonVertex bridge (governed by user permission preset, allowlist, and timeout).',
@@ -24295,8 +24574,9 @@
         'Stop immediately after emitting tool call line(s) and wait for [TOOL RESULT]. If denied_by_user, ask or propose an alternative.',
       ].join('\n');
     }
+    const modeTag = pvIsLocalToolsActive(p) ? `preset=${preset}` : 'mcp/gdocs bridge';
     return [
-      `LOCAL TOOLS & BRIDGE (PythonVertex, preset=${preset}, native function calling): available functions: ${names}.`,
+      `LOCAL TOOLS & BRIDGE (PythonVertex, ${modeTag}, native function calling): available functions: ${names}.`,
       'Use absolute Windows paths (e.g. D:\\PharmaProject\\...). For local_edit_block, read exact surrounding lines first. For Drive writeback, prefer drive_write_file with file_id (cloud-primary, configurable local Drive root fallback). Never edit .gdoc/.gsheet/.gslides as text — use gdocs_* tools instead.',
       'If a user denies an action (status="denied_by_user"), ask or propose an alternative.',
     ].join('\n');
@@ -29989,9 +30269,10 @@
   }
 
   function isEffectivelyStreamingModelMsg(msg, messages = null) {
-    if (!msg || msg.role !== 'model' || !msg.isStreaming) return false;
+    const isLiveTool = Boolean(msg && msg.role === 'model' && !msg.errorMessage && Z.rpc?.getLiveToolExec?.(msg.id)?.active);
+    if (!msg || msg.role !== 'model' || (!msg.isStreaming && !isLiveTool)) return false;
     const list = Array.isArray(messages) ? messages : (Z.db?.getActiveMessages?.() || []);
-    if (!Array.isArray(list) || !list.length || !msg.id) return Boolean(msg.isStreaming);
+    if (!Array.isArray(list) || !list.length || !msg.id) return Boolean(msg.isStreaming || isLiveTool);
     const idx = list.findIndex(x => x && x.id === msg.id);
     if (idx < 0) return Boolean(msg.isStreaming);
     for (let j = idx + 1; j < list.length; j++) {
@@ -30288,7 +30569,13 @@
       termTitle = `R${viewRound.num} view`;
       termSub = `R${roundCount} live`;
     } else if (isRoundLive) {
-      if (!hasText) {
+      const liveTool = Z.rpc?.getLiveToolExec?.(msg.id) || null;
+      if (liveTool && liveTool.active && !msg.isStreaming) {
+        phase = 'thinking';
+        phaseLabel = liveTool.summary || 'Running tools…';
+        termTitle = liveTool.calls.length === 1 ? 'Running tool…' : `${liveTool.calls.length} tools…`;
+        termSub = liveTool.primaryTag || 'Active';
+      } else if (!hasText) {
         if (!hasCurrentThought) {
           phase = 'thinking';
           phaseLabel = roundCount >= 2 ? `Round ${roundCount} live — waiting for thoughts…` : 'Starting thought scan…';
@@ -30371,7 +30658,8 @@
     const isGapPhase = phase === 'pause' || phase === 'drafting' || phase === 'mid_pause';
     const gapBucket = Math.floor(gapMs / 1000);
     const roundsSig = rounds.map(r => `${r.id}:${r.status}:${r.thoughtLen}:${r.insights.length}`).join(',');
-    const sig = `v2|${mode}|${activeRoundKey}|${roundsSig}|${phase}|${gapBucket}|${insights.length}|${counts.bug},${counts.catch},${counts.discovery},${counts.plan},${counts.code},${counts.loop}|${loopDetected ? 1 : 0}:${loopCount}:${snrPct}|${approvalDrift ? approvalDrift.kind : 0}:${suppressedDriftCount}|${tokPerChar}:${ratioStatus}|${cpPack.checkpoints.length}:${cpPack.recommendedCutIdx}|${msg.loopKillInfo ? 1 : 0}|${intent.kind}|${isStreaming ? 1 : 0}|${hasText ? 1 : 0}`;
+    const _tbLiveToolSig = Z.rpc?.getLiveToolExec?.(msg.id)?.sig || '';
+    const sig = `v2|${mode}|${activeRoundKey}|${roundsSig}|${phase}|${gapBucket}|${insights.length}|${counts.bug},${counts.catch},${counts.discovery},${counts.plan},${counts.code},${counts.loop}|${loopDetected ? 1 : 0}:${loopCount}:${snrPct}|${approvalDrift ? approvalDrift.kind : 0}:${suppressedDriftCount}|${tokPerChar}:${ratioStatus}|${cpPack.checkpoints.length}:${cpPack.recommendedCutIdx}|${msg.loopKillInfo ? 1 : 0}|${intent.kind}|${isStreaming ? 1 : 0}|${hasText ? 1 : 0}|${_tbLiveToolSig}`;
 
     return {
       msgId,
@@ -32438,7 +32726,9 @@
   function isInterruptedModelMsg(m) {
     if (!m || m.role !== 'model' || m.isStreaming || m.promptFeedback) return false;
     if (isOrchIntentionalAbort(m)) return false;
+    if (!m.errorMessage && Z.rpc?.getLiveToolExec?.(m.id)?.active) return false;
     if (m.wasInterrupted || m.errorMessage) return true;
+    if ((Array.isArray(m.nativeFcCalls) && m.nativeFcCalls.length > 0) || (Array.isArray(m.localTextCalls) && m.localTextCalls.length > 0)) return false;
     const hasText = Boolean((m.text || '').trim());
     const hasThought = Boolean((m.thought || '').trim());
     return !hasText && hasThought;
@@ -32603,14 +32893,16 @@
     const resumedCount = toolInfo.interruptedAttempts.length;
     const isCleanDone = !isEffLive && !isCurInterrupted && !msg.promptFeedback;
     const effectivePlan = mergeResumedExecutionPlan(parsedPlan, toolInfo.carriedPlan, isEffLive, isCleanDone);
+    const liveToolExec = Z.rpc?.getLiveToolExec?.(msg.id) || null;
+    const isLiveTools = Boolean(liveToolExec && liveToolExec.active && isEffLive && !isCurInterrupted);
     const isOrchGatherLive = Boolean(isOrchGatherMsg && isEffLive && !isCurInterrupted);
     const isOrchReGatherLive = Boolean(isOrchGatherLive && msg.orchSubKind === 're_gather');
-    const isLiveThinking = Boolean(isEffLive && !isCurInterrupted && (msg.thought || '').trim());
+    const isLiveThinking = Boolean(isEffLive && !isCurInterrupted && !isLiveTools && (msg.thought || '').trim());
     const isThinkingOnly = Boolean(isLiveThinking && !effectivePlan.hasPlan);
     const isOrchStatusOnly = Boolean(isOrchGatherLive && !effectivePlan.hasPlan && !isThinkingOnly);
     const liveThoughtHeading = isLiveThinking ? extractLatestThoughtHeading(msg.thought) : '';
-    const hasTimeline = Boolean(toolInfo.timelineEvents.length || msg.thought || effectivePlan.focus || isEffLive || isCurInterrupted);
-    if (!effectivePlan.hasPlan && toolInfo.rounds === 0 && resumedCount === 0 && !isLiveThinking && !showOrchGatherPlan) return null;
+    const hasTimeline = Boolean(toolInfo.timelineEvents.length || msg.thought || effectivePlan.focus || isEffLive || isCurInterrupted || isLiveTools);
+    if (!effectivePlan.hasPlan && toolInfo.rounds === 0 && resumedCount === 0 && !isLiveThinking && !isLiveTools && !showOrchGatherPlan) return null;
 
     const msgKey = msg.id || 'plan';
     const isLatestModel = isLatestModelMsg(msg, messages);
@@ -32632,17 +32924,23 @@
       : Boolean(isEffLive || isCurInterrupted || (!effectivePlan.hasPlan && (toolInfo.rounds > 0 || resumedCount > 0)));
 
     const totalMs = (Number(msg.durationMs) || 0) + toolInfo.totalMs;
-    const liveStartTs = (isEffLive && totalMs <= 0 && Number.isFinite(Number(msg.timestamp)) && Number(msg.timestamp) > 0)
-      ? Number(msg.timestamp)
-      : 0;
-    const elapsedStr = totalMs > 0
-      ? formatPlanDuration(totalMs)
-      : (liveStartTs ? formatPlanDuration(Date.now() - liveStartTs) : '');
+    const liveStartTs = isLiveTools
+      ? Number(liveToolExec.startedAt || Date.now())
+      : ((isEffLive && totalMs <= 0 && Number.isFinite(Number(msg.timestamp)) && Number(msg.timestamp) > 0)
+          ? Number(msg.timestamp)
+          : 0);
+    const elapsedStr = isLiveTools
+      ? formatPlanDuration(Math.max(0, Date.now() - liveStartTs))
+      : (totalMs > 0
+          ? formatPlanDuration(totalMs)
+          : (liveStartTs ? formatPlanDuration(Date.now() - liveStartTs) : ''));
     if (liveStartTs) ensureThinkingTimerTicker();
     const cachedStr = formatPlanCachedTok(toolInfo.cachedTok);
-    const roundsStr = toolInfo.rounds > 0
-      ? `${toolInfo.rounds} ${toolInfo.rounds === 1 ? 'round' : 'rounds'}`
-      : (resumedCount > 0 ? `${resumedCount + 1} attempts` : (isOrchGatherLive ? 'Round 1' : 'Single turn'));
+    const roundsStr = isLiveTools
+      ? `Round ${liveToolExec.round}/${liveToolExec.maxRounds}`
+      : (toolInfo.rounds > 0
+          ? `${toolInfo.rounds} ${toolInfo.rounds === 1 ? 'round' : 'rounds'}`
+          : (resumedCount > 0 ? `${resumedCount + 1} attempts` : (isOrchGatherLive ? 'Round 1' : 'Single turn')));
     const liveThoughtTokStr = (isThinkingOnly && Number(msg.thoughtTokenCount) > 0)
       ? `${Number(msg.thoughtTokenCount).toLocaleString()} tok`
       : '';
@@ -32672,9 +32970,11 @@
             className: 'zs-plan-pill ' + (allDone ? 'is-done' : (isCurInterrupted ? 'is-warn' : (isEffLive ? 'is-active' : ''))),
             textContent: donePillText,
           })
-        : (isOrchGatherLive
-            ? h('span', { className: 'zs-plan-pill is-active', textContent: isOrchReGatherLive ? 'Re-gathering...' : 'Triaging...' })
-            : (isThinkingOnly ? h('span', { className: 'zs-plan-pill is-active', textContent: 'Thinking...' }) : null)),
+        : (isLiveTools
+            ? h('span', { className: 'zs-plan-pill is-active', textContent: liveToolExec.calls.length === 1 ? `Running ${liveToolExec.primaryTag}...` : `Running ${liveToolExec.calls.length} tools...` })
+            : (isOrchGatherLive
+                ? h('span', { className: 'zs-plan-pill is-active', textContent: isOrchReGatherLive ? 'Re-gathering...' : 'Triaging...' })
+                : (isThinkingOnly ? h('span', { className: 'zs-plan-pill is-active', textContent: 'Thinking...' }) : null))),
       isCurInterrupted
         ? h('span', { className: 'zs-plan-pill is-warn', textContent: 'Interrupted' })
         : (resumedCount > 0
@@ -32804,6 +33104,15 @@
           h('span', { className: 'zs-plan-tl-target', textContent: curLabel }),
           curDetail ? h('span', { className: 'zs-plan-tl-detail', textContent: curDetail }) : null
         ));
+      } else if (isLiveTools) {
+        for (const tc of liveToolExec.calls) {
+          tlRows.push(h('div', { className: 'zs-plan-tl-row', title: tc.detail ? `${tc.name}(${tc.detail})` : tc.name },
+            h('span', { className: 'zs-plan-tl-dot', 'aria-hidden': 'true' }),
+            h('span', { className: 'zs-plan-tl-pill is-active', textContent: tc.tag }),
+            h('span', { className: 'zs-plan-tl-target', textContent: tc.label }),
+            tc.detail ? h('span', { className: 'zs-plan-tl-detail', textContent: tc.detail }) : null
+          ));
+        }
       } else if (isEffLive) {
         tlRows.push(h('div', { className: 'zs-plan-tl-row' },
           h('span', { className: 'zs-plan-tl-dot', 'aria-hidden': 'true' }),
@@ -35339,7 +35648,9 @@
 
       const hasPartialTextNotice = Boolean((m.text || '').trim());
       const hasThoughtNotice = Boolean((m.thought || '').trim());
-      const showThinkingInterrupted = !isUser && !m.isStreaming && !m.promptFeedback && !isOrchIntentionalAbort(m) && (Boolean(m.errorMessage) || (!hasPartialTextNotice && hasThoughtNotice));
+      const isLiveToolExecNow = Boolean(!isUser && !m.errorMessage && Z.rpc?.getLiveToolExec?.(m.id)?.active);
+      const hasCleanToolCall = Boolean(!m.errorMessage && ((Array.isArray(m.nativeFcCalls) && m.nativeFcCalls.length > 0) || (Array.isArray(m.localTextCalls) && m.localTextCalls.length > 0)));
+      const showThinkingInterrupted = !isUser && !m.isStreaming && !isLiveToolExecNow && !m.promptFeedback && !isOrchIntentionalAbort(m) && (Boolean(m.errorMessage) || (!hasPartialTextNotice && hasThoughtNotice && !hasCleanToolCall));
       if (!isUser && m.promptFeedback && !m.promptFeedback.dismissed) {
         const noticeEl = buildBlockNoticeCard(m, chat);
         if (noticeEl) card.appendChild(noticeEl);
@@ -37142,9 +37453,12 @@
       systemPromptId: null,
       folderId: folderId || null,
     };
+    const prevCid = store.prefs.activeChatId;
+    if (prevCid) Z.db.saveChatSettingsSnapshot?.(prevCid, store.prefs);
     store.chats.unshift(chatObj);
     store.bodies.set(newId, []);
     store.prefs.activeChatId = newId;
+    Z.db.saveChatSettingsSnapshot?.(newId, store.prefs);
     if (folderId) {
       const f = Z.db.getFolders?.('chat')?.find(x => x.id === folderId);
       if (f && f.collapsed) {
@@ -38956,6 +39270,7 @@
         }
         if (nextId) {
           store.prefs.activeChatId = nextId;
+          Z.db.applyChatSettings?.(nextId);
           Z.db.syncActivePromptFromChat?.(store.chats.find(x => x.id === nextId));
           Z.db.markPrefsDirty(true);
           await Z.db.loadChatBody(nextId);
@@ -58473,7 +58788,11 @@
     if (addedPromptsCount > 0) {
       store.prompts.sort((a, b) => (b.sortOrder || b.updatedAt || 0) - (a.sortOrder || a.updatedAt || 0));
     }
+    if (store.prefs.activeChatId && store.prefs.activeChatId !== addedIds[0]) {
+      Z.db.saveChatSettingsSnapshot?.(store.prefs.activeChatId, store.prefs);
+    }
     store.prefs.activeChatId = addedIds[0];
+    Z.db.applyChatSettings?.(addedIds[0]);
     Z.db.syncActivePromptFromChat?.(store.chats.find(c => c.id === addedIds[0]));
     Z.uiState.editingTurnId = null;
     await Z.db.acquireChatLock?.(addedIds[0]);
@@ -58740,6 +59059,7 @@
     };
     Z.db.store.chats.unshift(dupMeta);
     Z.db.store.bodies.set(newId, clonedMsgs);
+    Z.db.copyChatSettings?.(chatId, newId);
     await Z.db.markChatDirty(newId, true);
     await Z.db.selectChat(newId);
     showToast(`Duplicated "${baseTitle}"`);
