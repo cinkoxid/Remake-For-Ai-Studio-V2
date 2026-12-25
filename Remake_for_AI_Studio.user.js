@@ -3216,373 +3216,220 @@
       .zs-tool-activity-tok { display: inline-flex; align-items: center; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; font-variant-numeric: tabular-nums; padding: 1px 7px; border-radius: 999px; background: var(--ais-hover, rgba(255,255,255,0.08)); border: 1px solid var(--ais-border-soft, rgba(255,255,255,0.1)); color: var(--ais-text, #d8dadd); opacity: 0.88; white-space: nowrap; flex-shrink: 0; }
       /* Execution Plan & Timeline Card (Option A+B Hybrid, Antigravity Legacy Dark) */
       @keyframes zs-plan-spin { to { transform: rotate(360deg); } }
-      @keyframes zs-plan-pulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+      @keyframes zs-plan-pulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
       .zs-plan-card {
-        background: #141414;
-        border: 1px solid #2b2b2b;
-        border-radius: 12px;
-        margin: 4px 0 14px;
-        overflow: hidden;
-        color: #d4d4d4;
+        background: transparent;
+        border: 0;
+        border-radius: 0;
+        margin: 2px 0 12px;
+        padding: 0;
+        overflow: visible;
+        color: #8e9196;
         font-family: "Inter", "Segoe UI Variable Text", system-ui, -apple-system, sans-serif;
         font-size: 13px;
         line-height: 1.45;
-        box-shadow: 0 1px 0 rgba(255,255,255,0.025) inset;
       }
-      #__zero_root.is-light .zs-plan-card { background: #f8f9fb; border-color: #d8dee4; color: #1f2328; box-shadow: none; }
+      #__zero_root.is-light .zs-plan-card { color: #656d76; }
       .zs-plan-card.is-sticky-live {
         position: sticky;
-        top: -12px;
+        top: -10px;
         z-index: 18;
-        max-height: min(44vh, 340px);
+        background: rgba(18, 19, 22, 0.92);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 10px;
+        padding: 8px 10px 6px;
+        max-height: min(48vh, 360px);
         display: flex;
         flex-direction: column;
-        border-color: rgba(138,180,248,0.34);
-        box-shadow: 0 10px 26px rgba(0,0,0,0.48), 0 0 0 1px rgba(138,180,248,0.14);
+        box-shadow: 0 10px 26px rgba(0,0,0,0.42);
       }
       #__zero_root.is-light .zs-plan-card.is-sticky-live {
-        border-color: rgba(26,115,232,0.34);
-        box-shadow: 0 8px 22px rgba(31,35,40,0.14), 0 0 0 1px rgba(26,115,232,0.10);
+        background: rgba(248, 249, 251, 0.94);
+        border-color: rgba(31,35,40,0.12);
+        box-shadow: 0 8px 22px rgba(31,35,40,0.12);
       }
-      .zs-plan-card.is-sticky-live > .zs-plan-head,
-      .zs-plan-card.is-sticky-live > .zs-plan-progress {
-        flex-shrink: 0;
-      }
-      .zs-plan-card.is-sticky-live.is-open > .zs-plan-body {
+      .zs-plan-card.is-sticky-live > .zs-plan-body {
         overflow-y: auto;
         min-height: 0;
         overscroll-behavior: contain;
         scrollbar-width: thin;
       }
-      .zs-plan-head-bar {
-        display: flex;
-        align-items: center;
-        width: 100%;
-        padding-right: 12px;
-        box-sizing: border-box;
-      }
-      .zs-plan-head-bar > .zs-plan-head {
-        flex: 1;
-        min-width: 0;
-        padding-right: 8px;
-      }
-      .zs-plan-feed-btn {
+      .zs-plan-top {
         display: inline-flex;
         align-items: center;
-        gap: 4px;
-        padding: 3px 8px;
-        border-radius: 999px;
-        border: 1px solid #303030;
-        background: #1b1b1b;
-        color: #9e9e9e;
-        font: inherit;
-        font-size: 11px;
-        font-weight: 500;
-        line-height: 1.3;
-        cursor: pointer;
-        white-space: nowrap;
-        flex-shrink: 0;
-        transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
-      }
-      .zs-plan-feed-btn:hover { background: #262626; color: #e4e4e4; border-color: #444; }
-      .zs-plan-feed-btn.is-active {
-        color: #8ab4f8;
-        border-color: rgba(138,180,248,0.38);
-        background: rgba(138,180,248,0.12);
-      }
-      #__zero_root.is-light .zs-plan-feed-btn { border-color: #d8dee4; background: #eef1f4; color: #57606a; }
-      #__zero_root.is-light .zs-plan-feed-btn:hover { background: #e2e6ea; color: #1f2328; }
-      #__zero_root.is-light .zs-plan-feed-btn.is-active {
-        color: #1a73e8;
-        border-color: rgba(26,115,232,0.36);
-        background: rgba(26,115,232,0.10);
-      }
-      .zs-plan-card.is-feed-mode .zs-plan-tl-list {
-        margin: 0 14px 12px;
-        padding: 12px 6px 14px;
-        border-left: 0;
-        gap: 7px;
-        max-height: 280px;
-        overflow-y: auto;
-        overscroll-behavior: contain;
-        scrollbar-width: thin;
-      }
-      .zs-plan-card.is-feed-mode .zs-plan-tl-list.has-fade-overflow {
-        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 20%, #000 84%, transparent 100%);
-        mask-image: linear-gradient(to bottom, transparent 0%, #000 20%, #000 84%, transparent 100%);
-      }
-      .zs-plan-feed-card {
-        display: flex;
-        flex-direction: column;
         gap: 6px;
-        padding: 9px 11px;
-        border-radius: 10px;
-        border: 1px solid #2b2b2b;
-        background: #181818;
-        font-size: 12px;
-      }
-      #__zero_root.is-light .zs-plan-feed-card {
-        border-color: #d8dee4;
-        background: #ffffff;
-      }
-      .zs-plan-feed-card-head {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        color: #d4d4d4;
-        font-size: 12px;
-        font-weight: 500;
-        min-width: 0;
-      }
-      #__zero_root.is-light .zs-plan-feed-card-head { color: #1f2328; }
-      .zs-plan-feed-card-sub {
-        color: #8f8f8f;
-        font-size: 11px;
-        font-weight: 400;
-        white-space: nowrap;
-      }
-      .zs-plan-feed-args {
-        padding: 6px 8px;
-        border-radius: 6px;
-        border: 1px solid #262626;
-        background: #101010;
-        color: #b4b4b4;
-        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-        font-size: 11px;
-        line-height: 1.4;
-        white-space: pre-wrap;
-        word-break: break-word;
-        max-height: 82px;
-        overflow: hidden;
-      }
-      #__zero_root.is-light .zs-plan-feed-args { border-color: #e1e4e8; background: #f6f8fa; color: #24292f; }
-      .zs-plan-feed-out {
-        padding: 4px 2px 0;
-        color: #9e9e9e;
-        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-        font-size: 11px;
-        line-height: 1.4;
-        white-space: pre-wrap;
-        word-break: break-word;
-        max-height: 68px;
-        overflow: hidden;
-      }
-      #__zero_root.is-light .zs-plan-feed-out { color: #57606a; }
-      .zs-plan-feed-label {
-        font-size: 10.5px;
-        font-weight: 600;
-        color: #858585;
-        letter-spacing: 0.01em;
-      }
-      .zs-plan-feed-more {
-        font-size: 11px;
-        color: #7c7c7c;
-        text-align: center;
-        padding: 2px 0;
-      }
-      .zs-plan-head {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        width: 100%;
-        padding: 13px 18px 11px;
+        padding: 2px 6px;
+        margin: 0 0 2px -6px;
         border: 0;
+        border-radius: 6px;
         background: transparent;
-        color: inherit;
+        color: #8e9196;
         font: inherit;
-        text-align: left;
+        font-size: 12.5px;
+        font-weight: 400;
+        line-height: 1.4;
         cursor: pointer;
         user-select: none;
+        transition: color 0.14s ease, background-color 0.14s ease;
       }
-      .zs-plan-head:hover { background: rgba(255,255,255,0.02); }
-      #__zero_root.is-light .zs-plan-head:hover { background: rgba(0,0,0,0.025); }
-      .zs-plan-title {
-        font-size: 13.5px;
-        font-weight: 600;
-        color: #ededed;
-        letter-spacing: -0.015em;
-        white-space: nowrap;
-        flex-shrink: 0;
-      }
-      #__zero_root.is-light .zs-plan-title { color: #1f2328; }
-      .zs-plan-kpis {
-        margin-left: auto;
-        display: inline-flex;
-        align-items: center;
-        gap: 7px;
-        flex-wrap: nowrap;
-        overflow: hidden;
-      }
-      .zs-plan-pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 4px;
-        padding: 2px 10px;
-        border-radius: 999px;
-        border: 1px solid #303030;
-        background: #1d1d1d;
-        color: #b4b4b4;
-        font-size: 11.5px;
-        font-variant-numeric: tabular-nums;
-        white-space: nowrap;
-        line-height: 1.5;
-      }
-      #__zero_root.is-light .zs-plan-pill { border-color: #d8dee4; background: #eef1f4; color: #57606a; }
-      .zs-plan-pill.is-done { color: #6ee7b7; border-color: rgba(110,231,183,0.3); background: rgba(110,231,183,0.09); }
-      .zs-plan-pill.is-active { color: #8ab4f8; border-color: rgba(138,180,248,0.32); background: rgba(138,180,248,0.09); }
-      .zs-plan-pill.is-cache { color: #dbc58a; border-color: rgba(219,197,138,0.28); background: rgba(219,197,138,0.07); }
-      #__zero_root.is-light .zs-plan-pill.is-cache { color: #8a6400; border-color: rgba(138,100,0,0.22); background: rgba(138,100,0,0.07); }
-      .zs-plan-pill.is-warn { color: #dbc58a; border-color: rgba(219,197,138,0.34); background: rgba(219,197,138,0.09); }
-      #__zero_root.is-light .zs-plan-pill.is-warn { color: #8a6400; border-color: rgba(138,100,0,0.28); background: rgba(138,100,0,0.09); }
-      .zs-plan-card.is-interrupted { border-color: rgba(219,197,138,0.28); }
-      #__zero_root.is-light .zs-plan-card.is-interrupted { border-color: rgba(138,100,0,0.26); }
-      .zs-plan-chev {
+      .zs-plan-top:hover { color: #c9cdd4; background: rgba(255,255,255,0.04); }
+      .zs-plan-top:focus-visible { outline: 1px solid #388bfd; outline-offset: 1px; }
+      #__zero_root.is-light .zs-plan-top { color: #656d76; }
+      #__zero_root.is-light .zs-plan-top:hover { color: #1f2328; background: rgba(0,0,0,0.04); }
+      .zs-plan-top.is-live .zs-plan-top-lbl { animation: zs-plan-pulse 1.8s ease-in-out infinite; color: #b4b8bf; }
+      #__zero_root.is-light .zs-plan-top.is-live .zs-plan-top-lbl { color: #1f2328; }
+      .zs-plan-top.is-warn .zs-plan-top-lbl { color: #dbc58a; }
+      #__zero_root.is-light .zs-plan-top.is-warn .zs-plan-top-lbl { color: #8a6400; }
+      .zs-plan-top-lbl { font-variant-numeric: tabular-nums; }
+      .zs-plan-top-chev {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 16px;
-        height: 16px;
-        color: #9e9e9e;
-        transition: transform 0.16s ease;
-        flex-shrink: 0;
+        width: 13px;
+        height: 13px;
+        color: inherit;
+        opacity: 0.78;
+        transition: transform 0.15s ease;
       }
-      .zs-plan-card.is-open > .zs-plan-head .zs-plan-chev,
-      .zs-plan-card.is-open > .zs-plan-head-bar > .zs-plan-head .zs-plan-chev { transform: rotate(180deg); }
-      .zs-plan-progress {
-        height: 6px;
-        margin: 0 18px 14px;
-        border-radius: 999px;
-        background: #2c2c2c;
-        overflow: hidden;
+      .zs-plan-card.is-steps-open .zs-plan-top-chev { transform: rotate(90deg); }
+      .zs-plan-top-steps {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        margin-left: 6px;
+        color: #8e9196;
+        font-size: 12.5px;
+        font-variant-numeric: tabular-nums;
       }
-      #__zero_root.is-light .zs-plan-progress { background: #e1e4e8; }
-      .zs-plan-progress-fill {
-        height: 100%;
-        width: 0%;
-        border-radius: 999px;
-        background: #8ab4f8;
-        transition: width 0.24s ease;
-      }
-      .zs-plan-progress-fill.is-complete { background: #6ee7b7; }
-      .zs-plan-progress-fill.is-warn { background: #dbc58a; }
-      @keyframes zs-plan-pulse {
-        0% { transform: translateX(-110%); }
-        100% { transform: translateX(260%); }
-      }
-      .zs-plan-progress-fill.is-thinking {
-        width: 38% !important;
-        background: linear-gradient(90deg, rgba(138,180,248,0.18), #8ab4f8, rgba(138,180,248,0.18));
-        animation: zs-plan-pulse 1.5s ease-in-out infinite;
-      }
-      .zs-plan-body { display: none; }
-      .zs-plan-card.is-open > .zs-plan-body { display: block; }
-      .zs-plan-steps {
-        display: flex;
+      #__zero_root.is-light .zs-plan-top-steps { color: #656d76; }
+      .zs-plan-ring { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+      .zs-plan-body { display: flex; flex-direction: column; gap: 2px; }
+      .zs-plan-steps-box {
+        display: none;
         flex-direction: column;
-        gap: 6px;
-        padding: 2px 18px 16px;
+        gap: 7px;
+        margin: 5px 0 7px;
+        padding: 11px 14px;
+        border-radius: 10px;
+        border: 1px solid rgba(255,255,255,0.10);
+        background: rgba(255,255,255,0.014);
       }
+      #__zero_root.is-light .zs-plan-steps-box {
+        border-color: rgba(31,35,40,0.12);
+        background: rgba(31,35,40,0.02);
+      }
+      .zs-plan-card.is-steps-open .zs-plan-steps-box { display: flex; }
       .zs-plan-step {
         display: flex;
         align-items: center;
-        gap: 10px;
-        padding: 2px 0;
-        font-size: 13.5px;
-        line-height: 1.45;
+        gap: 9px;
+        padding: 0;
+        font-size: 12.5px;
+        line-height: 1.42;
       }
       .zs-plan-step-ico {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 16px;
-        height: 16px;
+        width: 15px;
+        height: 15px;
         flex-shrink: 0;
       }
       .zs-plan-step-ico.is-spinning svg { animation: zs-plan-spin 1.15s linear infinite; }
-      .zs-plan-step-txt { color: #9e9e9e; word-break: break-word; }
-      .zs-plan-step.is-done .zs-plan-step-txt { color: #a8a8a8; }
-      .zs-plan-step.is-in-progress .zs-plan-step-txt { color: #f0f0f0; font-weight: 500; }
-      #__zero_root.is-light .zs-plan-step.is-done .zs-plan-step-txt { color: #57606a; }
+      .zs-plan-step-txt { color: #8e9196; word-break: break-word; }
+      .zs-plan-step.is-in-progress .zs-plan-step-txt { color: #d8dce2; font-weight: 500; }
+      .zs-plan-step.is-done .zs-plan-step-txt { color: #8e9196; }
+      .zs-plan-step.is-skipped .zs-plan-step-txt { color: #6e7681; text-decoration: line-through; }
+      #__zero_root.is-light .zs-plan-step-txt { color: #57606a; }
       #__zero_root.is-light .zs-plan-step.is-in-progress .zs-plan-step-txt { color: #1f2328; }
-      .zs-plan-timeline { border-top: 1px solid #262626; }
-      #__zero_root.is-light .zs-plan-timeline { border-top-color: #e1e4e8; }
+      .zs-plan-timeline { display: flex; flex-direction: column; }
       .zs-plan-tl-head {
         display: flex;
         align-items: center;
-        gap: 8px;
+        gap: 6px;
         width: 100%;
-        padding: 12px 18px;
-        border: 0;
+        padding: 5px 9px;
+        margin: 0 -9px;
+        border: 1px solid transparent;
+        border-radius: 7px;
         background: transparent;
-        color: #9e9e9e;
+        color: #8e9196;
         font: inherit;
-        font-size: 13px;
+        font-size: 12.5px;
         text-align: left;
         cursor: pointer;
         user-select: none;
+        transition: color 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
       }
-      .zs-plan-tl-head:hover { background: rgba(255,255,255,0.02); color: #d4d4d4; }
+      .zs-plan-tl-head:hover { color: #c9cdd4; background: rgba(255,255,255,0.035); }
+      .zs-plan-tl-head:focus-visible { outline: none; border-color: #388bfd; background: rgba(56,139,253,0.05); }
+      #__zero_root.is-light .zs-plan-tl-head { color: #656d76; }
+      #__zero_root.is-light .zs-plan-tl-head:hover { color: #1f2328; background: rgba(0,0,0,0.035); }
       .zs-plan-tl-focus {
-        flex: 1;
-        color: #e4e4e4;
-        font-weight: 500;
-        font-size: 13px;
-        white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
-        min-width: 0;
-      }
-      #__zero_root.is-light .zs-plan-tl-focus { color: #24292f; }
-      .zs-plan-tl-meta {
-        margin-left: auto;
-        font-variant-numeric: tabular-nums;
-        font-size: 12px;
-        color: #9e9e9e;
         white-space: nowrap;
-        flex-shrink: 0;
+        min-width: 0;
       }
       .zs-plan-tl-chev {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 14px;
-        height: 14px;
-        color: #9e9e9e;
+        width: 13px;
+        height: 13px;
+        color: inherit;
+        opacity: 0.78;
         transition: transform 0.14s ease;
         flex-shrink: 0;
       }
-      .zs-plan-timeline.is-open > .zs-plan-tl-head .zs-plan-tl-chev { transform: rotate(180deg); }
+      .zs-plan-timeline.is-open > .zs-plan-tl-head .zs-plan-tl-chev { transform: rotate(90deg); }
       .zs-plan-tl-list {
         display: none;
-        margin: 0 18px 16px 24px;
-        padding-left: 14px;
-        border-left: 1px solid #2e2e2e;
+        margin: 3px 0 4px 10px;
+        padding: 2px 0 4px;
         flex-direction: column;
-        gap: 9px;
+        gap: 6px;
+        max-height: 460px;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
       }
-      #__zero_root.is-light .zs-plan-tl-list { border-left-color: #d8dee4; }
       .zs-plan-timeline.is-open > .zs-plan-tl-list { display: flex; }
+      .zs-plan-card.is-live-feed .zs-plan-tl-list {
+        max-height: 225px;
+        padding: 8px 2px 6px;
+      }
+      .zs-plan-card.is-live-feed .zs-plan-tl-list.has-fade-overflow {
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 100%);
+        mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 100%);
+      }
+      .zs-plan-feed-more {
+        font-size: 11px;
+        color: #6e7681;
+        padding: 0 0 2px;
+      }
       .zs-plan-tl-row {
         display: flex;
         align-items: center;
-        gap: 8px;
+        gap: 7px;
         font-size: 12.5px;
-        color: #b4b4b4;
-        line-height: 1.45;
+        color: #8e9196;
+        line-height: 1.42;
         min-width: 0;
       }
       .zs-plan-tl-verb {
         font-size: 12.5px;
-        color: #9e9e9e;
+        color: #8e9196;
         flex-shrink: 0;
       }
-      .zs-plan-tl-row.is-thought { color: #9e9e9e; }
-      .zs-plan-tl-row.is-thought .zs-plan-tl-verb { color: #9e9e9e; }
-      .zs-plan-tl-row.is-err .zs-plan-tl-verb { color: #f28b82; }
-      .zs-plan-tl-row.is-interrupted .zs-plan-tl-target { color: #e4e4e4; }
+      .zs-plan-tl-row.is-thought .zs-plan-tl-verb { color: #8e9196; }
+      .zs-plan-tl-row.is-err .zs-plan-tl-verb { color: #f85149; }
+      .zs-plan-tl-row.is-interrupted .zs-plan-tl-target { color: #dbc58a; }
       .zs-plan-tl-target {
         font-size: 12.5px;
-        color: #d8d8d8;
+        color: #b4b8bf;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -3591,46 +3438,65 @@
       .zs-plan-tl-target.is-mono {
         font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         font-size: 12px;
-        color: #d4d4d4;
+        color: #b4b8bf;
       }
+      #__zero_root.is-light .zs-plan-tl-verb { color: #656d76; }
       #__zero_root.is-light .zs-plan-tl-target { color: #24292f; }
       .zs-plan-tl-detail {
-        color: #8f8f8f;
+        color: #7b7f85;
         font-size: 12px;
         white-space: nowrap;
         flex-shrink: 0;
         font-variant-numeric: tabular-nums;
       }
-      .zs-plan-tl-detail.is-good { color: #6ee7b7; opacity: 0.9; }
+      .zs-plan-tl-detail.is-good { color: #3fb950; }
+      .zs-plan-diff-stats {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 11.5px;
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+        flex-shrink: 0;
+        margin-left: 2px;
+      }
+      .zs-plan-diff-add { color: #3fb950; }
+      .zs-plan-diff-del { color: #f85149; }
+      #__zero_root.is-light .zs-plan-diff-add { color: #1a7f37; }
+      #__zero_root.is-light .zs-plan-diff-del { color: #cf222e; }
+      .zs-plan-tl-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #8ab4f8;
+        flex-shrink: 0;
+        animation: zs-plan-pulse 1.3s ease-in-out infinite;
+      }
       .zs-plan-tl-pill {
         display: inline-flex;
         align-items: center;
-        padding: 1px 8px;
+        padding: 1px 7px;
         border-radius: 999px;
         font-size: 11px;
         font-weight: 500;
-        line-height: 1.5;
-        color: #6ee7b7;
-        border: 1px solid rgba(110,231,183,0.3);
-        background: rgba(110,231,183,0.10);
+        line-height: 1.45;
+        color: #3fb950;
+        border: 1px solid rgba(63,185,80,0.3);
+        background: rgba(63,185,80,0.09);
         white-space: nowrap;
         flex-shrink: 0;
       }
-      .zs-plan-tl-pill.is-err { color: #f28b82; border-color: rgba(242,139,130,0.32); background: rgba(242,139,130,0.10); }
+      .zs-plan-tl-pill.is-active { color: #8ab4f8; border-color: rgba(138,180,248,0.32); background: rgba(138,180,248,0.10); }
+      .zs-plan-tl-pill.is-err { color: #f85149; border-color: rgba(248,81,73,0.32); background: rgba(248,81,73,0.10); }
       .zs-plan-tl-pill.is-warn { color: #dbc58a; border-color: rgba(219,197,138,0.34); background: rgba(219,197,138,0.10); }
       #__zero_root.is-light .zs-plan-tl-pill.is-warn { color: #8a6400; border-color: rgba(138,100,0,0.28); background: rgba(138,100,0,0.09); }
-      .zs-plan-tl-arrow {
-        display: inline-flex;
-        align-items: center;
-        color: #7c7c7c;
-        flex-shrink: 0;
-      }
       .zs-plan-file-badge {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        min-width: 18px;
-        height: 15px;
+        min-width: 17px;
+        height: 14px;
         padding: 0 3px;
         border-radius: 3px;
         font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -3642,30 +3508,17 @@
         background: rgba(255,255,255,0.08);
         color: #c8c8c8;
       }
-      .zs-plan-file-badge.is-js { background: rgba(235,203,107,0.18); color: #f0cf65; }
-      .zs-plan-file-badge.is-ts { background: rgba(138,180,248,0.18); color: #8ab4f8; }
+      .zs-plan-file-badge.is-js { background: rgba(235,203,107,0.18); color: #e5c07b; }
+      .zs-plan-file-badge.is-ts { background: rgba(96,165,250,0.18); color: #60a5fa; }
+      .zs-plan-file-badge.is-py { background: rgba(63,185,160,0.18); color: #3fb9a0; }
       .zs-plan-file-badge.is-yaml { background: rgba(196,181,253,0.17); color: #c4b5fd; }
-      .zs-plan-file-badge.is-ps { background: rgba(138,180,248,0.18); color: #8ab4f8; }
-      .zs-plan-file-badge.is-json { background: rgba(110,231,183,0.16); color: #6ee7b7; }
-      .zs-plan-file-badge.is-md { background: rgba(255,255,255,0.10); color: #d4d4d4; }
+      .zs-plan-file-badge.is-ps { background: rgba(96,165,250,0.18); color: #60a5fa; }
+      .zs-plan-file-badge.is-json { background: rgba(63,185,80,0.16); color: #3fb950; }
+      .zs-plan-file-badge.is-md { background: rgba(96,165,250,0.16); color: #60a5fa; }
       #__zero_root.is-light .zs-plan-file-badge.is-js { background: rgba(161,115,0,0.12); color: #8a6400; }
+      #__zero_root.is-light .zs-plan-file-badge.is-py { background: rgba(15,118,110,0.12); color: #0f766e; }
       #__zero_root.is-light .zs-plan-file-badge.is-yaml { background: rgba(109,40,217,0.10); color: #6d28d9; }
-      .zs-plan-tl-badge {
-        margin-left: auto;
-        padding: 1px 8px;
-        border-radius: 999px;
-        font-size: 10.5px;
-        font-weight: 500;
-        line-height: 1.5;
-        color: #6ee7b7;
-        border: 1px solid rgba(110,231,183,0.28);
-        background: rgba(110,231,183,0.08);
-        white-space: nowrap;
-        flex-shrink: 0;
-      }
-      .zs-plan-tl-badge.is-err { color: #f28b82; border-color: rgba(242,139,130,0.3); background: rgba(242,139,130,0.08); }
-      .zs-plan-tl-badge.is-warn { color: #dbc58a; border-color: rgba(219,197,138,0.34); background: rgba(219,197,138,0.10); }
-      #__zero_root.is-light .zs-plan-tl-badge.is-warn { color: #8a6400; border-color: rgba(138,100,0,0.28); background: rgba(138,100,0,0.09); }
+      #__zero_root.is-light .zs-plan-file-badge.is-md { background: rgba(26,115,232,0.10); color: #1967d2; }
       .zs-plan-tl-item {
         display: flex;
         flex-direction: column;
@@ -3673,9 +3526,10 @@
         min-width: 0;
       }
       .zs-plan-tl-row.is-expandable {
-        width: 100%;
-        padding: 3px 6px;
-        margin: -3px -6px;
+        width: fit-content;
+        max-width: 100%;
+        padding: 2px 6px;
+        margin: -2px -6px;
         border: 0;
         border-radius: 6px;
         background: transparent;
@@ -3683,50 +3537,187 @@
         text-align: left;
         cursor: pointer;
         user-select: none;
-        transition: background-color 0.12s ease;
+        transition: background-color 0.12s ease, color 0.12s ease;
       }
-      .zs-plan-tl-row.is-expandable:hover { background: rgba(255,255,255,0.055); }
-      #__zero_root.is-light .zs-plan-tl-row.is-expandable:hover { background: rgba(0,0,0,0.045); }
-      .zs-plan-tl-row.is-expandable:focus-visible { outline: 1px solid rgba(138,180,248,0.65); outline-offset: 1px; }
-      .zs-plan-tl-detail.is-has-matches {
-        color: #8ab4f8;
-        font-weight: 500;
-      }
-      #__zero_root.is-light .zs-plan-tl-detail.is-has-matches { color: #1967d2; }
+      .zs-plan-tl-row.is-expandable:hover { background: rgba(255,255,255,0.045); color: #c9cdd4; }
+      #__zero_root.is-light .zs-plan-tl-row.is-expandable:hover { background: rgba(0,0,0,0.045); color: #1f2328; }
+      .zs-plan-tl-row.is-expandable:focus-visible { outline: 1px solid #388bfd; outline-offset: 1px; }
       .zs-plan-tl-exp-chev {
         display: inline-flex;
         align-items: center;
-        color: #8ab4f8;
-        opacity: 0.8;
-        transition: transform 0.14s ease, opacity 0.14s ease;
+        color: #6e7681;
+        transition: transform 0.14s ease, color 0.14s ease;
         flex-shrink: 0;
-        margin-left: 2px;
+        margin-left: 1px;
       }
-      #__zero_root.is-light .zs-plan-tl-exp-chev { color: #1967d2; }
+      .zs-plan-tl-row.is-expandable:hover .zs-plan-tl-exp-chev { color: #b4b8bf; }
+      #__zero_root.is-light .zs-plan-tl-row.is-expandable:hover .zs-plan-tl-exp-chev { color: #24292f; }
       .zs-plan-tl-item.is-open > .zs-plan-tl-row .zs-plan-tl-exp-chev {
         transform: rotate(90deg);
-        opacity: 1;
+        color: #b4b8bf;
       }
-      .zs-plan-tl-matches {
+      .zs-plan-tl-panel {
         display: none;
         flex-direction: column;
+        gap: 6px;
+        margin: 2px 0 6px 6px;
+        user-select: text;
+      }
+      .zs-plan-tl-item.is-open > .zs-plan-tl-panel { display: flex; }
+      /* Antigravity Terminal / Command Line Card */
+      .zs-plan-cmd-box {
+        border: 1px solid rgba(255,255,255,0.10);
+        border-radius: 9px;
+        background: #0e0f11;
+        overflow: hidden;
+      }
+      #__zero_root.is-light .zs-plan-cmd-box { border-color: #d8dee4; background: #f6f8fa; }
+      .zs-plan-cmd-head {
+        padding: 8px 12px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 12px;
+        line-height: 1.45;
+        white-space: pre-wrap;
+        word-break: break-word;
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+      }
+      .zs-plan-cmd-head.is-no-out { border-bottom: 0; }
+      #__zero_root.is-light .zs-plan-cmd-head { border-bottom-color: #e1e4e8; }
+      .zs-plan-cmd-cwd { color: #6e7681; }
+      .zs-plan-cmd-txt { color: #7ee787; }
+      #__zero_root.is-light .zs-plan-cmd-txt { color: #116329; }
+      .zs-plan-cmd-out {
+        padding: 8px 12px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 11.5px;
+        line-height: 1.45;
+        color: #b4b8bf;
+        max-height: 220px;
+        overflow: auto;
+        white-space: pre;
+        scrollbar-width: thin;
+      }
+      .zs-plan-cmd-out.is-err { color: #ffa198; }
+      #__zero_root.is-light .zs-plan-cmd-out { color: #24292f; }
+      #__zero_root.is-light .zs-plan-cmd-out.is-err { color: #cf222e; }
+      /* Antigravity Tool Arguments & Output Panel */
+      .zs-plan-tool-lbl {
+        font-size: 11.5px;
+        color: #8e9196;
+        margin: 2px 0 0;
+      }
+      .zs-plan-json-box {
+        border: 1px solid rgba(255,255,255,0.10);
+        border-radius: 8px;
+        background: #0e0f11;
+        overflow: hidden;
+      }
+      #__zero_root.is-light .zs-plan-json-box { border-color: #d8dee4; background: #f6f8fa; }
+      .zs-plan-json-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 4px 10px;
+        border-bottom: 1px solid rgba(255,255,255,0.07);
+        font-size: 11px;
+        color: #7b7f85;
+      }
+      #__zero_root.is-light .zs-plan-json-bar { border-bottom-color: #e1e4e8; }
+      .zs-plan-json-copy {
+        border: 0;
+        background: transparent;
+        color: #7b7f85;
+        font-size: 11px;
+        cursor: pointer;
+        padding: 1px 5px;
+        border-radius: 4px;
+      }
+      .zs-plan-json-copy:hover { color: #e4e4e4; background: rgba(255,255,255,0.08); }
+      .zs-plan-json-pre {
+        margin: 0;
+        padding: 8px 11px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 11.5px;
+        line-height: 1.45;
+        color: #c9cdd4;
+        white-space: pre-wrap;
+        word-break: break-word;
+        max-height: 180px;
+        overflow: auto;
+        scrollbar-width: thin;
+      }
+      #__zero_root.is-light .zs-plan-json-pre { color: #24292f; }
+      .zs-jk { color: #e06c75; }
+      .zs-js { color: #98c379; }
+      .zs-jn { color: #d19a66; }
+      .zs-jb { color: #56b6c2; }
+      #__zero_root.is-light .zs-jk { color: #0550ae; }
+      #__zero_root.is-light .zs-js { color: #0a3069; }
+      #__zero_root.is-light .zs-jn { color: #953800; }
+      .zs-plan-tool-out {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 11.5px;
+        line-height: 1.45;
+        color: #c9cdd4;
+        white-space: pre-wrap;
+        word-break: break-word;
+        max-height: 200px;
+        overflow: auto;
+        padding: 2px 2px 4px;
+        scrollbar-width: thin;
+      }
+      #__zero_root.is-light .zs-plan-tool-out { color: #24292f; }
+      /* Antigravity Diff Preview Box */
+      .zs-plan-diff-box {
+        border: 1px solid rgba(255,255,255,0.10);
+        border-radius: 8px;
+        background: #0e0f11;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 11.5px;
+        line-height: 1.42;
+        max-height: 220px;
+        overflow: auto;
+        padding: 5px 0;
+        scrollbar-width: thin;
+      }
+      #__zero_root.is-light .zs-plan-diff-box { border-color: #d8dee4; background: #f6f8fa; }
+      .zs-plan-diff-line { padding: 0 10px; white-space: pre; color: #9aa0a6; }
+      .zs-plan-diff-line.is-add { background: rgba(63,185,80,0.12); color: #7ee787; }
+      .zs-plan-diff-line.is-del { background: rgba(248,81,73,0.12); color: #ffa198; }
+      .zs-plan-diff-line.is-hunk { color: #79c0ff; }
+      #__zero_root.is-light .zs-plan-diff-line { color: #57606a; }
+      #__zero_root.is-light .zs-plan-diff-line.is-add { background: rgba(46,160,67,0.14); color: #116329; }
+      #__zero_root.is-light .zs-plan-diff-line.is-del { background: rgba(248,81,73,0.14); color: #82071e; }
+      #__zero_root.is-light .zs-plan-diff-line.is-hunk { color: #0550ae; }
+      /* Antigravity Inline Thought Box */
+      .zs-plan-thought-box {
+        padding: 6px 12px;
+        border-left: 2px solid rgba(255,255,255,0.12);
+        color: #9aa0a6;
+        font-size: 12px;
+        line-height: 1.5;
+        max-height: 240px;
+        overflow-y: auto;
+        white-space: pre-wrap;
+        word-break: break-word;
+        scrollbar-width: thin;
+      }
+      #__zero_root.is-light .zs-plan-thought-box { border-left-color: #d0d7de; color: #57606a; }
+      /* Legacy match list styling (used by grep/find/PA results) */
+      .zs-plan-tl-matches {
+        display: flex;
+        flex-direction: column;
         gap: 3px;
-        margin: 2px 0 4px 10px;
         padding: 7px 10px;
         border-radius: 7px;
-        border: 1px solid #2b2b2b;
-        background: #0d0d0d;
+        border: 1px solid rgba(255,255,255,0.10);
+        background: #0e0f11;
         max-height: 190px;
         overflow-y: auto;
         overscroll-behavior: contain;
         scrollbar-width: thin;
-        user-select: text;
       }
-      #__zero_root.is-light .zs-plan-tl-matches {
-        border-color: #d8dee4;
-        background: #ffffff;
-      }
-      .zs-plan-tl-item.is-open > .zs-plan-tl-matches { display: flex; }
+      #__zero_root.is-light .zs-plan-tl-matches { border-color: #d8dee4; background: #ffffff; }
       .zs-plan-tl-match-line {
         display: flex;
         align-items: baseline;
@@ -3747,26 +3738,10 @@
         word-break: break-word;
       }
       #__zero_root.is-light .zs-plan-tl-match-name { color: #1f2328; }
-      .zs-plan-tl-match-path {
-        color: #9e9e9e;
-        font-size: 11px;
-        word-break: break-word;
-      }
+      .zs-plan-tl-match-path { color: #9e9e9e; font-size: 11px; word-break: break-word; }
       #__zero_root.is-light .zs-plan-tl-match-path { color: #57606a; }
-      .zs-plan-tl-match-meta {
-        color: #7c7c7c;
-        font-size: 10.5px;
-        margin-left: auto;
-        white-space: nowrap;
-        font-variant-numeric: tabular-nums;
-      }
-      .zs-plan-tl-match-mono {
-        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-        color: #c8c8c8;
-        font-size: 11.5px;
-        white-space: pre-wrap;
-        word-break: break-word;
-      }
+      .zs-plan-tl-match-meta { color: #7c7c7c; font-size: 10.5px; margin-left: auto; white-space: nowrap; font-variant-numeric: tabular-nums; }
+      .zs-plan-tl-match-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #c8c8c8; font-size: 11.5px; white-space: pre-wrap; word-break: break-word; }
       #__zero_root.is-light .zs-plan-tl-match-mono { color: #24292f; }
       .zs-plan-tl-match-more {
         color: #8f8f8f;
@@ -4136,7 +4111,7 @@
         .zs-topbar .zs-learn-top-btn,
         .zs-topbar .zs-drive-top-btn,
         .zs-topbar .zs-compact-top-btn,
-        .zs-topbar .zs-conv-top-btn { padding: 0 7px; gap: 4px; font-size: 11.5px; }
+        .zs-topbar .zs-conv-top-btn, .zs-topbar .zs-conv-worklog-btn { padding: 0 7px; gap: 4px; font-size: 11.5px; }
         .zs-topbar .zs-sync-drive-wrap { gap: 3px; }
         .zs-topbar .zs-sync-auto-lbl { font-size: 11px; gap: 3px; }
       }
@@ -4151,7 +4126,7 @@
         .zs-topbar .zs-learn-top-btn,
         .zs-topbar .zs-drive-top-btn,
         .zs-topbar .zs-compact-top-btn,
-        .zs-topbar .zs-conv-top-btn { padding: 0 6px; gap: 3px; font-size: 11px; }
+        .zs-topbar .zs-conv-top-btn, .zs-topbar .zs-conv-worklog-btn { padding: 0 6px; gap: 3px; font-size: 11px; }
       }
 
       .zs-composer-box.is-file-drag-over { border-color: var(--ais-accent, #8ab4f8); box-shadow: 0 0 0 2px var(--ais-accent-dim, rgba(138,180,248,0.28)); }
@@ -4579,6 +4554,13 @@
       #__zero_root.is-light .zs-conv-top-btn { background: rgba(0,0,0,0.035); color: #3c4043; border-color: rgba(0,0,0,0.14); }
       #__zero_root.is-light .zs-conv-top-btn:hover { background: rgba(26,115,232,0.08); border-color: rgba(26,115,232,0.32); }
       #__zero_root.is-light .zs-conv-top-btn.is-active { background: rgba(26,115,232,0.12); border-color: rgba(26,115,232,0.48); color: #1967d2; }
+      .zs-conv-worklog-btn { display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 9px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.03); color: #8e9196; font-size: 12px; font-weight: 500; cursor: pointer; white-space: nowrap; transition: background 0.14s, border-color 0.14s, color 0.14s; }
+      .zs-conv-worklog-btn:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.24); color: #c9cdd4; }
+      .zs-conv-worklog-btn.is-active { background: rgba(63,185,80,0.14); border-color: rgba(63,185,80,0.46); color: #3fb950; font-weight: 600; }
+      #__zero_root:not(.zs-conversation-mode) .zs-conv-worklog-btn { display: none !important; }
+      #__zero_root.is-light .zs-conv-worklog-btn { background: rgba(0,0,0,0.03); color: #656d76; border-color: rgba(0,0,0,0.12); }
+      #__zero_root.is-light .zs-conv-worklog-btn:hover { background: rgba(0,0,0,0.06); color: #1f2328; border-color: rgba(0,0,0,0.24); }
+      #__zero_root.is-light .zs-conv-worklog-btn.is-active { background: rgba(26,127,55,0.1); border-color: rgba(26,127,55,0.42); color: #1a7f37; }
 
       #__zero_root.zs-conversation-mode .zs-chat-column { gap: 14px; }
       #__zero_root.zs-conversation-mode .zs-tool-activity,
@@ -4592,7 +4574,7 @@
       #__zero_root.zs-conversation-mode .zs-turn:not(.is-editing) > .zs-thought-card,
       #__zero_root.zs-conversation-mode .zs-turn:not(.is-editing) > .zs-tboard,
       #__zero_root.zs-conversation-mode .zs-turn:not(.is-editing) > .zs-orch-card,
-      #__zero_root.zs-conversation-mode .zs-turn:not(.is-editing) > .zs-plan-card,
+      #__zero_root.zs-conversation-mode.zs-conv-hide-typing .zs-turn:not(.is-editing) > .zs-plan-card,
       #__zero_root.zs-conversation-mode .zs-turn:not(.is-editing) > .zs-grounding-footer,
       #__zero_root.zs-conversation-mode .zs-turn:not(.is-editing) > .zs-gnd-wrap,
       #__zero_root.zs-conversation-mode .zs-turn:not(.is-editing) > .zs-marker-notice,
@@ -4681,14 +4663,19 @@
         0%, 60%, 100% { transform: translateY(0); opacity: 0.35; }
         30% { transform: translateY(-3px); opacity: 0.95; }
       }
-      #__zero_root.zs-conversation-mode .zs-thinking-shimmer,
-      #__zero_root.zs-conversation-mode .zs-thinking-timer { display: none !important; }
-      #__zero_root.zs-conversation-mode .zs-conv-typing { display: inline-flex; }
-      #__zero_root.zs-conversation-mode .zs-turn.role-model:not(.is-editing):has(> .zs-thinking-row:not([style*="display: none"])):not(:has(> .zs-turn-body:not(:empty))) {
+      #__zero_root.zs-conversation-mode .zs-thinking-row { display: none !important; }
+      #__zero_root.zs-conversation-mode .zs-turn.role-model:not(.is-editing) > .zs-plan-card {
+        width: 100%;
+        min-width: min(260px, 72vw);
+        margin: 0 0 8px;
+      }
+      #__zero_root.zs-conversation-mode .zs-turn.role-model:not(.is-editing):has(> .zs-plan-card):not(:has(> .zs-turn-body:not(:empty))) {
         padding: 9px 14px !important;
       }
-      #__zero_root.zs-conversation-mode.zs-conv-hide-typing .zs-thinking-row { display: none !important; }
-      #__zero_root.zs-conversation-mode.zs-conv-hide-typing .zs-turn.role-model:not(.is-editing):has(> .zs-thinking-row:not([style*="display: none"])):not(:has(> .zs-block-notice)):not(:has(> .zs-att-turn-wrap)):not(:has(> .zs-turn-body:not(:empty))) {
+      #__zero_root.zs-conversation-mode .zs-turn.role-model:not(.is-editing):has(> .zs-plan-card):not(:has(> .zs-turn-body:not(:empty))) > .zs-plan-card {
+        margin-bottom: 0;
+      }
+      #__zero_root.zs-conversation-mode.zs-conv-hide-typing .zs-turn.role-model:not(.is-editing):not(:has(> .zs-block-notice)):not(:has(> .zs-att-turn-wrap)):not(:has(> .zs-turn-body:not(:empty))) {
         display: none !important;
       }
 
@@ -11190,7 +11177,7 @@
           objSchema({
             target: strProp('Target spec: sym:<name>, ctrl:<screen>:<control> (or ctrl:<control>), or file:<name>:<from>-<to>.'),
             mode: strProp('Optional slice mode: raw (default, byte-exact) or compact.'),
-            max_chars: intProp('Optional max characters to return (default 10000, max 12000).'),
+            max_chars: intProp('Optional max characters to return (default 12000, max 20000). Omit to use default 12000; avoid tiny values like 1500-3000 on Power Apps controls/formulas to prevent mid-formula truncation.'),
             offset: intProp('Optional character pagination offset (default 0).'),
             force_refresh: boolProp('Set true to bypass multi-turn PA cache dedupe.'),
           }, ['target']),
@@ -11307,7 +11294,7 @@
       const params = { target };
       if (args.mode) params.mode = String(args.mode).trim();
       const mc = Number(args.max_chars);
-      if (Number.isFinite(mc) && mc > 0) params.max_chars = Math.min(12000, Math.floor(mc));
+      if (Number.isFinite(mc) && mc > 0) params.max_chars = Math.min(20000, Math.floor(mc));
       const off = Number(args.offset);
       if (Number.isFinite(off) && off >= 0) params.offset = Math.floor(off);
       const extras = [params.mode ? `mode=${params.mode}` : '', params.max_chars ? `max=${params.max_chars}` : '', params.offset ? `offset=${params.offset}` : ''].filter(Boolean);
@@ -11476,12 +11463,18 @@
     return mainModelId;
   }
 
-  function resolveOrchestratorThinkingLevel(modelId, isDifferentModel = false, prefsOverride = null, metaOverride = null, mainThinkLevelOverride = null) {
+  function resolveOrchestratorThinkingLevel(modelId, isDifferentModel = false, prefsOverride = null, metaOverride = null, mainThinkLevelOverride = null, opts = null) {
     const prefs = prefsOverride || Z.db?.store?.prefs || {};
     const rawPref = prefs.orchestratorThinkLevel;
     const parsed = (rawPref === null || rawPref === undefined || String(rawPref).trim() === '') ? 3 : Number(rawPref);
     // Default to High (3). Never return null for a different helper model so global XHIGH cannot leak silently.
-    const wanted = (Number.isFinite(parsed) && parsed > 0) ? parsed : (isDifferentModel ? 3 : 0);
+    let wanted = (Number.isFinite(parsed) && parsed > 0) ? parsed : (isDifferentModel ? 3 : 0);
+    // On re-gather rounds (after the primary model already started synthesizing), cap helper thinking
+    // at Medium (2, rank 3) so follow-up verification stops in seconds instead of burning 40-60s at Extra High.
+    if (opts?.isReGather && wanted) {
+      const capRank = THINKING_RANK[2] ?? 3;
+      if ((THINKING_RANK[wanted] ?? 99) > capRank) wanted = 2;
+    }
     if (!wanted) return null;
     const meta = metaOverride || getModelMeta(modelId);
     const allowed = Array.isArray(meta?.thinkingLevels)
@@ -11505,6 +11498,31 @@
       .filter(l => (THINKING_RANK[l] ?? 99) < userRank)
       .sort((a, b) => (THINKING_RANK[b] ?? 0) - (THINKING_RANK[a] ?? 0));
     return lower.length ? lower[0] : null;
+  }
+
+  // Returns true when the primary model emitted ONLY targeted slice pagination continuations
+  // (e.g. pa_get_block / PA_SLICE with offset > 0). Routing these back through the helper model
+  // never saves a primary call and only wastes a prose_abort round, so return straight to primary.
+  function isTargetedPrimaryContinuation(nativeFcCalls = [], driveCalls = [], paCalls = [], learnCalls = [], localTextCalls = []) {
+    const fcArr = Array.isArray(nativeFcCalls) ? nativeFcCalls : [];
+    const dArr = Array.isArray(driveCalls) ? driveCalls : [];
+    const pArr = Array.isArray(paCalls) ? paCalls : [];
+    const lArr = Array.isArray(learnCalls) ? learnCalls : [];
+    const locArr = Array.isArray(localTextCalls) ? localTextCalls : [];
+    if (dArr.length > 0 || lArr.length > 0 || locArr.length > 0) return false;
+    const total = fcArr.length + pArr.length;
+    if (total === 0) return false;
+    for (const fc of fcArr) {
+      if (!fc || fc.name !== 'pa_get_block') return false;
+      const off = Number(fc.args?.offset);
+      if (!Number.isFinite(off) || off <= 0) return false;
+    }
+    for (const pc of pArr) {
+      if (!pc || pc.op !== 'get_block') return false;
+      const off = Number(pc.params?.offset);
+      if (!Number.isFinite(off) || off <= 0) return false;
+    }
+    return true;
   }
 
   function parseOrchestratorMaxReGather(val) {
@@ -11557,7 +11575,8 @@
     if (!driveOn && !learnOn) return { run: false, reason: 'no_tools', mode };
     const resolvedModelId = resolveOrchestratorModelId(mainModelId, p, modelsList);
     const modelDiffers = resolvedModelId !== mainModelId;
-    const thinkLvl = resolveOrchestratorThinkingLevel(resolvedModelId, modelDiffers, p, metaOverride, mainThinkLevelOverride);
+    const isReGatherRound = Boolean(resumeOpts?.orchestratorPhase && Number(resumeOpts?.reGatherCount || 0) > 0);
+    const thinkLvl = resolveOrchestratorThinkingLevel(resolvedModelId, modelDiffers, p, metaOverride, mainThinkLevelOverride, { isReGather: isReGatherRound });
     if (!modelDiffers && thinkLvl == null) {
       return { run: false, reason: 'same_model_and_think', mode, modelId: resolvedModelId, thinkLevel: null };
     }
@@ -11598,18 +11617,27 @@
       enabled.push('Microsoft Learn MCP Tools ([[LEARN_SEARCH / LEARN_CODE / LEARN_FETCH: ...]])');
     }
     const phaseTitle = isReGather
-      ? 'ORCHESTRATOR FOLLOW-UP GATHER (collect remaining missing context requested by the primary model):'
+      ? 'ORCHESTRATOR FOLLOW-UP RE-GATHER (the primary model already requested specific missing data and its tool result just arrived):'
       : 'ORCHESTRATOR TRIAGE & GATHER PHASE (smart context prep before the primary model answers):';
-    const lines = [
-      phaseTitle,
-      `Enabled tools for this turn: ${enabled.join(' + ') || 'none'}. Emit ONLY enabled tools — never invent or call disabled tools.`,
-      '1. Check ALREADY IN ACTIVE CONTEXT and full attachments on this turn first. Do NOT re-read files, line ranges, patches, or cached Learn docs already loaded.',
-      '2. Gather everything genuinely needed in ONE parallel batch so the primary model can deliver the complete final answer in a single pass without asking for follow-up data.',
-      '3. Be proportional — do NOT over-fetch unrelated files or run speculative searches. Use targeted OUTLINE/GREP/READ ranges or PA_SLICE instead of dumping whole large files when a slice suffices.',
-      '4. If existing context and attachments are already enough to answer accurately (no extra file or official-doc lookup is truly needed), output ONLY this single line and stop:',
-      '[[READY]]',
-      'STRICT RULE: Do NOT explain, summarize, or draft the final answer in this phase. Your output is discarded automatically when ready; write only tool markers/calls OR [[READY]].',
-    ];
+    const lines = isReGather
+      ? [
+          phaseTitle,
+          `Enabled tools for this turn: ${enabled.join(' + ') || 'none'}. Emit ONLY enabled tools — never invent or call disabled tools.`,
+          '1. If the tool result that just arrived already fulfills what the primary model asked for (no obvious missing sibling block/dependency remains), output ONLY this single line IMMEDIATELY and stop:',
+          '[[READY]]',
+          '2. Emit additional tool calls ONLY if a concrete missing sibling slice/dependency is still clearly needed to prevent the primary model from calling tools again. Batch them in ONE call (omit tiny max_chars caps on pa_get_block).',
+          'STRICT RULE: Do NOT re-analyze the whole task, summarize, or draft the answer. Output ONLY tool calls OR [[READY]].',
+        ]
+      : [
+          phaseTitle,
+          `Enabled tools for this turn: ${enabled.join(' + ') || 'none'}. Emit ONLY enabled tools — never invent or call disabled tools.`,
+          '1. Check ALREADY IN ACTIVE CONTEXT and full attachments on this turn first. Do NOT re-read files, line ranges, patches, or cached Learn docs already loaded.',
+          '2. Gather everything genuinely needed in ONE parallel batch so the primary model can deliver the complete final answer in a single pass without asking for follow-up data. Omit tiny max_chars values on pa_get_block (default 12000) so full formulas load in one shot.',
+          '3. Be proportional — do NOT over-fetch unrelated files or run speculative searches. Use targeted OUTLINE/GREP/READ ranges or PA_SLICE instead of dumping whole large files when a slice suffices.',
+          '4. If existing context and attachments are already enough to answer accurately (no extra file or official-doc lookup is truly needed), output ONLY this single line and stop:',
+          '[[READY]]',
+          'STRICT RULE: Do NOT explain, summarize, or draft the final answer in this phase. Your output is discarded automatically when ready; write only tool markers/calls OR [[READY]].',
+        ];
     return lines.join('\n');
   }
 
@@ -15698,6 +15726,9 @@
         ? orchDecision.modelId
         : (isDriveGather ? candidateDriveModelId : (isLearnGather ? candidateLearnModelId : mainModelId));
       usedModelName = getModelDisplayName(usedModelId);
+      const usedThinkLabel = gatherThinkLvl != null
+        ? String(THINKING_LEVEL_LABELS[gatherThinkLvl] || gatherThinkLvl).split(' ')[0]
+        : String(mainThinkLblNow || '').split(' ')[0];
 
       // Сначала создаём целевые карточки моделей с индикатором ожидания
       Z.uiState.editingTurnId = null;
@@ -15711,6 +15742,7 @@
         thought: '',
         modelId: usedModelId,
         modelName: usedModelName,
+        ...(usedThinkLabel ? { thinkLabel: usedThinkLabel } : {}),
         timestamp: Date.now(),
         isStreaming: true,
         ...(_carriedThoughtRounds.length ? { thoughtRounds: _carriedThoughtRounds.slice() } : {}),
@@ -15729,6 +15761,8 @@
         repMsg.thought = '';
         repMsg.modelId = usedModelId;
         repMsg.modelName = usedModelName;
+        if (usedThinkLabel) repMsg.thinkLabel = usedThinkLabel;
+        else delete repMsg.thinkLabel;
         repMsg.timestamp = Date.now();
         repMsg.isStreaming = true;
         delete repMsg.attachments;
@@ -16998,7 +17032,8 @@
         const curMainModelId = Z.db.store.prefs.modelId;
         const cycleDepth = Number(resumeOpts?.orchCycleDepth ?? toolDepth);
         const learnCycleDepth = Number(resumeOpts?.orchLearnCycleDepth ?? learnDepth);
-        const canReGatherNow = Boolean(!isOrchestratorGather && isOrchestratorFlow && shouldAllowOrchestratorReGather(Z.db.store.prefs, orchReGatherCount, true));
+        const directPrimaryContinuation = Boolean(!isOrchestratorGather && isOrchestratorFlow && isTargetedPrimaryContinuation(nativeFcCalls0, driveCalls0, paCalls0, learnCalls0, localTextCalls0));
+        const canReGatherNow = Boolean(!isOrchestratorGather && isOrchestratorFlow && !directPrimaryContinuation && shouldAllowOrchestratorReGather(Z.db.store.prefs, orchReGatherCount, true));
         const nextOrchActive = Boolean(isOrchestratorGather || canReGatherNow);
         const nextReGatherCount = canReGatherNow ? (orchReGatherCount + 1) : orchReGatherCount;
         const nextCycleDepth = canReGatherNow ? 0 : cycleDepth;
@@ -17361,7 +17396,7 @@
       kind,
       status,
       modelName,
-      thinkLabel: String(meta.thinkLabel || ''),
+      thinkLabel: String(meta.thinkLabel || msg?.thinkLabel || ''),
       thought: bounded,
       thoughtOrigLen: origLen,
       thoughtStartAt: Number(msg?.thoughtStartAt) || 0,
@@ -17510,7 +17545,15 @@
       argParts.push(`${k}=${typeof v === 'string' ? `"${sv}"` : sv}`);
       if (argParts.length >= 2) break;
     }
-    return { name: rawName, tag, label, detail: argParts.join(', ') };
+    return {
+      name: rawName,
+      tag,
+      label,
+      detail: argParts.join(', '),
+      args: argsObj,
+      command: typeof argsObj.command === 'string' ? argsObj.command : '',
+      cwd: typeof argsObj.cwd === 'string' ? argsObj.cwd : '',
+    };
   }
 
   function setLiveToolExec(msgId, fcList, round, maxRounds) {
@@ -19141,6 +19184,7 @@
     resolveOrchestratorThinkingLevel,
     parseOrchestratorMaxReGather,
     shouldAllowOrchestratorReGather,
+    isTargetedPrimaryContinuation,
     isTrivialOrchestratorBypass,
     shouldRunOrchestratorTriage,
     buildOrchestratorTriageNote,
@@ -23077,7 +23121,7 @@
         params.target = primary;
         if (filters.mode) params.mode = filters.mode;
         const mc = Number(filters.max ?? filters.max_chars);
-        if (Number.isFinite(mc) && mc > 0) params.max_chars = Math.min(12000, Math.floor(mc));
+        if (Number.isFinite(mc) && mc > 0) params.max_chars = Math.min(20000, Math.floor(mc));
         const off = Number(filters.offset);
         if (Number.isFinite(off) && off >= 0) params.offset = Math.floor(off);
       } else if (marker === 'PA_IMPACT') {
@@ -23132,7 +23176,7 @@
         'Call the native functions directly in parallel (do NOT emit [[PA_*]] text markers):',
         '- pa_find_ui(query, screen?, limit?)  - locate visible UI labels, tooltips, accessible labels, Confirm dialogs, component props, and App.Formulas HTML UI text',
         '- pa_search_logic(query, kind?, screen?, limit?)  - search UDFs (fn*), Named Formulas (nf*), UDTs, controls, variables (loc*/col*/gbl*/scp*), and formulas',
-        '- pa_get_block(target, mode="raw", max_chars=10000, offset=0)  - byte-exact raw slice by sym:<name>, ctrl:<screen>:<control>, or file:<name>:<from>-<to> (safe for FXJSON anchors)',
+        '- pa_get_block(target, mode="raw", max_chars=12000, offset=0)  - byte-exact raw slice by sym:<name>, ctrl:<screen>:<control>, or file:<name>:<from>-<to> (safe for FXJSON anchors; omit max_chars to get up to 12000 chars and avoid mid-formula splits)',
         '- pa_impact_graph(symbol, direction="both"|"in"|"out", depth=2, edge_types?, limit=40)  - reverse/forward dependency & Dataverse READ/WRITE graph',
         '- pa_trace_screen(screen, depth=2, include_components=true)  - compact skeleton tree, PHASE sections, components, vars, and Dataverse tables',
         `${capText} Reuse prior PA results already in this chat (set force_refresh=true only after an external edit).`
@@ -23143,7 +23187,7 @@
         '[[PA_UI Filter | screen=scrPartners | limit=10]]',
         '[[PA_LOGIC mc_country | kind=all]]',
         '[[PA_SLICE sym:fnOfferDocHubHtml]]',
-        '[[PA_SLICE ctrl:scrPartners:btnSave_Part | max=10000 | offset=0]]',
+        '[[PA_SLICE ctrl:scrPartners:btnSave_Part | max=12000 | offset=0]]',
         '[[PA_SLICE file:scrOffers:120-185]]',
         '[[PA_IMPACT mc_invoice | dir=in | depth=2 | edges=TOUCHES_TABLE_W]]',
         '[[PA_TRACE scrPartners | depth=2]]',
@@ -25129,7 +25173,10 @@
           items.push({ ok: false, status: d.rolled_back ? 'rolled_back' : (d.status || 'error'), error: em, body: `[LOCAL-EDIT-ERROR] ${lc.raw}\n${em}` });
         } else {
           const bakNote = d.backup_name ? ` (backup: ${d.backup_name})` : '';
-          items.push({ ok: true, status: 'ok', body: `[LOCAL-EDIT-OK] ${d.path}${bakNote}\n${d.result}\n\n${d.diff || ''}`.trim() });
+          const addN = Number.isFinite(Number(d.additions)) ? Number(d.additions) : null;
+          const delN = Number.isFinite(Number(d.deletions)) ? Number(d.deletions) : null;
+          const diffTag = (addN !== null || delN !== null) ? ` (+${addN || 0} -${delN || 0})` : '';
+          items.push({ ok: true, status: 'ok', body: `[LOCAL-EDIT-OK] ${d.path}${diffTag}${bakNote}\n${d.result}\n\n${d.diff || ''}`.trim() });
         }
         continue;
       }
@@ -30330,6 +30377,7 @@
         kind: rKind,
         status: rStatus,
         modelName: rModel,
+        thinkLabel: String(sr.thinkLabel || ''),
         shortLabel: tbShortRoundLabel(rKind, rStatus, rModel),
         reason: String(sr.reason || ''),
         interrupted: Boolean(sr.interrupted || rStatus === 'interrupted' || rStatus === 'retry' || rStatus === 'error'),
@@ -30377,6 +30425,7 @@
         kind: curKind,
         status: curStatus,
         modelName: String(msg.modelName || ''),
+        thinkLabel: String(msg.thinkLabel || ''),
         shortLabel: tbShortRoundLabel(curKind, curStatus, msg.modelName || ''),
         reason: String(msg.interruptedReason || msg.errorMessage || ''),
         interrupted: Boolean(msg.wasInterrupted || msg.errorMessage || curStatus === 'interrupted' || curStatus === 'error'),
@@ -31985,8 +32034,10 @@
         for (const r of vm.rounds) {
           const stCls = `is-${r.status || 'done'}`;
           const stSuffix = r.status === 'live' ? ' · live' : (r.status === 'interrupted' && r.shortLabel !== 'Int.' ? ' · int' : (r.status === 'retry' && r.shortLabel !== 'Retry' ? ' · retry' : (r.status === 'redirect' ? ' · G' : (r.status === 'error' ? ' · err' : ''))));
-          const lbl = `R${r.num} · ${r.shortLabel}${stSuffix}`;
-          const tip = `Round ${r.num}: ${r.modelName || r.shortLabel} (${r.status})${r.reason ? ' — ' + r.reason : ''}`;
+          const thTag = (r.thinkLabel && r.thinkLabel !== 'Def' && r.thinkLabel !== 'Off') ? ` · ${r.thinkLabel}` : '';
+          const lbl = `R${r.num} · ${r.shortLabel}${thTag}${stSuffix}`;
+          const tipThink = r.thinkLabel ? ` · ${r.thinkLabel}` : '';
+          const tip = `Round ${r.num}: ${r.modelName || r.shortLabel}${tipThink} (${r.status})${r.reason ? ' — ' + r.reason : ''}`;
           tabNodes.push(mkRoundTab(r.id, lbl, stCls, ` ${stCls}`, tip));
         }
         roundsRow = h('div', { className: 'zs-tboard-rounds', role: 'tablist', 'aria-label': 'Thought rounds' }, ...tabNodes);
@@ -32091,6 +32142,7 @@
     }
   }
 
+  const planStepsOpenState = new Map();
   const planTimelineOpenState = new Map();
   const planMatchOpenState = new Map();
   const planScrollState = new Map();
@@ -32098,8 +32150,8 @@
   const planTimelineAutoCollapsed = new Set();
   const planThoughtAutoCollapsed = new Set();
   const MAX_PLAN_MATCH_PREVIEW_LINES = 80;
-  const PLAN_FEED_MAX_VISIBLE = 6;
-  let planFeedModeFallback = false;
+  const PLAN_FEED_MAX_VISIBLE = 7;
+  let planFeedModeFallback = true;
 
   function isPlanFeedModeEnabled() {
     const p = Z.db?.store?.prefs;
@@ -32486,15 +32538,22 @@
     const ns = 'http://www.w3.org/2000/svg';
     const svg = document.createElementNS(ns, 'svg');
     svg.setAttribute('viewBox', '0 0 16 16');
-    svg.setAttribute('width', '15');
-    svg.setAttribute('height', '15');
+    svg.setAttribute('width', '14');
+    svg.setAttribute('height', '14');
     svg.setAttribute('fill', 'none');
     svg.setAttribute('aria-hidden', 'true');
     if (kind === 'done') {
+      const c = document.createElementNS(ns, 'circle');
+      c.setAttribute('cx', '8');
+      c.setAttribute('cy', '8');
+      c.setAttribute('r', '5.8');
+      c.setAttribute('stroke', '#8e9196');
+      c.setAttribute('stroke-width', '1.3');
+      svg.appendChild(c);
       const p = document.createElementNS(ns, 'path');
-      p.setAttribute('d', 'M3.2 8.4 6.5 11.7 12.8 4.6');
-      p.setAttribute('stroke', '#6ee7b7');
-      p.setAttribute('stroke-width', '1.85');
+      p.setAttribute('d', 'M5.3 8.1 7.1 9.9 10.8 6.1');
+      p.setAttribute('stroke', '#8e9196');
+      p.setAttribute('stroke-width', '1.45');
       p.setAttribute('stroke-linecap', 'round');
       p.setAttribute('stroke-linejoin', 'round');
       svg.appendChild(p);
@@ -32504,15 +32563,22 @@
       c.setAttribute('cy', '8');
       c.setAttribute('r', '5.8');
       c.setAttribute('stroke', '#8ab4f8');
-      c.setAttribute('stroke-width', '1.7');
-      c.setAttribute('stroke-dasharray', '2.1 2.9');
+      c.setAttribute('stroke-width', '1.6');
+      c.setAttribute('stroke-dasharray', '14 22');
       c.setAttribute('stroke-linecap', 'round');
       svg.appendChild(c);
     } else if (kind === 'skipped') {
+      const c = document.createElementNS(ns, 'circle');
+      c.setAttribute('cx', '8');
+      c.setAttribute('cy', '8');
+      c.setAttribute('r', '5.5');
+      c.setAttribute('stroke', '#6e7681');
+      c.setAttribute('stroke-width', '1.25');
+      svg.appendChild(c);
       const ln = document.createElementNS(ns, 'path');
-      ln.setAttribute('d', 'M4.5 8h7');
-      ln.setAttribute('stroke', '#7c7c7c');
-      ln.setAttribute('stroke-width', '1.6');
+      ln.setAttribute('d', 'M5.2 8h5.6');
+      ln.setAttribute('stroke', '#6e7681');
+      ln.setAttribute('stroke-width', '1.35');
       ln.setAttribute('stroke-linecap', 'round');
       svg.appendChild(ln);
     } else {
@@ -32520,9 +32586,43 @@
       c.setAttribute('cx', '8');
       c.setAttribute('cy', '8');
       c.setAttribute('r', '5.5');
-      c.setAttribute('stroke', '#6e6e6e');
-      c.setAttribute('stroke-width', '1.35');
+      c.setAttribute('stroke', '#6e7681');
+      c.setAttribute('stroke-width', '1.25');
       svg.appendChild(c);
+    }
+    return svg;
+  }
+
+  function makePlanProgressRingSvg(done, total) {
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '0 0 16 16');
+    svg.setAttribute('width', '13');
+    svg.setAttribute('height', '13');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('aria-hidden', 'true');
+    const r = 5.4;
+    const circ = 2 * Math.PI * r;
+    const ratio = total > 0 ? Math.max(0, Math.min(1, done / total)) : 0;
+    const bg = document.createElementNS(ns, 'circle');
+    bg.setAttribute('cx', '8');
+    bg.setAttribute('cy', '8');
+    bg.setAttribute('r', String(r));
+    bg.setAttribute('stroke', 'currentColor');
+    bg.setAttribute('stroke-opacity', '0.28');
+    bg.setAttribute('stroke-width', '1.6');
+    svg.appendChild(bg);
+    if (ratio > 0) {
+      const fg = document.createElementNS(ns, 'circle');
+      fg.setAttribute('cx', '8');
+      fg.setAttribute('cy', '8');
+      fg.setAttribute('r', String(r));
+      fg.setAttribute('stroke', 'currentColor');
+      fg.setAttribute('stroke-width', '1.6');
+      fg.setAttribute('stroke-dasharray', `${(circ * ratio).toFixed(2)} ${circ.toFixed(2)}`);
+      fg.setAttribute('stroke-linecap', 'round');
+      fg.setAttribute('transform', 'rotate(-90 8 8)');
+      svg.appendChild(fg);
     }
     return svg;
   }
@@ -32553,7 +32653,7 @@
     else if (/\.(?:ts|tsx)$/.test(f)) { label = 'TS'; cls = 'is-ts'; }
     else if (/\.(?:yaml|yml)$/.test(f)) { label = 'YAML'; cls = 'is-yaml'; }
     else if (/\.(?:ps1|psm1|psd1)$/.test(f)) { label = 'PS1'; cls = 'is-ps'; }
-    else if (/\.py$/.test(f)) { label = 'PY'; cls = 'is-ps'; }
+    else if (/\.py$/.test(f)) { label = 'PY'; cls = 'is-py'; }
     else if (/\.json$/.test(f)) { label = 'JSON'; cls = 'is-json'; }
     else if (/\.csv$/.test(f)) { label = 'CSV'; cls = 'is-json'; }
     else if (/\.md$/.test(f)) { label = 'MD'; cls = 'is-md'; }
@@ -32689,7 +32789,182 @@
     return wrap;
   }
 
-  function renderPlanTimelineRow(ev, rowKey = '') {
+  function basenamePlanPath(p) {
+    const s = String(p || '').trim();
+    if (!s) return '';
+    const parts = s.replace(/\\/g, '/').split('/').filter(Boolean);
+    return parts.length ? parts[parts.length - 1] : s;
+  }
+
+  function renderPlanJsonHighlighted(obj) {
+    const pre = h('pre', { className: 'zs-plan-json-pre' });
+    let raw = '';
+    try { raw = typeof obj === 'string' ? obj : JSON.stringify(obj, null, 2); }
+    catch (_) { raw = String(obj || ''); }
+    const rx = /("(?:\\.|[^"\\])*")(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g;
+    let last = 0;
+    let m;
+    while ((m = rx.exec(raw)) !== null) {
+      if (m.index > last) pre.appendChild(document.createTextNode(raw.slice(last, m.index)));
+      if (m[1]) {
+        pre.appendChild(h('span', { className: m[2] ? 'zs-jk' : 'zs-js', textContent: m[1] }));
+        if (m[2]) pre.appendChild(document.createTextNode(m[2]));
+      } else if (m[3]) {
+        pre.appendChild(h('span', { className: 'zs-jb', textContent: m[3] }));
+      } else {
+        pre.appendChild(h('span', { className: 'zs-jn', textContent: m[0] }));
+      }
+      last = rx.lastIndex;
+    }
+    if (last < raw.length) pre.appendChild(document.createTextNode(raw.slice(last)));
+    return pre;
+  }
+
+  function buildAntigravityCmdPanel(command, cwd, outputText, isErr = false) {
+    const cwdShort = cwd ? (cwd.length > 26 ? '…\\' + basenamePlanPath(cwd) : cwd) : '';
+    const outClean = String(outputText || '').trim();
+    const cappedOut = outClean.length > 6000 ? outClean.slice(0, 6000) + '\n… (output truncated)' : outClean;
+    const head = h('div', { className: 'zs-plan-cmd-head' + (!cappedOut ? ' is-no-out' : '') },
+      h('span', { className: 'zs-plan-cmd-cwd', textContent: cwdShort ? `${cwdShort} $ ` : '$ ' }),
+      h('span', { className: 'zs-plan-cmd-txt', textContent: String(command || '').trim() })
+    );
+    const box = h('div', { className: 'zs-plan-cmd-box' }, head);
+    if (cappedOut) {
+      box.appendChild(h('div', { className: 'zs-plan-cmd-out' + (isErr ? ' is-err' : ''), textContent: cappedOut }));
+    }
+    return box;
+  }
+
+  function buildAntigravityToolDetailPanel(argsObj, outputText) {
+    const nodes = [];
+    if (argsObj && typeof argsObj === 'object' && Object.keys(argsObj).length > 0) {
+      const copyBtn = h('button', {
+        type: 'button',
+        className: 'zs-plan-json-copy',
+        textContent: 'Copy',
+        onClick: (e) => {
+          e.stopPropagation();
+          try {
+            navigator.clipboard?.writeText?.(JSON.stringify(argsObj, null, 2));
+            copyBtn.textContent = 'Copied';
+            setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1200);
+          } catch (_) {}
+        },
+      });
+      nodes.push(
+        h('div', { className: 'zs-plan-tool-lbl', textContent: 'Tool arguments' }),
+        h('div', { className: 'zs-plan-json-box' },
+          h('div', { className: 'zs-plan-json-bar' }, h('span', { textContent: 'json' }), copyBtn),
+          renderPlanJsonHighlighted(argsObj)
+        )
+      );
+    }
+    const outStr = String(outputText || '').trim();
+    if (outStr) {
+      const capped = outStr.length > 5000 ? outStr.slice(0, 5000) + '\n… (truncated)' : outStr;
+      nodes.push(
+        h('div', { className: 'zs-plan-tool-lbl', textContent: 'Tool Output' }),
+        h('div', { className: 'zs-plan-tool-out', textContent: capped })
+      );
+    }
+    return nodes;
+  }
+
+  function buildAntigravityDiffPanel(diffText) {
+    const lines = String(diffText || '').split(/\r?\n/).slice(0, 140);
+    const box = h('div', { className: 'zs-plan-diff-box' });
+    for (const ln of lines) {
+      let cls = 'zs-plan-diff-line';
+      if (/^\+(?!\+\+)/.test(ln)) cls += ' is-add';
+      else if (/^-(?!--)/.test(ln)) cls += ' is-del';
+      else if (/^@@/.test(ln)) cls += ' is-hunk';
+      box.appendChild(h('div', { className: cls, textContent: ln || ' ' }));
+    }
+    return box;
+  }
+
+  function wrapAntigravityExpandableRow(rowEl, panelNodes, rowKey, defaultOpen = false) {
+    if (!rowEl || !panelNodes || !panelNodes.length) return rowEl;
+    const isOpen = (rowKey && planMatchOpenState.has(rowKey))
+      ? planMatchOpenState.get(rowKey)
+      : Boolean(defaultOpen);
+    const btn = h('button', {
+      type: 'button',
+      className: rowEl.className + ' is-expandable',
+      'aria-expanded': isOpen ? 'true' : 'false',
+    });
+    if (rowEl.title) btn.title = rowEl.title;
+    while (rowEl.firstChild) btn.appendChild(rowEl.firstChild);
+    btn.appendChild(h('span', { className: 'zs-plan-tl-exp-chev', 'aria-hidden': 'true' }, makePlanChevronSvg('right')));
+    const panel = h('div', {
+      className: 'zs-plan-tl-panel',
+      onClick: (e) => e.stopPropagation(),
+    }, ...panelNodes);
+    const wrap = h('div', { className: 'zs-plan-tl-item' + (isOpen ? ' is-open' : '') }, btn, panel);
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const nextOpen = !wrap.classList.contains('is-open');
+      wrap.classList.toggle('is-open', nextOpen);
+      btn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+      if (rowKey) planMatchOpenState.set(rowKey, nextOpen);
+    });
+    return wrap;
+  }
+
+  function summarizeWorklogActivities(events, hasThought, isEffLive, isLiveTools, liveToolExec) {
+    const explored = new Set();
+    let ranCmd = false;
+    let edited = false;
+    let searched = false;
+    for (const ev of (Array.isArray(events) ? events : [])) {
+      if (!ev) continue;
+      if (ev.kind === 'thought' || ev.kind === 'interrupted') continue;
+      if (ev.kind === 'learn-batch') { searched = true; continue; }
+      const v = String(ev.verb || '').toLowerCase();
+      if (v === 'ran cmd' || v === 'cmd error' || v === 'cmd blocked') ranCmd = true;
+      else if (v === 'edited' || v === 'created' || v === 'edit error') edited = true;
+      else if (v === 'read' || v === 'outlined' || v === 'listed' || v === 'pa slice' || v === 'cache hit' || v === 'pa cache hit') explored.add('files');
+      else if (v === 'searched' || v === 'found' || v.startsWith('pa ') || v.startsWith('learn ')) searched = true;
+      else explored.add('tools');
+    }
+    if (isLiveTools && liveToolExec?.calls?.length) {
+      for (const c of liveToolExec.calls) {
+        const n = String(c.name || '').toLowerCase();
+        if (n.includes('cmd') || n.includes('run')) ranCmd = true;
+        else if (n.includes('edit') || n.includes('write')) edited = true;
+        else if (n.includes('read') || n.includes('list') || n.includes('outline') || n.includes('slice')) explored.add('files');
+        else searched = true;
+      }
+    }
+    const parts = [];
+    if (explored.has('files') || searched) parts.push('Explored files');
+    if (ranCmd) parts.push('ran commands');
+    if (edited) parts.push('edited files');
+    if (!parts.length && explored.has('tools')) parts.push('Ran tools');
+    if (parts.length) {
+      const joined = parts.join(', ');
+      return joined.charAt(0).toUpperCase() + joined.slice(1);
+    }
+    if (isEffLive) return hasThought ? 'Thinking...' : 'Working...';
+    if (hasThought) return 'Thought process';
+    return 'Activity log';
+  }
+
+  function renderPlanTimelineRow(ev, rowKey = '', opts = null) {
+    const autoOpenLive = Boolean(opts && opts.autoOpenLive);
+    if (ev.kind === 'thought') {
+      const label = ev.durationMs > 0
+        ? `Thought for ${formatPlanDuration(ev.durationMs)}`
+        : (ev.thoughtTok > 0 ? `Thought · ${ev.thoughtTok.toLocaleString()} tok` : 'Thought');
+      const rowEl = h('div', { className: 'zs-plan-tl-row is-thought' },
+        h('span', { className: 'zs-plan-tl-verb', textContent: label })
+      );
+      if ((ev.text || '').trim()) {
+        const cap = ev.text.length > 6000 ? ev.text.slice(0, 6000) + '\n…' : ev.text;
+        return wrapAntigravityExpandableRow(rowEl, [h('div', { className: 'zs-plan-thought-box', textContent: cap })], rowKey, false);
+      }
+      return rowEl;
+    }
     if (ev.kind === 'interrupted') {
       const detailParts = [];
       if (ev.thoughtTok > 0) detailParts.push(`${ev.thoughtTok.toLocaleString()} tok`);
@@ -32715,6 +32990,40 @@
     const vLow = String(ev.verb || 'tool').toLowerCase();
     const target = String(ev.target || '').trim();
     const detail = String(ev.detail || '').trim();
+    const body = String(ev.body || '').trim();
+
+    if (vLow === 'ran cmd' || vLow === 'cmd error' || vLow === 'cmd blocked') {
+      const shortCmd = target.length > 74 ? target.slice(0, 72) + '…' : target;
+      const cleanOut = body.replace(/^STDOUT:\s*\n?/i, '').replace(/\nSTDERR:\s*\n/i, '\n--- STDERR ---\n').trim();
+      const rowEl = h('div', { className: 'zs-plan-tl-row' + (ev.isErr ? ' is-err' : ''), title: target },
+        h('span', { className: 'zs-plan-tl-verb', textContent: 'Ran' }),
+        h('span', { className: 'zs-plan-tl-target', textContent: shortCmd || 'command' })
+      );
+      const panel = [buildAntigravityCmdPanel(target, '', cleanOut || detail, ev.isErr)];
+      return wrapAntigravityExpandableRow(rowEl, panel, rowKey, autoOpenLive);
+    }
+
+    if (vLow === 'edited' || vLow === 'created') {
+      const baseName = basenamePlanPath(target);
+      const badge = makePlanFileBadge(baseName);
+      const dm = detail.match(/\+(\d+)\s+-(\d+)/);
+      const statsEl = dm
+        ? h('span', { className: 'zs-plan-diff-stats' },
+            h('span', { className: 'zs-plan-diff-add', textContent: `+${dm[1]}` }),
+            h('span', { className: 'zs-plan-diff-del', textContent: `-${dm[2]}` })
+          )
+        : null;
+      const rowEl = h('div', { className: 'zs-plan-tl-row', title: target },
+        h('span', { className: 'zs-plan-tl-verb', textContent: vLow === 'created' ? 'Created' : 'Edited' }),
+        badge,
+        h('span', { className: 'zs-plan-tl-target', textContent: baseName || target }),
+        statsEl
+      );
+      if (body) {
+        return wrapAntigravityExpandableRow(rowEl, [buildAntigravityDiffPanel(body)], rowKey, autoOpenLive);
+      }
+      return rowEl;
+    }
 
     if (vLow === 'pa offline') {
       return h('div', { className: 'zs-plan-tl-row is-interrupted', title: `${target} ${detail}`.trim() },
@@ -32724,37 +33033,49 @@
       );
     }
     if (ev.isErr) {
-      return h('div', { className: 'zs-plan-tl-row is-err', title: target || detail },
+      const rowEl = h('div', { className: 'zs-plan-tl-row is-err', title: target || detail },
         h('span', { className: 'zs-plan-tl-pill is-err', textContent: 'Error' }),
         target ? h('span', { className: 'zs-plan-tl-target', textContent: target, title: target }) : null,
         detail ? h('span', { className: 'zs-plan-tl-detail', textContent: detail }) : null
       );
+      if (body) {
+        return wrapAntigravityExpandableRow(rowEl, buildAntigravityToolDetailPanel(null, body), rowKey, autoOpenLive);
+      }
+      return rowEl;
     }
     if (vLow === 'pa slice') {
-      const badge = makePlanFileBadge(target);
-      return h('div', { className: 'zs-plan-tl-row', title: `${target} ${detail}`.trim() },
-        h('span', { className: 'zs-plan-tl-verb', textContent: 'PA Slice' }),
+      const baseName = basenamePlanPath(target);
+      const badge = makePlanFileBadge(baseName);
+      const rowEl = h('div', { className: 'zs-plan-tl-row', title: `${target} ${detail}`.trim() },
+        h('span', { className: 'zs-plan-tl-verb', textContent: 'Analyzed' }),
         badge,
-        h('span', { className: 'zs-plan-tl-target', textContent: target }),
+        h('span', { className: 'zs-plan-tl-target', textContent: baseName || target }),
         detail ? h('span', { className: 'zs-plan-tl-detail', textContent: detail }) : null
       );
+      if (body) {
+        return wrapAntigravityExpandableRow(rowEl, buildAntigravityToolDetailPanel({ target, ...(detail ? { detail } : {}) }, body), rowKey, false);
+      }
+      return rowEl;
     }
     if (vLow === 'pa ui' || vLow === 'pa logic' || vLow === 'pa impact' || vLow === 'pa trace') {
       const rowEl = h('div', { className: 'zs-plan-tl-row', title: `${target} ${detail}`.trim() },
-        h('span', { className: 'zs-plan-tl-verb', textContent: String(ev.verb) }),
-        target ? h('span', { className: 'zs-plan-tl-target', textContent: target }) : null,
-        detail ? h('span', { className: 'zs-plan-tl-detail', textContent: detail }) : null
+        h('span', { className: 'zs-plan-tl-verb', textContent: `${String(ev.verb)} · pa-codegraph` }),
+        target ? h('span', { className: 'zs-plan-tl-target', textContent: target }) : null
       );
+      if (body) {
+        return wrapAntigravityExpandableRow(rowEl, buildAntigravityToolDetailPanel({ query: target, ...(detail ? { info: detail } : {}) }, body), rowKey, autoOpenLive);
+      }
       return wrapPlanRowWithMatches(rowEl, ev, rowKey);
     }
     if (vLow === 'read') {
-      const badge = makePlanFileBadge(target);
+      const baseName = basenamePlanPath(target);
+      const badge = makePlanFileBadge(baseName);
       const lm = detail.match(/L(\d+(?:\s*-\s*\d+)?)/i);
       const lineTag = lm ? `#L${lm[1].replace(/\s+/g, '')}` : detail.replace(/\s+of\s+\d+$/i, '').trim();
       return h('div', { className: 'zs-plan-tl-row', title: `${target} ${detail}`.trim() },
         h('span', { className: 'zs-plan-tl-verb', textContent: 'Analyzed' }),
         badge,
-        h('span', { className: 'zs-plan-tl-target', textContent: target }),
+        h('span', { className: 'zs-plan-tl-target', textContent: baseName || target }),
         lineTag ? h('span', { className: 'zs-plan-tl-detail', textContent: lineTag }) : null
       );
     }
@@ -32766,19 +33087,23 @@
       const hitTxt = hm ? `(${hm[1]} ${hm[1] === '1' ? 'hit' : 'hits'})` : detail.replace(/\s+of\s+\d+\s*lines?/i, '').trim();
       const badge = file ? makePlanFileBadge(file) : null;
       const rowEl = h('div', { className: 'zs-plan-tl-row', title: `${target} ${detail}`.trim() },
-        h('span', { className: 'zs-plan-tl-verb', textContent: 'Ran' }),
-        h('span', { className: 'zs-plan-tl-target is-mono', textContent: `grep ${query}` }),
+        h('span', { className: 'zs-plan-tl-verb', textContent: 'Ran search' }),
+        h('span', { className: 'zs-plan-tl-target', textContent: file ? `${query} in ${basenamePlanPath(file)}` : query }),
         hitTxt ? h('span', { className: 'zs-plan-tl-detail', textContent: hitTxt }) : null,
         badge
       );
+      if (body) {
+        return wrapAntigravityExpandableRow(rowEl, buildAntigravityToolDetailPanel({ query, ...(file ? { file } : {}) }, body), rowKey, autoOpenLive);
+      }
       return wrapPlanRowWithMatches(rowEl, ev, rowKey);
     }
-    if (vLow === 'outlined') {
-      const badge = makePlanFileBadge(target);
+    if (vLow === 'outlined' || vLow === 'listed') {
+      const baseName = basenamePlanPath(target);
+      const badge = makePlanFileBadge(baseName);
       return h('div', { className: 'zs-plan-tl-row', title: `${target} ${detail}`.trim() },
-        h('span', { className: 'zs-plan-tl-verb', textContent: 'Outlined' }),
+        h('span', { className: 'zs-plan-tl-verb', textContent: vLow === 'listed' ? 'Listed' : 'Analyzed' }),
         badge,
-        h('span', { className: 'zs-plan-tl-target', textContent: target }),
+        h('span', { className: 'zs-plan-tl-target', textContent: baseName || target }),
         detail ? h('span', { className: 'zs-plan-tl-detail', textContent: detail }) : null
       );
     }
@@ -32788,6 +33113,9 @@
         h('span', { className: 'zs-plan-tl-target', textContent: target }),
         detail ? h('span', { className: 'zs-plan-tl-detail', textContent: detail }) : null
       );
+      if (body) {
+        return wrapAntigravityExpandableRow(rowEl, buildAntigravityToolDetailPanel({ query: target }, body), rowKey, autoOpenLive);
+      }
       return wrapPlanRowWithMatches(rowEl, ev, rowKey);
     }
     if (vLow === 'learn fetch') {
@@ -32795,17 +33123,18 @@
       const slug = fm ? shortenLearnUrl(fm[1]) : shortenLearnUrl(target);
       const tok = fm && fm[2] ? fm[2] : '';
       return h('div', { className: 'zs-plan-tl-row', title: target },
-        h('span', { className: 'zs-plan-tl-pill', textContent: 'Cache Hit' }),
+        h('span', { className: 'zs-plan-tl-verb', textContent: 'Fetched' }),
         h('span', { className: 'zs-plan-tl-target', textContent: slug }),
         tok ? h('span', { className: 'zs-plan-tl-detail is-good', textContent: `· ${tok}` }) : null
       );
     }
     if (ev.isCacheHit || vLow === 'cache hit') {
-      const badge = makePlanFileBadge(target);
+      const baseName = basenamePlanPath(target);
+      const badge = makePlanFileBadge(baseName);
       return h('div', { className: 'zs-plan-tl-row', title: `${target} ${detail}`.trim() },
         h('span', { className: 'zs-plan-tl-pill', textContent: 'Cache Hit' }),
         badge,
-        target ? h('span', { className: 'zs-plan-tl-target', textContent: target }) : null,
+        target ? h('span', { className: 'zs-plan-tl-target', textContent: baseName || target }) : null,
         detail ? h('span', { className: 'zs-plan-tl-detail is-good', textContent: `· ${detail}` }) : null
       );
     }
@@ -32819,17 +33148,27 @@
         noteDetail ? h('span', { className: 'zs-plan-tl-detail', textContent: noteDetail }) : null
       );
     }
-    return h('div', { className: 'zs-plan-tl-row', title: `${target} ${detail}`.trim() },
+    const rowEl = h('div', { className: 'zs-plan-tl-row', title: `${target} ${detail}`.trim() },
       h('span', { className: 'zs-plan-tl-verb', textContent: String(ev.verb || 'Tool') }),
       target ? h('span', { className: 'zs-plan-tl-target', textContent: target }) : null,
       detail ? h('span', { className: 'zs-plan-tl-detail', textContent: detail }) : null
     );
+    if (body) {
+      return wrapAntigravityExpandableRow(rowEl, buildAntigravityToolDetailPanel(target ? { target, ...(detail ? { detail } : {}) } : null, body), rowKey, autoOpenLive);
+    }
+    return rowEl;
   }
 
   function formatPlanDuration(ms) {
     const val = Number(ms) || 0;
     if (val <= 0) return '';
-    if (val >= 1000) return `${(val / 1000).toFixed(val >= 10000 ? 1 : 1)}s`;
+    const sec = Math.round(val / 1000);
+    if (sec >= 60) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return (m >= 2 || s === 0) ? `${m}m` : `${m}m ${s}s`;
+    }
+    if (val >= 1000) return `${sec}s`;
     return `${Math.round(val)}ms`;
   }
 
@@ -32948,8 +33287,17 @@
         }
       } else {
         rounds++;
-        totalMs += Number(it.callMsg?.durationMs) || 0;
+        const cmDur = Number(it.callMsg?.durationMs) || 0;
+        totalMs += cmDur;
         cachedTok += Number(it.callMsg?.cachedContentTokenCount) || 0;
+        if (it.callMsg && (it.callMsg.thought || '').trim()) {
+          timelineEvents.push({
+            kind: 'thought',
+            text: String(it.callMsg.thought || '').trim(),
+            durationMs: cmDur,
+            thoughtTok: Number(it.callMsg.thoughtTokenCount) || 0,
+          });
+        }
         if (parseSteps && it.resultMsg?.text) {
           const parsed = parseSteps(it.resultMsg.text);
           for (const st of parsed) {
@@ -32998,7 +33346,14 @@
 
   function buildExecutionPlanCardEl(msg, messages, parsedPlan) {
     if (!msg || msg.role !== 'model') return null;
-    if (Z.db?.store?.prefs?.executionPlanEnabled === false) return null;
+    const prefs = Z.db?.store?.prefs || {};
+    const isConvMode = Boolean(prefs.conversationMode);
+    if (isConvMode) {
+      if (prefs.convShowTyping === false) return null;
+    } else {
+      if (prefs.executionPlanEnabled === false) return null;
+    }
+
     const isEffLive = isEffectivelyStreamingModelMsg(msg, messages);
     const isSupersededStale = Boolean(msg.isStreaming && !isEffLive);
     const isCurInterrupted = isInterruptedModelMsg(msg) || isSupersededStale;
@@ -33014,145 +33369,115 @@
     const isLiveTools = Boolean(liveToolExec && liveToolExec.active && isEffLive && !isCurInterrupted);
     const isOrchGatherLive = Boolean(isOrchGatherMsg && isEffLive && !isCurInterrupted);
     const isOrchReGatherLive = Boolean(isOrchGatherLive && msg.orchSubKind === 're_gather');
-    const isLiveThinking = Boolean(isEffLive && !isCurInterrupted && !isLiveTools && (msg.thought || '').trim());
-    const isThinkingOnly = Boolean(isLiveThinking && !effectivePlan.hasPlan);
-    const isOrchStatusOnly = Boolean(isOrchGatherLive && !effectivePlan.hasPlan && !isThinkingOnly);
+    const hasFinalThought = Boolean((msg.thought || '').trim());
+    const isLiveThinking = Boolean(isEffLive && !isCurInterrupted && !isLiveTools && hasFinalThought);
     const liveThoughtHeading = isLiveThinking ? extractLatestThoughtHeading(msg.thought) : '';
-    const hasTimeline = Boolean(toolInfo.timelineEvents.length || msg.thought || effectivePlan.focus || isEffLive || isCurInterrupted || isLiveTools);
-    if (!effectivePlan.hasPlan && toolInfo.rounds === 0 && resumedCount === 0 && !isLiveThinking && !isLiveTools && !showOrchGatherPlan) return null;
+
+    const hasAnyActivity = Boolean(
+      effectivePlan.hasPlan ||
+      toolInfo.rounds > 0 ||
+      toolInfo.timelineEvents.length > 0 ||
+      resumedCount > 0 ||
+      hasFinalThought ||
+      isLiveTools ||
+      showOrchGatherPlan
+    );
+    // In live streaming (including Chat Mode), render minimal "Working..." even before first thought/tool arrives.
+    // Once finished with no plan/tools/thoughts, hide cleanly.
+    if (!hasAnyActivity && !isEffLive) return null;
 
     const msgKey = msg.id || 'plan';
-    const isLatestModel = isLatestModelMsg(msg, messages);
+    const hasSteps = effectivePlan.steps.length > 0;
     if (isEffLive) {
       planCardStreamingSeen.add(msgKey);
       planTimelineAutoCollapsed.delete(msgKey);
       planThoughtAutoCollapsed.delete(msgKey);
-    } else if (isCleanDone && effectivePlan.hasPlan && !planTimelineAutoCollapsed.has(msgKey)) {
+    } else if (isCleanDone && !planTimelineAutoCollapsed.has(msgKey)) {
       planTimelineAutoCollapsed.add(msgKey);
+      planStepsOpenState.set(msgKey, false);
       planTimelineOpenState.set(msgKey, false);
     }
-    const isFeedMode = isPlanFeedModeEnabled();
-    const isStickyLive = Boolean(isEffLive);
-    const isCardOpen = planCardOpenState.has(msgKey)
-      ? planCardOpenState.get(msgKey)
-      : Boolean(isEffLive || (isLatestModel && !isSupersededStale) || isCurInterrupted || msg.promptFeedback);
+
+    const isStepsOpen = planStepsOpenState.has(msgKey)
+      ? planStepsOpenState.get(msgKey)
+      : Boolean(hasSteps && (isEffLive || isCurInterrupted));
     const isTlOpen = planTimelineOpenState.has(msgKey)
       ? planTimelineOpenState.get(msgKey)
-      : Boolean(isEffLive || isCurInterrupted || (!effectivePlan.hasPlan && (toolInfo.rounds > 0 || resumedCount > 0)));
+      : Boolean(isEffLive || isCurInterrupted);
+    const isStickyLive = Boolean(isEffLive && !isConvMode);
 
     const totalMs = (Number(msg.durationMs) || 0) + toolInfo.totalMs;
     const liveStartTs = isLiveTools
       ? Number(liveToolExec.startedAt || Date.now())
-      : ((isEffLive && totalMs <= 0 && Number.isFinite(Number(msg.timestamp)) && Number(msg.timestamp) > 0)
+      : ((isEffLive && Number.isFinite(Number(msg.timestamp)) && Number(msg.timestamp) > 0)
           ? Number(msg.timestamp)
-          : 0);
-    const elapsedStr = isLiveTools
+          : (isEffLive ? Date.now() : 0));
+    const elapsedStr = liveStartTs
       ? formatPlanDuration(Math.max(0, Date.now() - liveStartTs))
-      : (totalMs > 0
-          ? formatPlanDuration(totalMs)
-          : (liveStartTs ? formatPlanDuration(Date.now() - liveStartTs) : ''));
+      : (totalMs > 0 ? formatPlanDuration(totalMs) : '');
     if (liveStartTs) ensureThinkingTimerTicker();
-    const cachedStr = formatPlanCachedTok(toolInfo.cachedTok);
-    const roundsStr = isLiveTools
-      ? `Round ${liveToolExec.round}/${liveToolExec.maxRounds}`
-      : (toolInfo.rounds > 0
-          ? `${toolInfo.rounds} ${toolInfo.rounds === 1 ? 'round' : 'rounds'}`
-          : (resumedCount > 0 ? `${resumedCount + 1} attempts` : (isOrchGatherLive ? 'Round 1' : 'Single turn')));
-    const liveThoughtTokStr = (isThinkingOnly && Number(msg.thoughtTokenCount) > 0)
-      ? `${Number(msg.thoughtTokenCount).toLocaleString()} tok`
-      : '';
 
     const skippedCount = effectivePlan.steps.filter(s => s.status === 'skipped').length;
     const settledCount = effectivePlan.completedCount + skippedCount;
-    const pct = effectivePlan.totalCount > 0
-      ? Math.round((settledCount / effectivePlan.totalCount) * 100)
-      : (isCurInterrupted ? 50 : (isEffLive ? 35 : 100));
-    const allDone = effectivePlan.totalCount > 0 && settledCount >= effectivePlan.totalCount && !isEffLive && !isCurInterrupted;
-    const donePillText = skippedCount > 0
-      ? `${effectivePlan.completedCount} / ${effectivePlan.totalCount} done (${skippedCount} skipped)`
-      : `${effectivePlan.completedCount} / ${effectivePlan.totalCount} done`;
 
     const card = h('div', {
       className: 'zs-plan-card'
-        + (isCardOpen ? ' is-open' : '')
+        + (isStepsOpen ? ' is-steps-open' : '')
         + (isStickyLive ? ' is-sticky-live' : '')
-        + (isFeedMode ? ' is-feed-mode' : '')
+        + (isEffLive ? ' is-live-feed' : '')
         + (isCurInterrupted ? ' is-interrupted' : ''),
       'data-zs-plan-for': msgKey,
     });
 
-    const kpis = h('span', { className: 'zs-plan-kpis' },
-      effectivePlan.totalCount > 0
-        ? h('span', {
-            className: 'zs-plan-pill ' + (allDone ? 'is-done' : (isCurInterrupted ? 'is-warn' : (isEffLive ? 'is-active' : ''))),
-            textContent: donePillText,
-          })
-        : (isLiveTools
-            ? h('span', { className: 'zs-plan-pill is-active', textContent: liveToolExec.calls.length === 1 ? `Running ${liveToolExec.primaryTag}...` : `Running ${liveToolExec.calls.length} tools...` })
-            : (isOrchGatherLive
-                ? h('span', { className: 'zs-plan-pill is-active', textContent: isOrchReGatherLive ? 'Re-gathering...' : 'Triaging...' })
-                : (isThinkingOnly ? h('span', { className: 'zs-plan-pill is-active', textContent: 'Thinking...' }) : null))),
-      isCurInterrupted
-        ? h('span', { className: 'zs-plan-pill is-warn', textContent: 'Interrupted' })
-        : (resumedCount > 0
-            ? h('span', {
-                className: 'zs-plan-pill is-warn',
-                textContent: resumedCount > 1 ? `Resumed (${resumedCount + 1}x)` : 'Resumed',
-                title: `Continued after ${resumedCount} interrupted ${resumedCount === 1 ? 'attempt' : 'attempts'}`,
-              })
-            : null),
-      elapsedStr ? h('span', {
-        className: 'zs-plan-pill' + (liveStartTs ? ' zs-plan-live-timer' : ''),
-        textContent: elapsedStr,
-        ...(liveStartTs ? { 'data-start-ts': String(liveStartTs) } : {}),
-      }) : null,
-      liveThoughtTokStr ? h('span', { className: 'zs-plan-pill', textContent: liveThoughtTokStr }) : null,
-      h('span', { className: 'zs-plan-pill', textContent: roundsStr }),
-      cachedStr ? h('span', { className: 'zs-plan-pill is-cache', textContent: cachedStr }) : null
-    );
+    // 1. Top status row: "Worked for 6m ⌄  ○ 5/5 steps" (or "Working · 12s ⌄")
+    const topLabelSpan = isEffLive
+      ? (liveStartTs
+          ? h('span', { className: 'zs-plan-top-lbl' },
+              'Working · ',
+              h('span', { className: 'zs-plan-live-timer', 'data-start-ts': String(liveStartTs), textContent: elapsedStr || '0s' })
+            )
+          : h('span', { className: 'zs-plan-top-lbl', textContent: 'Working...' }))
+      : (isCurInterrupted
+          ? h('span', { className: 'zs-plan-top-lbl', textContent: elapsedStr ? `Stopped after ${elapsedStr}` : 'Stopped' })
+          : h('span', { className: 'zs-plan-top-lbl', textContent: elapsedStr ? `Worked for ${elapsedStr}` : 'Worked' }));
 
-    const headBtn = h('button', {
-      type: 'button',
-      className: 'zs-plan-head',
-      onClick: (e) => {
-        e.stopPropagation();
-        const nextOpen = !card.classList.contains('is-open');
-        card.classList.toggle('is-open', nextOpen);
-        planCardOpenState.set(msgKey, nextOpen);
-      },
-    },
-      h('span', { className: 'zs-plan-title', textContent: 'Execution Plan' }),
-      kpis,
-      h('span', { className: 'zs-plan-chev', 'aria-hidden': 'true' }, makePlanChevronSvg('down'))
-    );
-    const feedToggleBtn = h('button', {
-      type: 'button',
-      className: 'zs-plan-feed-btn' + (isFeedMode ? ' is-active' : ''),
-      textContent: isFeedMode ? 'Fade ON' : 'Fade',
-      title: isFeedMode ? 'Switch back to classic timeline view' : 'Switch to Antigravity-style fading feed view (latest steps)',
-      'aria-pressed': isFeedMode ? 'true' : 'false',
-      onClick: (e) => {
-        e.stopPropagation();
-        const nextMode = !isPlanFeedModeEnabled();
-        setPlanFeedModeEnabled(nextMode);
-        const turnEl = card.closest('.zs-turn');
-        if (turnEl) {
-          syncExecutionPlanOnTurn(turnEl, msg, Z.db?.getActiveMessages?.() || messages || [], parsedPlan);
-        }
-      },
-    });
-    const headBar = h('div', { className: 'zs-plan-head-bar' }, headBtn, feedToggleBtn);
-
-    const progBar = h('div', { className: 'zs-plan-progress' },
-      h('div', {
-        className: 'zs-plan-progress-fill' + (isCurInterrupted ? ' is-warn' : (allDone ? ' is-complete' : ((isThinkingOnly || isOrchStatusOnly) ? ' is-thinking' : ''))),
-        style: `width:${Math.max(0, Math.min(100, pct))}%;`,
-      })
-    );
+    const stepsBadge = hasSteps
+      ? h('span', { className: 'zs-plan-top-steps' },
+          h('span', { className: 'zs-plan-ring' }, makePlanProgressRingSvg(settledCount, effectivePlan.totalCount)),
+          h('span', { textContent: `${settledCount}/${effectivePlan.totalCount} steps` })
+        )
+      : null;
 
     const bodyEl = h('div', { className: 'zs-plan-body' });
-    if (effectivePlan.steps.length) {
-      const stepsEl = h('div', { className: 'zs-plan-steps' },
+
+    const topBtn = h('button', {
+      type: 'button',
+      className: 'zs-plan-top' + (isEffLive ? ' is-live' : '') + (isCurInterrupted ? ' is-warn' : ''),
+      onClick: (e) => {
+        e.stopPropagation();
+        if (hasSteps) {
+          const nextSteps = !card.classList.contains('is-steps-open');
+          card.classList.toggle('is-steps-open', nextSteps);
+          planStepsOpenState.set(msgKey, nextSteps);
+        } else {
+          const tlEl = card.querySelector('.zs-plan-timeline');
+          if (tlEl) {
+            const nextTl = !tlEl.classList.contains('is-open');
+            tlEl.classList.toggle('is-open', nextTl);
+            planTimelineOpenState.set(msgKey, nextTl);
+          }
+        }
+      },
+    },
+      topLabelSpan,
+      (hasSteps || hasAnyActivity) ? h('span', { className: 'zs-plan-top-chev', 'aria-hidden': 'true' }, makePlanChevronSvg('right')) : null,
+      stepsBadge
+    );
+    card.appendChild(topBtn);
+
+    // 2. Steps box — ONLY shown if an actual plan exists (NO "Execution Plan" header!)
+    if (hasSteps) {
+      const stepsBox = h('div', { className: 'zs-plan-steps-box' },
         ...effectivePlan.steps.map((st) => {
           const cls = st.status === 'done' ? 'is-done' : (st.status === 'skipped' ? 'is-skipped' : (st.status === 'in_progress' ? 'is-in-progress' : 'is-pending'));
           return h('div', { className: `zs-plan-step ${cls}` },
@@ -33161,106 +33486,107 @@
           );
         })
       );
-      bodyEl.appendChild(stepsEl);
+      bodyEl.appendChild(stepsBox);
     }
 
-    if (hasTimeline) {
-      const activeStep = effectivePlan.steps.find(s => s.status === 'in_progress');
-      const compactEvents = compactPlanTimelineEvents(toolInfo.timelineEvents);
-      const tlCount = compactEvents.length;
-      const focusLabel = effectivePlan.focus
-        || (isEffLive && activeStep ? activeStep.title : '')
-        || liveThoughtHeading
-        || (isOrchGatherLive ? (isOrchReGatherLive ? 'Orchestrator re-gathering...' : 'Orchestrator triaging...') : '')
-        || (isThinkingOnly ? 'Thinking...' : '')
-        || (resumedCount > 0 ? `Resumed after ${resumedCount} interrupted ${resumedCount === 1 ? 'attempt' : 'attempts'}` : '')
-        || (toolInfo.rounds > 0 ? `Activity timeline · ${tlCount || toolInfo.rounds} step${(tlCount || toolInfo.rounds) === 1 ? '' : 's'}` : 'Activity timeline');
+    // 3. Activity summary & collapsible worklog list
+    const compactEvents = compactPlanTimelineEvents(toolInfo.timelineEvents);
+    const tlRows = [];
+    const showFeedSlice = isEffLive && compactEvents.length > PLAN_FEED_MAX_VISIBLE;
+    const visibleEvents = showFeedSlice ? compactEvents.slice(-PLAN_FEED_MAX_VISIBLE) : compactEvents;
+    const hiddenCount = showFeedSlice ? (compactEvents.length - visibleEvents.length) : 0;
+    if (hiddenCount > 0) {
+      tlRows.push(h('div', { className: 'zs-plan-feed-more', textContent: `… ${hiddenCount} earlier step${hiddenCount === 1 ? '' : 's'}` }));
+    }
 
-      const tlRows = [];
-      if (isFeedMode) {
-        const visibleEvents = compactEvents.length > PLAN_FEED_MAX_VISIBLE
-          ? compactEvents.slice(-PLAN_FEED_MAX_VISIBLE)
-          : compactEvents;
-        const hiddenCount = Math.max(0, compactEvents.length - visibleEvents.length);
-        if (hiddenCount > 0) {
-          tlRows.push(h('div', { className: 'zs-plan-feed-more', textContent: `… ${hiddenCount} earlier step${hiddenCount === 1 ? '' : 's'} hidden` }));
-        }
-        visibleEvents.forEach((ev, evIdx) => {
-          const isLatestStructured = evIdx === visibleEvents.length - 1 && (ev.body || '').trim().length > 0;
-          if (isLatestStructured) {
-            tlRows.push(renderPlanFeedCardEl(ev));
-          } else {
-            tlRows.push(renderPlanTimelineRow(ev, `${msgKey}:feed:${hiddenCount + evIdx}:${ev.verb || ev.kind || ''}:${ev.target || ''}`));
-          }
-        });
-      } else {
-        for (let evIdx = 0; evIdx < compactEvents.length; evIdx++) {
-          const ev = compactEvents[evIdx];
-          tlRows.push(renderPlanTimelineRow(ev, `${msgKey}:${evIdx}:${ev.verb || ev.kind || ''}:${ev.target || ''}`));
-        }
-      }
+    for (let evIdx = 0; evIdx < visibleEvents.length; evIdx++) {
+      const ev = visibleEvents[evIdx];
+      const absIdx = hiddenCount + evIdx;
+      const isNewestCompleted = isEffLive && !isLiveTools && evIdx === visibleEvents.length - 1;
+      const rowKey = `${msgKey}:${absIdx}:${ev.verb || ev.kind || ''}:${ev.target || ''}`;
+      tlRows.push(renderPlanTimelineRow(ev, rowKey, { autoOpenLive: isNewestCompleted }));
+    }
 
-      if (msg.thought) {
-        const thLabel = isLiveThinking
-          ? (msg.thoughtTokenCount ? `Thinking · ${Number(msg.thoughtTokenCount).toLocaleString()} tok` : 'Thinking')
-          : (msg.durationMs
-              ? `Thought for ${formatPlanDuration(msg.durationMs)}`
-              : (msg.thoughtTokenCount ? `Thought · ${Number(msg.thoughtTokenCount).toLocaleString()} tok` : 'Thought'));
-        tlRows.push(h('div', { className: 'zs-plan-tl-row is-thought' },
-          h('span', { className: 'zs-plan-tl-verb', textContent: thLabel }),
-          h('span', { className: 'zs-plan-tl-arrow', 'aria-hidden': 'true' }, makePlanChevronSvg('right'))
-        ));
-      }
-      if (isCurInterrupted) {
-        const curLabel = isSupersededStale
-          ? 'Superseded by newer message'
-          : ((!(msg.text || '').trim() && (msg.thought || '').trim()) ? 'Thinking interrupted' : 'Generation interrupted');
-        const curDetail = msg.thoughtTokenCount ? `· ${Number(msg.thoughtTokenCount).toLocaleString()} tok` : '';
-        tlRows.push(h('div', { className: 'zs-plan-tl-row is-interrupted', title: String(msg.errorMessage || curLabel) },
-          h('span', { className: 'zs-plan-tl-pill is-warn', textContent: isSupersededStale ? 'Stopped' : 'Interrupted' }),
-          h('span', { className: 'zs-plan-tl-target', textContent: curLabel }),
-          curDetail ? h('span', { className: 'zs-plan-tl-detail', textContent: curDetail }) : null
-        ));
-      } else if (isLiveTools) {
-        for (const tc of liveToolExec.calls) {
-          tlRows.push(h('div', { className: 'zs-plan-tl-row', title: tc.detail ? `${tc.name}(${tc.detail})` : tc.name },
-            h('span', { className: 'zs-plan-tl-dot', 'aria-hidden': 'true' }),
-            h('span', { className: 'zs-plan-tl-pill is-active', textContent: tc.tag }),
-            h('span', { className: 'zs-plan-tl-target', textContent: tc.label }),
-            tc.detail ? h('span', { className: 'zs-plan-tl-detail', textContent: tc.detail }) : null
-          ));
-        }
-      } else if (isEffLive) {
-        tlRows.push(h('div', { className: 'zs-plan-tl-row' },
+    if (hasFinalThought) {
+      const thLabel = isLiveThinking
+        ? (msg.thoughtTokenCount ? `Thinking · ${Number(msg.thoughtTokenCount).toLocaleString()} tok` : 'Thinking...')
+        : (msg.durationMs
+            ? `Thought for ${formatPlanDuration(msg.durationMs)}`
+            : (msg.thoughtTokenCount ? `Thought · ${Number(msg.thoughtTokenCount).toLocaleString()} tok` : 'Thought'));
+      const thRow = h('div', { className: 'zs-plan-tl-row is-thought' },
+        isLiveThinking ? h('span', { className: 'zs-plan-tl-dot', 'aria-hidden': 'true' }) : null,
+        h('span', { className: 'zs-plan-tl-verb', textContent: thLabel }),
+        (isLiveThinking && liveThoughtHeading) ? h('span', { className: 'zs-plan-tl-detail', textContent: `· ${liveThoughtHeading}` }) : null
+      );
+      const thCap = String(msg.thought || '').trim();
+      const thBox = h('div', { className: 'zs-plan-thought-box', textContent: thCap.length > 6000 ? thCap.slice(0, 6000) + '\n…' : thCap });
+      tlRows.push(wrapAntigravityExpandableRow(thRow, [thBox], `${msgKey}:final-thought`, false));
+    }
+
+    if (isCurInterrupted) {
+      const curLabel = isSupersededStale
+        ? 'Superseded by newer message'
+        : ((!(msg.text || '').trim() && hasFinalThought) ? 'Thinking interrupted' : 'Generation interrupted');
+      const curDetail = msg.thoughtTokenCount ? `· ${Number(msg.thoughtTokenCount).toLocaleString()} tok` : '';
+      tlRows.push(h('div', { className: 'zs-plan-tl-row is-interrupted', title: String(msg.errorMessage || curLabel) },
+        h('span', { className: 'zs-plan-tl-pill is-warn', textContent: isSupersededStale ? 'Stopped' : 'Interrupted' }),
+        h('span', { className: 'zs-plan-tl-target', textContent: curLabel }),
+        curDetail ? h('span', { className: 'zs-plan-tl-detail', textContent: curDetail }) : null
+      ));
+    } else if (isLiveTools) {
+      for (let ci = 0; ci < liveToolExec.calls.length; ci++) {
+        const tc = liveToolExec.calls[ci];
+        const isCmd = tc.name === 'local_run_cmd' || Boolean(tc.command);
+        const liveRow = h('div', { className: 'zs-plan-tl-row', title: tc.detail ? `${tc.name}(${tc.detail})` : tc.name },
           h('span', { className: 'zs-plan-tl-dot', 'aria-hidden': 'true' }),
-          h('span', { className: 'zs-plan-tl-detail', textContent: effectivePlan.focus || liveThoughtHeading || (isOrchGatherLive ? (isOrchReGatherLive ? 'Re-gathering requested context...' : 'Analyzing context and planning tool calls...') : (isThinkingOnly ? 'Analyzing and reasoning...' : 'Streaming response...')) })
-        ));
-      }
-
-      if (tlRows.length) {
-        const tlWrap = h('div', { className: 'zs-plan-timeline' + (isTlOpen ? ' is-open' : '') });
-        const tlHead = h('button', {
-          type: 'button',
-          className: 'zs-plan-tl-head',
-          onClick: (e) => {
-            e.stopPropagation();
-            const nextTl = !tlWrap.classList.contains('is-open');
-            tlWrap.classList.toggle('is-open', nextTl);
-            planTimelineOpenState.set(msgKey, nextTl);
-          },
-        },
-          h('span', { className: 'zs-plan-tl-focus', textContent: focusLabel }),
-          elapsedStr ? h('span', { className: 'zs-plan-tl-meta', textContent: elapsedStr }) : null,
-          h('span', { className: 'zs-plan-tl-chev', 'aria-hidden': 'true' }, makePlanChevronSvg('down'))
+          h('span', { className: 'zs-plan-tl-verb', textContent: isCmd ? 'Running' : tc.label }),
+          isCmd && tc.command
+            ? h('span', { className: 'zs-plan-tl-target', textContent: tc.command.length > 72 ? tc.command.slice(0, 70) + '…' : tc.command })
+            : (tc.detail ? h('span', { className: 'zs-plan-tl-detail', textContent: tc.detail }) : null)
         );
-        const applyFade = isFeedMode && tlRows.length > 2;
-        const tlList = h('div', { className: 'zs-plan-tl-list' + (applyFade ? ' has-fade-overflow' : '') }, ...tlRows);
-        tlWrap.append(tlHead, tlList);
-        bodyEl.appendChild(tlWrap);
+        const liveKey = `${msgKey}:live:${liveToolExec.round}:${ci}:${tc.name}`;
+        if (isCmd && tc.command) {
+          tlRows.push(wrapAntigravityExpandableRow(liveRow, [buildAntigravityCmdPanel(tc.command, tc.cwd || '', 'Running...', false)], liveKey, true));
+        } else if (tc.args && Object.keys(tc.args).length > 0) {
+          tlRows.push(wrapAntigravityExpandableRow(liveRow, buildAntigravityToolDetailPanel(tc.args, 'Running...'), liveKey, true));
+        } else {
+          tlRows.push(liveRow);
+        }
       }
+    } else if (isEffLive && !hasFinalThought && !compactEvents.length) {
+      const liveHint = effectivePlan.focus
+        || (isOrchGatherLive ? (isOrchReGatherLive ? 'Re-gathering requested context...' : 'Analyzing context and planning tool calls...') : 'Thinking...');
+      tlRows.push(h('div', { className: 'zs-plan-tl-row' },
+        h('span', { className: 'zs-plan-tl-dot', 'aria-hidden': 'true' }),
+        h('span', { className: 'zs-plan-tl-detail', textContent: liveHint })
+      ));
     }
 
-    card.append(headBar, progBar, bodyEl);
+    if (tlRows.length) {
+      const summaryLabel = (isEffLive && (effectivePlan.focus || liveThoughtHeading))
+        ? (effectivePlan.focus || liveThoughtHeading)
+        : summarizeWorklogActivities(compactEvents, hasFinalThought, isEffLive, isLiveTools, liveToolExec);
+      const tlWrap = h('div', { className: 'zs-plan-timeline' + (isTlOpen ? ' is-open' : '') });
+      const tlHead = h('button', {
+        type: 'button',
+        className: 'zs-plan-tl-head',
+        onClick: (e) => {
+          e.stopPropagation();
+          const nextTl = !tlWrap.classList.contains('is-open');
+          tlWrap.classList.toggle('is-open', nextTl);
+          planTimelineOpenState.set(msgKey, nextTl);
+        },
+      },
+        h('span', { className: 'zs-plan-tl-focus', textContent: summaryLabel }),
+        h('span', { className: 'zs-plan-tl-chev', 'aria-hidden': 'true' }, makePlanChevronSvg('right'))
+      );
+      const applyFade = isEffLive && tlRows.length > 3;
+      const tlList = h('div', { className: 'zs-plan-tl-list' + (applyFade ? ' has-fade-overflow' : '') }, ...tlRows);
+      tlWrap.append(tlHead, tlList);
+      bodyEl.appendChild(tlWrap);
+    }
+
+    card.appendChild(bodyEl);
     return card;
   }
 
@@ -35739,19 +36065,24 @@
         ? applyInlineGroundingToText(m.text || '', m.groundingData)
         : { displayText: m.text || '', citeMap: null };
       let displayText = rawDisplayText;
-      if (!isUser && !isEditing && Z.db?.store?.prefs?.executionPlanEnabled !== false) {
+      const _turnPrefs = Z.db?.store?.prefs || {};
+      const _worklogOn = _turnPrefs.conversationMode ? (_turnPrefs.convShowTyping !== false) : (_turnPrefs.executionPlanEnabled !== false);
+      let _hasPlanCard = false;
+      if (!isUser && !isEditing && _worklogOn) {
         const parsedPlan = parseExecutionPlanAndStrip(rawDisplayText, Boolean(m.isStreaming), !m.isStreaming && !isInterruptedModelMsg(m) && !m.promptFeedback);
         displayText = parsedPlan.cleanText;
         const planCardEl = buildExecutionPlanCardEl(m, messages, parsedPlan);
         if (planCardEl) {
+          _hasPlanCard = true;
           card.appendChild(planCardEl);
+          bindAndRestorePlanCardScroll(planCardEl, m.id || 'plan', isEffectivelyStreamingModelMsg(m, messages));
           collapseThoughtUnderCompletedPlan(card, m, parsedPlan);
         }
       }
       renderTurnMarkdown(mdHost, displayText, `${m.id}:body`, { msg: m, isBody: true, isThought: false, isStreaming: Boolean(m.isStreaming), citeMap });
       if (mdHost._zsMdCtrl) card._zsMdCtrl = mdHost._zsMdCtrl;
       card.appendChild(mdHost);
-      if (!isUser && !isEditing && !m.isStreaming && !m.errorMessage && !m.promptFeedback && !(displayText || '').trim() && !attWrap) {
+      if (!isUser && !isEditing && !m.isStreaming && !m.errorMessage && !m.promptFeedback && !(displayText || '').trim() && !attWrap && !_hasPlanCard) {
         card.classList.add('is-conv-empty');
       }
 
@@ -43095,14 +43426,37 @@
           if (emExit && parseInt(emExit[1], 10) !== 0) isErr = true;
           const sepIdx = rest.indexOf(' · ');
           if (sepIdx >= 0) {
-            target = rest.slice(0, sepIdx).slice(0, 120) || verb;
+            target = rest.slice(0, sepIdx).slice(0, 160) || verb;
             detail = rest.slice(sepIdx + 3).slice(0, 140);
           } else {
-            target = rest.slice(0, 120) || verb;
+            target = rest.slice(0, 160) || verb;
           }
           if (isErr) {
             const errM = String(body || '').match(/STDERR:\s*\n([^\n]+)/) || String(body || '').match(/STDOUT:\s*\n([^\n]+)/);
             if (errM) detail = (detail ? detail + ' — ' : '') + errM[1].trim().slice(0, 110);
+          }
+        } else if (sub === 'EDIT-OK') {
+          const dm = rest.match(/\(\+(\d+)\s+-(\d+)\)/);
+          const cleanRest = rest
+            .replace(/\s*\(\+\d+\s+-\d+\)/, '')
+            .replace(/\s*\(backup:[^)]*\)/i, '')
+            .trim();
+          target = cleanRest.slice(0, 180) || verb;
+          let addCnt = dm ? parseInt(dm[1], 10) : null;
+          let delCnt = dm ? parseInt(dm[2], 10) : null;
+          if (addCnt === null && body) {
+            let a = 0, d = 0;
+            for (const ln of String(body).split(/\r?\n/)) {
+              if (/^\+(?!\+\+)/.test(ln)) a++;
+              else if (/^-(?!--)/.test(ln)) d++;
+            }
+            if (a > 0 || d > 0) { addCnt = a; delCnt = d; }
+          }
+          if (/^---\s+\/dev\/null/m.test(String(body || '')) || /\bcreated\b/i.test(String(body || '').split(/\r?\n/)[0] || '')) {
+            verb = 'Created';
+          }
+          if (addCnt !== null || delCnt !== null) {
+            detail = `+${addCnt || 0} -${delCnt || 0}`;
           }
         } else {
           target = rest.slice(0, 120) || verb;
@@ -47886,6 +48240,7 @@
         Z.db.markPrefsDirty(true);
         const rootEl = document.getElementById('__zero_root');
         if (rootEl) rootEl.classList.toggle('zs-conv-hide-typing', !p.convShowTyping);
+        Z.emit('chat:render');
       },
     });
     uiRefs.studioConvTypingCb = convTypingCb;
@@ -47941,16 +48296,16 @@
         ),
         h('label', {
           style: 'display:flex; align-items:center; justify-content:space-between; font-size:12px; cursor:pointer; user-select:none;',
-          title: 'Show Antigravity-style Execution Plan card & tool-loop timeline inside model turns',
+          title: 'Show Antigravity-style Worklog & Plan inside model turns',
         },
-          h('span', { textContent: 'Execution Plan & Timeline' }),
+          h('span', { textContent: 'Antigravity Worklog & Plan' }),
           planCb
         ),
         h('label', {
           style: 'display:flex; align-items:center; justify-content:space-between; font-size:12px; cursor:pointer; user-select:none;',
-          title: 'In Conversation Mode, show a human "Typing..." indicator while waiting for a reply. Turn off to hide it completely until the answer arrives.',
+          title: 'In Conversation (Chat) Mode, show the Antigravity-style Worklog instead of the typing indicator. Turn off to hide it completely until the answer arrives.',
         },
-          h('span', { textContent: 'Show typing indicator (Chat)' }),
+          h('span', { textContent: 'Show Worklog (Chat)' }),
           convTypingCb
         )
       ].filter(Boolean))
@@ -51927,7 +52282,7 @@
         syncCompactBadge();
         return compactTopBtn;
       })(),
-      (() => {
+      ...(() => {
         const convTopBtn = h('button', {
           type: 'button',
           className: 'zs-conv-top-btn',
@@ -51941,23 +52296,51 @@
             Z.db.store.prefs.conversationMode = next;
             Z.db.markPrefsDirty(true);
             syncConvUi();
+            Z.emit('chat:render');
             Z.minimap?.scheduleUpdate?.();
           },
         }, makeSvg(ICONS.chatBubble || ICONS.note, 14), h('span', { textContent: 'Chat' }));
+        const convWorklogBtn = h('button', {
+          type: 'button',
+          className: 'zs-conv-worklog-btn',
+          'aria-pressed': 'true',
+          title: 'Toggle Antigravity Worklog in Chat Mode',
+          onClick: (e) => {
+            e.stopPropagation();
+            closePvPop();
+            if (!Z.db?.store?.prefs) return;
+            const next = !(Z.db.store.prefs.convShowTyping !== false);
+            Z.db.store.prefs.convShowTyping = next;
+            Z.db.markPrefsDirty(true);
+            syncConvUi();
+            Z.emit('chat:render');
+            Z.minimap?.scheduleUpdate?.();
+          },
+        }, makeSvg(ICONS.list || ICONS.note, 13), h('span', { textContent: 'Worklog' }));
         const syncConvUi = () => {
-          const on = Boolean(Z.db?.store?.prefs?.conversationMode);
+          const prefs = Z.db?.store?.prefs || {};
+          const on = Boolean(prefs.conversationMode);
+          const wlOn = prefs.convShowTyping !== false;
           const rootEl = document.getElementById('__zero_root');
-          if (rootEl) rootEl.classList.toggle('zs-conversation-mode', on);
+          if (rootEl) {
+            rootEl.classList.toggle('zs-conversation-mode', on);
+            rootEl.classList.toggle('zs-conv-hide-typing', !wlOn);
+          }
           convTopBtn.classList.toggle('is-active', on);
           convTopBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
           convTopBtn.title = on
             ? 'Conversation Mode is ON — click to restore full HUD (tools, tokens, plans, thoughts)'
             : 'Conversation Mode — minimal chat view showing only questions and answers';
+          convWorklogBtn.classList.toggle('is-active', wlOn);
+          convWorklogBtn.setAttribute('aria-pressed', wlOn ? 'true' : 'false');
+          convWorklogBtn.title = wlOn
+            ? 'Antigravity Worklog is ON in Chat Mode — click to hide live worklog'
+            : 'Antigravity Worklog is OFF in Chat Mode — click to show live worklog';
         };
         Z.on('db:ready', syncConvUi);
         Z.on('chat:render', syncConvUi);
         setTimeout(syncConvUi, 0);
-        return convTopBtn;
+        return [convTopBtn, convWorklogBtn];
       })(),
       bookmarksBtn,
       pvBtn,
